@@ -16,7 +16,7 @@
             "a6bf269improper12a-h1"
         ],
         "title": "Take the limits",
-        "text": "As $$x$$ goes to $$\\infty$$, $$\\arctan\\left(e^x\\right)$$ approaches $$\\frac{\\pi}{2}$$. As $$x$$ goes to negative $$\\infty$$, it approaches $$arctan(0)=0$$. So the integral is $$\\frac{\\pi}{2}$$.",
+        "text": "Split the integral at $$x=0$$. The integral from negative infinity to $$0$$ is $$arctan(1)-0=\\frac{\\pi}{4}$$. The integral from $$0$$ to infinity is $$\\frac{\\pi}{2}-\\arctan\\left(1\\right)=\\frac{\\pi}{4}$$. Both integrals converge, so their sum is $$\\frac{\\pi}{2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

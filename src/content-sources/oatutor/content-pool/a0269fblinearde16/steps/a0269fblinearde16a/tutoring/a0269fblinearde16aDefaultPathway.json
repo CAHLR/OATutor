@@ -16,7 +16,7 @@
             "a0269fblinearde16a-h1"
         ],
         "title": "Integrate and solve",
-        "text": "Dividing by $$\\sqrt{x}$$ gives $$y'-\\frac{y}{\\sqrt{x}}=2\\sqrt{x}$$, and the integrating factor is $$e^{\\left(-2\\sqrt{x}\\right)}$$. Substituting $$u=\\sqrt{x}$$ in the integral gives $$e^{\\left(-2\\sqrt{x}\\right)} y=-e^{\\left(-2\\sqrt{x}\\right)} \\left(2x+2\\sqrt{x}+1\\right)+C$$. $$y(0)=1$$ gives $$C=2$$.",
+        "text": "For $$x>0$$, dividing by $$\\sqrt{x}$$ gives $$y'-\\frac{y}{\\sqrt{x}}=2\\sqrt{x}$$, and the integrating factor is $$e^{\\left(-2\\sqrt{x}\\right)}$$. Substituting $$u=\\sqrt{x}$$ in the integral gives $$e^{\\left(-2\\sqrt{x}\\right)} y=-e^{\\left(-2\\sqrt{x}\\right)} \\left(2x+2\\sqrt{x}+1\\right)+C$$. Using $$y(1)=1$$ gives $$C=6e^{\\left(-2\\right)}$$. So $$y=6e^{2\\sqrt{x}-2}-2x-2\\sqrt{x}-1$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
