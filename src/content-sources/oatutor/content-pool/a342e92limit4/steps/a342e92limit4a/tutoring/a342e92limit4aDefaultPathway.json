@@ -1,0 +1,45 @@
+[
+    {
+        "id": "a342e92limit4a-h1",
+        "type": "hint",
+        "dependencies": [],
+        "title": "Inspect the Table",
+        "text": "Check whether $$sin\\left(\\frac{1}{x}\\right)$$ approaches one real number as $$x$$ approaches $$0$$.\\n##figure2.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a342e92limit4a-h2",
+        "type": "scaffold",
+        "problemType": "MultipleChoice",
+        "answerType": "string",
+        "hintAnswer": [
+            "No"
+        ],
+        "dependencies": [
+            "a342e92limit4a-h1"
+        ],
+        "title": "Check for a Single Approached Value",
+        "text": "Do the outputs approach one number?",
+        "variabilization": {},
+        "oer": "",
+        "license": "",
+        "choices": [
+            "Yes",
+            "No"
+        ]
+    },
+    {
+        "id": "a342e92limit4a-h3",
+        "type": "hint",
+        "dependencies": [
+            "a342e92limit4a-h2"
+        ],
+        "title": "Recognize Oscillation",
+        "text": "The outputs keep oscillating between $$-1$$ and $$1$$ near $$x=0$$, so lim_x->0 $$sin\\left(\\frac{1}{x}\\right)$$ does not exist.\\n##figure3.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    }
+]

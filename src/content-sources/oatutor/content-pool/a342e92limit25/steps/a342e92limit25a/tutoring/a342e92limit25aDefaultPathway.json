@@ -1,0 +1,41 @@
+[
+    {
+        "id": "a342e92limit25a-h1",
+        "type": "hint",
+        "dependencies": [],
+        "title": "Read the Relevant Part of the Graph",
+        "text": "Trace the graph toward $$x=1$$ from values greater than $$1$$.\\n##figure2.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a342e92limit25a-h2",
+        "type": "scaffold",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
+        "hintAnswer": [
+            "$$2$$"
+        ],
+        "dependencies": [
+            "a342e92limit25a-h1"
+        ],
+        "title": "Identify the Requested Value",
+        "text": "Use the graph to evaluate lim_x->1+ f(x).",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a342e92limit25a-h3",
+        "type": "hint",
+        "dependencies": [
+            "a342e92limit25a-h2"
+        ],
+        "title": "State the Result",
+        "text": "From the right, the graph approaches $$y=2$$, so lim_x->1+ $$f(x)=2$$.\\n##figure3.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    }
+]

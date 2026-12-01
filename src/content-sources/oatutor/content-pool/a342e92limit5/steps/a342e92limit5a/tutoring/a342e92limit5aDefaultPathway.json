@@ -1,0 +1,41 @@
+[
+    {
+        "id": "a342e92limit5a-h1",
+        "type": "hint",
+        "dependencies": [],
+        "title": "Use the Left-Hand Formula",
+        "text": "For $$x<2$$, the table uses $$f(x)=x+1$$.\\n##figure2.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a342e92limit5a-h2",
+        "type": "scaffold",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
+        "hintAnswer": [
+            "$$3$$"
+        ],
+        "dependencies": [
+            "a342e92limit5a-h1"
+        ],
+        "title": "Read the Approached Value",
+        "text": "As $$x$$ approaches $$2$$ from the left, what value does $$x+1$$ approach?",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a342e92limit5a-h3",
+        "type": "hint",
+        "dependencies": [
+            "a342e92limit5a-h2"
+        ],
+        "title": "State the Left-Hand Limit",
+        "text": "The values approach $$3$$, so lim_x->2- $$f(x)=3$$.\\n##figure3.gif##",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    }
+]

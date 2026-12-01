@@ -1425,6 +1425,8 @@
                 "learningObjectives": {
                     "box_plot": 0.85,
                     "interquartile_range": 0.85,
+                    "median": 0.85,
+                    "percentages_of_data": 0.85,
                     "percentiles": 0.85,
                     "quartiles": 0.85
                 }
@@ -1477,6 +1479,7 @@
                 "allowRecycle": true,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
+                    "frequency": 0.85,
                     "mean": 0.85,
                     "median": 0.85,
                     "proportions": 0.85,
@@ -1842,6 +1845,8 @@
                 "allowRecycle": true,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
+                    "": 0.85,
+                    "degrees_of_freedom": 0.85,
                     "two_population_means_with_known_standard_deviations": 0.85,
                     "two_population_means_with_unknown_standard_deviations": 0.85
                 }
@@ -2412,7 +2417,9 @@
                 "chat_display_mode": "Window",
                 "learningObjectives": {
                     "infinite_limits": 0.85,
-                    "intuitive_definition_of_a_limit": 0.85
+                    "intuitive_definition_of_a_limit": 0.85,
+                    "one_sided_limits": 0.85,
+                    "the_existence_of_a_limit": 0.85
                 }
             },
             {
