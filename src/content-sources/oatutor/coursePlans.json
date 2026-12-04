@@ -1376,6 +1376,7 @@
                 "chat_display_mode": "Window",
                 "learningObjectives": {
                     "frequency": 0.85,
+                    "mean": 0.85,
                     "sampling": 0.85
                 }
             },
@@ -1844,6 +1845,8 @@
                 "allowRecycle": true,
                 "chat_display_mode": "Window",
                 "learningObjectives": {
+                    "": 0.85,
+                    "degrees_of_freedom": 0.85,
                     "two_population_means_with_known_standard_deviations": 0.85,
                     "two_population_means_with_unknown_standard_deviations": 0.85
                 }
