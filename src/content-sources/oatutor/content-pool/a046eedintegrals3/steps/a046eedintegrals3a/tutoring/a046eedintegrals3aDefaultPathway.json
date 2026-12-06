@@ -6,7 +6,7 @@
         "title": "Selecting u For Substitution",
         "text": "We need to choose an appropriate u to perform substitution.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -23,7 +23,7 @@
         "title": "Using u-Substitution",
         "text": "Which function should we set as 'u'?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$2x^3$$",
@@ -41,7 +41,7 @@
         "title": "Find the Derivative of u",
         "text": "Since $$u=2x^3$$ then $$du=6x^2 dx$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -53,7 +53,7 @@
         "title": "Adjusting the Constant Coefficient",
         "text": "As we have determined that $$du=6x^2 dx$$, and the original function has a factor of $$3x^2$$ rather than $$6x^2$$, we need to adjust the constant.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -65,7 +65,7 @@
         "title": "Adjusting the Constant Coefficient",
         "text": "Since $$3$$ is $$\\frac{1}{2}$$ of $$6$$, we divide both sides by $$2$$ and obtain $$\\frac{du}{2}=3x^2 dx$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -77,7 +77,7 @@
         "title": "Using u-Substitution",
         "text": "$$\\int 3x^2 e^{2x^3} \\,dx=\\int \\frac{1}{2} e^u \\,du$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -89,7 +89,7 @@
         "title": "Find the integral",
         "text": "Integrate the expression in u and then substitute the original expression in $$x$$ back: $$\\int \\frac{1}{2} e^u \\,du=\\frac{1}{2} e^u+C$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -98,10 +98,10 @@
         "dependencies": [
             "a046eedintegrals3a-h7"
         ],
-        "title": "Back Subsitute $$x$$ Instead of u",
+        "title": "Back Substitute $$x$$ Instead of u",
         "text": "The final step is to convert u back into the original variable $$\\frac{1}{2} e^{2x^3}+C$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

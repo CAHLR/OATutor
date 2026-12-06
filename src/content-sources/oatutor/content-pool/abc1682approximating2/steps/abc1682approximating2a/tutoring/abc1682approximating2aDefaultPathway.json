@@ -4,9 +4,9 @@
         "type": "hint",
         "dependencies": [],
         "title": "Sigma Notation",
-        "text": "We express a sigma notation using the initial number as a lower bound and the ending number as an upper bound. The expression is given in this case $$\\sum_{i=1}**{200}(i-3)**2$$",
+        "text": "We express a sigma notation using the initial number as a lower bound and the ending number as an upper bound. The expression is given in this case $$sum_i=1$$ to $${\\operatorname{200}\\left(i-3\\right)}^2$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -16,9 +16,9 @@
             "abc1682approximating2a-h1"
         ],
         "title": "Expand",
-        "text": "According to the expansion of the perfect square formula, the summation can be written as $$\\sum_{i=1}**{200}\\left(i**2-6i+9\\right)$$",
+        "text": "According to the expansion of the perfect square formula, the summation can be written as $$sum_i=1$$ to $$\\operatorname{200}\\left(i^2-6i+9\\right)$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,7 +27,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\sum_{i=1}**{200}i**2-\\sum_{i=1}**{200}6i+\\sum_{i=1}**{200}9$$"
+            "$$sum_i=1$$ to $$200i^2-sum_i=1$$ to $$2006i+sum_i=1$$ to $$2009$$"
         ],
         "dependencies": [
             "abc1682approximating2a-h2"
@@ -35,56 +35,58 @@
         "title": "Properties of Sigma Notation",
         "text": "How can we separate the resulting three terms using the properties of sigma notation?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
-            "$$\\sum_{i=1}**{200}i**2-\\sum_{i=1}**{200}6i+\\sum_{i=1}**{200}9$$",
-            "$$\\sum_{i=1}**{200}i**2-\\sum_{i=1}**{200}6i$$"
+            "$$sum_i=1$$ to $$200i^2-sum_i=1$$ to $$2006i+sum_i=1$$ to $$2009$$",
+            "$$sum_i=1$$ to $$200i^2-sum_i=1$$ to 2006i"
         ],
         "subHints": [
             {
-                "id": "abc1682approximating2a-h3-s1",
+                "id": "abc1682approximating2a-h3-h4",
                 "type": "scaffold",
                 "problemType": "MultipleChoice",
                 "answerType": "string",
                 "hintAnswer": [
-                    "$$6\\sum_{i=1}**{200}i$$"
+                    "$$6sum_i=1$$ to 200i"
                 ],
-                "dependencies": [],
+                "dependencies": [
+                    "abc1682approximating2a-h3"
+                ],
                 "title": "Properties of Sigma Notation",
-                "text": "How can we isolate the constant in the second term $$\\sum_{i=1}**{200}6i$$ using the properties of sigma notation?",
+                "text": "How can we isolate the constant in the second term $$sum_i=1$$ to 2006i using the properties of sigma notation?",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": "",
                 "choices": [
-                    "$$6\\sum_{i=1}**{200}i$$",
-                    "$$\\sum_{i=1}**{200}i$$"
+                    "$$6sum_i=1$$ to 200i",
+                    "$$sum_i=1$$ to 200i"
                 ]
             }
         ]
     },
     {
-        "id": "abc1682approximating2a-h4",
+        "id": "abc1682approximating2a-h5",
         "type": "hint",
         "dependencies": [
-            "abc1682approximating2a-h3"
+            "abc1682approximating2a-h3-h4"
         ],
         "title": "Summation Rules",
         "text": "Applying summation rules to obtain $$\\frac{200\\left(200+1\\right) \\left(400+1\\right)}{6}-\\frac{6\\left(200\\left(200+1\\right)\\right)}{2}+9\\times200$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "abc1682approximating2a-h5",
+        "id": "abc1682approximating2a-h6",
         "type": "hint",
         "dependencies": [
-            "abc1682approximating2a-h4"
+            "abc1682approximating2a-h5"
         ],
         "title": "Simplify",
         "text": "2,686,700-120,600+1800=2567900",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

@@ -6,7 +6,7 @@
         "title": "Operation",
         "text": "Let $$y=x^x$$. Using one-to-one property of logarithms, we obtain $$ln(y)=\\ln\\left(x^x\\right)$$. According to the Power Properties of Logarithms, the expression can be written as $$ln(y)=x \\ln\\left(x\\right)$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -16,9 +16,9 @@
             "a343428l'hopital2a-h1"
         ],
         "title": "Operation",
-        "text": "If we immediately evaluate the limit of the given function, the result would be $$0^0$$ which is not the indeterminate form we need in order to apply L\u2019H\u00f4pital\u2019s Rule.",
+        "text": "If we immediately evaluate the limit of the given function, the result would be $$0^0$$ which is not the indeterminate form we need in order to apply L'Hopital's Rule.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -30,7 +30,7 @@
         "title": "Operation",
         "text": "We set up a new limit based on the function we just created $$\\lim_{x\\to0} x \\ln\\left(x\\right)$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -40,9 +40,9 @@
             "a343428l'hopital2a-h3"
         ],
         "title": "Indeterminate form",
-        "text": "Substitute $$x$$ with the value $$x$$ approaches to. If the function results in one of these indeterminate form: $$\\frac{0}{0}$$, $$\\frac{\\infty}{\\infty}$$ or $$\\frac{-\\infty}{\\infty}$$, we apply L\u2019H\u00f4pital\u2019s Rule.",
+        "text": "Substitute $$x$$ with the value $$x$$ approaches to. If the function results in one of these indeterminate form: $$\\frac{0}{0}$$, $$\\frac{\\infty}{\\infty}$$ or $$\\frac{-\\infty}{\\infty}$$, we apply L'Hopital's Rule.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -57,9 +57,9 @@
             "a343428l'hopital2a-h4"
         ],
         "title": "Rearrange the expression",
-        "text": "The purpose of rearranging an expression is to make it fit the indeterminate form and from there we can apply L\u2019H\u00f4pital\u2019s Rule. Using the Negative Exponents Law, how can we rearrange the new expression so that it could fit the indeterminate form?",
+        "text": "The purpose of rearranging an expression is to make it fit the indeterminate form and from there we can apply L'Hopital's Rule. Using the Negative Exponents Law, how can we rearrange the new expression so that it could fit the indeterminate form?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\lim_{x\\to0} \\frac{\\ln\\left(x\\right)}{\\frac{1}{x}}$$",
@@ -67,55 +67,57 @@
         ],
         "subHints": [
             {
-                "id": "a343428l'hopital2a-h5-s1",
+                "id": "a343428l'hopital2a-h5-h6",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "a343428l'hopital2a-h5"
+                ],
                 "title": "Rearrange the expression",
                 "text": "$$\\lim_{x\\to0} \\frac{\\ln\\left(x\\right)}{x^{\\left(-1\\right)}}=\\lim_{x\\to0} \\frac{\\ln\\left(x\\right)}{\\frac{1}{x}}$$",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "a343428l'hopital2a-h5-s2",
+                "id": "a343428l'hopital2a-h5-h7",
                 "type": "hint",
                 "dependencies": [
-                    "a343428l'hopital2a-h5-s1"
+                    "a343428l'hopital2a-h5-h6"
                 ],
                 "title": "Rearrange the expression",
                 "text": "Note that the other way of rearrangement does not give us a proper indeterminate form.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "a343428l'hopital2a-h6",
+        "id": "a343428l'hopital2a-h8",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital2a-h5"
+            "a343428l'hopital2a-h5-h7"
         ],
         "title": "Substitute the limit",
         "text": "$$\\frac{\\ln\\left(0\\right)}{\\frac{1}{0}}=\\frac{-\\infty}{\\infty}$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a343428l'hopital2a-h7",
+        "id": "a343428l'hopital2a-h9",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital2a-h6"
+            "a343428l'hopital2a-h8"
         ],
-        "title": "Apply L\u2019H\u00f4pital\u2019s Rule",
+        "title": "Apply L'Hopital's Rule",
         "text": "Differentiate the denominator and the numerator separately: $$\\lim_{x\\to0} \\frac{\\frac{d}{dx} \\ln\\left(x\\right)}{\\frac{d}{dx} \\frac{1}{x}}=\\lim_{x\\to0} \\frac{\\frac{1}{x}}{-\\left(\\frac{1}{x^2}\\right)}$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a343428l'hopital2a-h8",
+        "id": "a343428l'hopital2a-h10",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -123,12 +125,12 @@
             "$$\\lim_{x\\to0} \\frac{\\frac{1}{x}}{-\\left(\\frac{1}{x^2}\\right)}$$"
         ],
         "dependencies": [
-            "a343428l'hopital2a-h7"
+            "a343428l'hopital2a-h9"
         ],
         "title": "Find the derivative",
-        "text": "What is the answer of the function after L\u2019H\u00f4pital\u2019s Rule is applied?",
+        "text": "What is the answer of the function after L'Hopital's Rule is applied?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\lim_{x\\to0} \\frac{x}{-\\left(\\frac{1}{x^2}\\right)}$$",
@@ -138,40 +140,15 @@
         ]
     },
     {
-        "id": "a343428l'hopital2a-h9",
+        "id": "a343428l'hopital2a-h11",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital2a-h8"
+            "a343428l'hopital2a-h10"
         ],
         "title": "Rearrange the expression",
         "text": "$$\\lim_{x\\to0} \\frac{\\frac{1}{x}}{-\\left(\\frac{1}{x^2}\\right)}=\\lim_{x\\to0} -x$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a343428l'hopital2a-h10",
-        "type": "hint",
-        "dependencies": [
-            "a343428l'hopital2a-h9"
-        ],
-        "title": "Evaluate the limit",
-        "text": "$$-(0)=0$$",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a343428l'hopital2a-h11",
-        "type": "hint",
-        "dependencies": [
-            "a343428l'hopital2a-h1",
-            "a343428l'hopital2a-h10"
-        ],
-        "title": "Operation",
-        "text": "We set $$ln(y)=x \\ln\\left(x\\right)$$ in the very first step therefore we can obtain $$\\lim_{x\\to0} x \\ln\\left(x\\right)=\\lim_{x\\to0} ln(y)=0$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -180,10 +157,10 @@
         "dependencies": [
             "a343428l'hopital2a-h11"
         ],
-        "title": "Limit of Logarithm Rule",
-        "text": "$$\\lim_{x\\to0} ln(y)=ln(\\lim_{x\\to0} (y))=0$$",
+        "title": "Evaluate the limit",
+        "text": "$$-(0)=0$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -192,23 +169,46 @@
         "dependencies": [
             "a343428l'hopital2a-h12"
         ],
-        "title": "Properties of Exponents and Natural Logarithms",
-        "text": "Since $$ln(\\lim_{x\\to0} (y))=0$$, we get $$\\lim_{x\\to0} (y)=e^0=1$$",
+        "title": "Operation",
+        "text": "We set $$ln(y)=x \\ln\\left(x\\right)$$ in the very first step therefore we can obtain $$\\lim_{x\\to0} x \\ln\\left(x\\right)=\\lim_{x\\to0} ln(y)=0$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
         "id": "a343428l'hopital2a-h14",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital2a-h1",
             "a343428l'hopital2a-h13"
+        ],
+        "title": "Limit of Logarithm Rule",
+        "text": "$$\\lim_{x\\to0} ln(y)=ln(\\lim_{x\\to0} (y))=0$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a343428l'hopital2a-h15",
+        "type": "hint",
+        "dependencies": [
+            "a343428l'hopital2a-h14"
+        ],
+        "title": "Properties of Exponents and Natural Logarithms",
+        "text": "Since $$ln(\\lim_{x\\to0} (y))=0$$, we get $$\\lim_{x\\to0} (y)=e^0=1$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a343428l'hopital2a-h16",
+        "type": "hint",
+        "dependencies": [
+            "a343428l'hopital2a-h15"
         ],
         "title": "Conclusion",
         "text": "$$\\lim_{x\\to0} (y)=\\lim_{x\\to0} x^x=1$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

@@ -6,7 +6,7 @@
         "title": "Expand the sum",
         "text": "In order to calculate the sum, we need to define the starting value, which is the number below the summation sign. If it is $$i=1$$, we can directly use the formula for the sum of consecutive integers squared. Otherwise, we have to manipulate the sum first.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -23,7 +23,7 @@
         "title": "Expand the sum",
         "text": "What is the starting value of this sum?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -35,7 +35,7 @@
         "title": "Expand the sum",
         "text": "Since this sum starts from the fifth term, we calculate the sum of the first ten terms minus the sum of the first four terms.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -52,7 +52,7 @@
         "title": "Expand the sum",
         "text": "What is the sum of the first four terms?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$30$$",
@@ -62,31 +62,33 @@
         ],
         "subHints": [
             {
-                "id": "abc1682approximating8a-h4-s1",
+                "id": "abc1682approximating8a-h4-h5",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "abc1682approximating8a-h4"
+                ],
                 "title": "Expand the sum",
                 "text": "Expanding the first four terms, we obtain: $$1^2+2^2+3^2+4^2=30$$",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "abc1682approximating8a-h5",
+        "id": "abc1682approximating8a-h6",
         "type": "hint",
         "dependencies": [
-            "abc1682approximating8a-h3"
+            "abc1682approximating8a-h4-h5"
         ],
         "title": "Rearranging the sum",
-        "text": "We can rewrite the sum of the first four terms as $$\\sum_{i=1}**{4}i**2$$",
+        "text": "We can rewrite the sum of the first four terms as $$sum_i=1$$ to $$4i^2$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "abc1682approximating8a-h6",
+        "id": "abc1682approximating8a-h7",
         "type": "scaffold",
         "problemType": "TextBox",
         "answerType": "arithmetic",
@@ -94,37 +96,36 @@
             "$$385$$"
         ],
         "dependencies": [
-            "abc1682approximating8a-h5"
+            "abc1682approximating8a-h6"
         ],
         "title": "Compute the sum",
         "text": "What is the sum of the whole ten terms?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "abc1682approximating8a-h7",
-        "type": "hint",
-        "dependencies": [
-            "abc1682approximating8a-h6"
-        ],
-        "title": "Sums of integers",
-        "text": "Using the sum of consecutive integers squared, we obtain $$\\sum_{i=1}**{10}i**2=\\frac{10(10+1)(2\\cdot10+1)}{6}=385$$",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
         "id": "abc1682approximating8a-h8",
         "type": "hint",
         "dependencies": [
-            "abc1682approximating8a-h4",
             "abc1682approximating8a-h7"
+        ],
+        "title": "Sums of integers",
+        "text": "Using the sum of consecutive integers squared, we obtain $$sum_i=1$$ to $$10i^2=\\frac{\\operatorname{10}\\left(10+1\\right) \\left(2\\times10+1\\right)}{6}=385$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "abc1682approximating8a-h9",
+        "type": "hint",
+        "dependencies": [
+            "abc1682approximating8a-h8"
         ],
         "title": "Sum of the last six terms",
         "text": "The summation with the starting value of $$5$$ can be calculated as $$385-30=355$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

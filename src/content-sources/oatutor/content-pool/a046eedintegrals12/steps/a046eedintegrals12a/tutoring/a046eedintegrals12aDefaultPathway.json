@@ -6,7 +6,7 @@
         "title": "Apply u-Substitution",
         "text": "An ideal strategy is to select \"u\" as a function and its derivative that appears within the integral.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -23,7 +23,7 @@
         "title": "Apply u-Substitution",
         "text": "What should we set u equal to?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$1+cos\\left(x\\right)$$",
@@ -31,39 +31,29 @@
         ],
         "subHints": [
             {
-                "id": "a046eedintegrals12a-h2-s1",
+                "id": "a046eedintegrals12a-h2-h3",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "a046eedintegrals12a-h2"
+                ],
                 "title": "Why u-Substitution",
                 "text": "We set $$u=1+cos\\left(x\\right)$$ because it is in the denominator and its derivative is $$-sin(x)$$. So $$du=-sin\\left(x\\right) dx$$, or $$-du=sin\\left(x\\right) dx$$, which is the numerator.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "a046eedintegrals12a-h3",
+        "id": "a046eedintegrals12a-h4",
         "type": "hint",
         "dependencies": [
-            "a046eedintegrals12a-h2"
+            "a046eedintegrals12a-h2-h3"
         ],
         "title": "Result of Applying u-Substitution",
         "text": "Bringing the negative sign outside the integral sign, the problem now reads $$-\\int u^{\\left(-1\\right)} \\,du$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a046eedintegrals12a-h4",
-        "type": "hint",
-        "dependencies": [
-            "a046eedintegrals12a-h3"
-        ],
-        "title": "Change the Upper and Lower Limits",
-        "text": "After setting f(x) to f(u), you need to change the limits of integration because the variable of integration has changed from $$x$$ to u.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -72,10 +62,10 @@
         "dependencies": [
             "a046eedintegrals12a-h4"
         ],
-        "title": "Result of Changing the Limits",
-        "text": "Since $$u=1+cos\\left(x\\right)$$, the new limits are $$u=2$$ when $$x=0$$, and $$u=1$$ when $$x=\\frac{\\pi}{2}$$.",
+        "title": "Change the Upper and Lower Limits",
+        "text": "After setting f(x) to f(u), you need to change the limits of integration because the variable of integration has changed from $$x$$ to u.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -84,10 +74,10 @@
         "dependencies": [
             "a046eedintegrals12a-h5"
         ],
-        "title": "Interchange the Limits",
-        "text": "Notice that now the limits begin with the larger number, meaning we must multiply the whole integral by $$-1$$ and interchange the limits.",
+        "title": "Result of Changing the Limits",
+        "text": "Since $$u=1+cos\\left(x\\right)$$, the new limits are $$u=2$$ when $$x=0$$, and $$u=1$$ when $$x=\\frac{\\pi}{2}$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -96,10 +86,10 @@
         "dependencies": [
             "a046eedintegrals12a-h6"
         ],
-        "title": "Rewrite the Integral in Terms of u",
-        "text": "$$-\\int_{2}^{1} u^{\\left(-1\\right)} \\,du=\\int_{1}^{2} u^{\\left(-1\\right)} \\,du$$",
+        "title": "Interchange the Limits",
+        "text": "Notice that now the limits begin with the larger number, meaning we must multiply the whole integral by $$-1$$ and interchange the limits.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -108,10 +98,10 @@
         "dependencies": [
             "a046eedintegrals12a-h7"
         ],
-        "title": "Find the Integral",
-        "text": "$$\\int_{1}^{2} u^{\\left(-1\\right)} \\,du=\\ln\\left(|u|\\right)$$ with u going from $$1$$ to $$2$$",
+        "title": "Rewrite the Integral in Terms of u",
+        "text": "$$-\\int_{2}^{1} u^{\\left(-1\\right)} \\,du=\\int_{1}^{2} u^{\\left(-1\\right)} \\,du$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -120,10 +110,22 @@
         "dependencies": [
             "a046eedintegrals12a-h8"
         ],
+        "title": "Find the Integral",
+        "text": "$$\\int_{1}^{2} u^{\\left(-1\\right)} \\,du=\\ln\\left(|u|\\right)$$ with u going from $$1$$ to $$2$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a046eedintegrals12a-h10",
+        "type": "hint",
+        "dependencies": [
+            "a046eedintegrals12a-h9"
+        ],
         "title": "Evaluate the Integral",
         "text": "$$ln(2)-ln(1)=ln(2)$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

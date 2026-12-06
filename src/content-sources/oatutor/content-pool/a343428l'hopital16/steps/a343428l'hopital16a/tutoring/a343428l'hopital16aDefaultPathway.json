@@ -4,9 +4,9 @@
         "type": "hint",
         "dependencies": [],
         "title": "Indeterminate form",
-        "text": "Substitute $$x$$ with the value $$x$$ approaches to. If the function results in one of these indeterminate form: $$\\frac{0}{0}$$, $$\\frac{\\infty}{\\infty}$$ or $$\\frac{-\\infty}{\\infty}$$, we apply L\u2019H\u00f4pital\u2019s Rule.",
+        "text": "Substitute $$x$$ with the value $$x$$ approaches to. If the function results in one of these indeterminate form: $$\\frac{0}{0}$$, $$\\frac{\\infty}{\\infty}$$ or $$\\frac{-\\infty}{\\infty}$$, we apply L'Hopital's Rule.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -18,7 +18,7 @@
         "title": "Substitute the limit",
         "text": "$$\\frac{e^{\\infty}}{{\\infty}^k}=\\frac{\\infty}{\\infty}$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,10 +27,10 @@
         "dependencies": [
             "a343428l'hopital16a-h2"
         ],
-        "title": "Apply L\u2019H\u00f4pital\u2019s Rule",
+        "title": "Apply L'Hopital's Rule",
         "text": "Differentiate the denominator and the numerator separately: $$\\lim_{x\\to\\infty} \\frac{\\frac{d}{dx} e^x}{\\frac{d}{dx} x^k}$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -45,9 +45,9 @@
             "a343428l'hopital16a-h3"
         ],
         "title": "Find the derivative",
-        "text": "What is the answer of the function after L\u2019H\u00f4pital\u2019s Rule is applied?",
+        "text": "What is the answer of the function after L'Hopital's Rule is applied?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\lim_{x\\to\\infty} \\frac{x e^x}{k}$$",
@@ -63,45 +63,47 @@
             "a343428l'hopital16a-h4"
         ],
         "title": "Rewrite the limit",
-        "text": "After applying L\u2019H\u00f4pital\u2019s Rule k times, the numerator is still $$e^x$$ and the denominator becomes the constant k! (k factorial).",
+        "text": "After applying L'Hopital's Rule k times, the numerator is still $$e^x$$ and the denominator becomes the constant k! (k factorial).",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "subHints": [
             {
-                "id": "a343428l'hopital16a-h4-s1",
+                "id": "a343428l'hopital16a-h4-h6",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "a343428l'hopital16a-h5"
+                ],
                 "title": "Factorial Formula",
-                "text": "Take a look at the denominator: each time we apply L\u2019H\u00f4pital\u2019s Rule, the exponent of $$x$$ becomes a new factor and the power of $$x$$ decreases by $$1$$. After k applications, the denominator is k times $$(k-1)$$ times ... times $$1$$, which is k! (k factorial).",
+                "text": "Take a look at the denominator: each time we apply L'Hopital's Rule, the exponent of $$x$$ becomes a new factor and the power of $$x$$ decreases by $$1$$. After k applications, the denominator is k times $$(k-1)$$ times ... times $$1$$, which is k! (k factorial).",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "a343428l'hopital16a-h4-s2",
+                "id": "a343428l'hopital16a-h4-h7",
                 "type": "hint",
                 "dependencies": [
-                    "a343428l'hopital16a-h4-s1"
+                    "a343428l'hopital16a-h4-h6"
                 ],
                 "title": "Explanation",
-                "text": "No matter how many time we apply the L\u2019H\u00f4pital\u2019s Rule, the limit will always have the form $$\\frac{\\infty}{\\infty}$$. The derivative of $$e^x$$ on the numerator will always be the same. Meanwhile, as we apply the L\u2019H\u00f4pital\u2019s Rule successively, the function in the denominator will behave: $$k x^{k-1}$$, $$k \\left(k-1\\right) x^{k-2}$$, k*(k-1)*(k-2)*x**(k-3),...,k!x,k!",
+                "text": "No matter how many time we apply the L'Hopital's Rule, the limit will always have the form $$\\frac{\\infty}{\\infty}$$. The derivative of $$e^x$$ on the numerator will always be the same. Meanwhile, as we apply the L'Hopital's Rule successively, the function in the denominator will behave: $$k x^{k-1}$$, $$k \\left(k-1\\right) x^{k-2}$$, k*(k-1)*(k-2)*x**(k-3),...,k!x,k!",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "a343428l'hopital16a-h6",
+        "id": "a343428l'hopital16a-h8",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital16a-h5"
+            "a343428l'hopital16a-h4-h7"
         ],
         "title": "Evaluate the limit",
         "text": "As $$x$$ approaches $$\\infty$$, $$e^x$$ approaches infinity while k! is a constant, so the limit is $$\\infty$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

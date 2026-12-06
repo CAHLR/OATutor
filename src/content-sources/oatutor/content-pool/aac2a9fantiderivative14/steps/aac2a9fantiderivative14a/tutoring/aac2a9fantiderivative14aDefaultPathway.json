@@ -6,7 +6,7 @@
         "title": "Converting Units",
         "text": "First, convert $$60$$ $$\\frac{miles}{hour}$$ into $$x$$ $$\\frac{feet}{seconds}$$ so that the units match up..",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -18,7 +18,7 @@
         "title": "Units",
         "text": "$$1mi=5280ft, 1hr=60min$$, and $$1min=60sec$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -35,7 +35,7 @@
         "title": "Units",
         "text": "$$60$$ miles equals $$___feet$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -52,38 +52,42 @@
         "title": "Units",
         "text": "$$1$$ hour equals $$___$$ seconds.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "subHints": [
             {
-                "id": "aac2a9fantiderivative14a-h4-s1",
+                "id": "aac2a9fantiderivative14a-h4-h5",
                 "type": "scaffold",
                 "problemType": "TextBox",
                 "answerType": "arithmetic",
                 "hintAnswer": [
                     "$$88$$"
                 ],
-                "dependencies": [],
+                "dependencies": [
+                    "aac2a9fantiderivative14a-h4"
+                ],
                 "title": "Units",
                 "text": "What is $$\\frac{316800}{3600}$$?",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "aac2a9fantiderivative14a-h4-s2",
+                "id": "aac2a9fantiderivative14a-h4-h6",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "aac2a9fantiderivative14a-h4-h5"
+                ],
                 "title": "Next Step",
                 "text": "Next, find out how many seconds it takes to reach $$88$$ $$\\frac{ft}{sec}$$: divide this speed by the acceleration (in ft/sec**2).",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "aac2a9fantiderivative14a-h5",
+        "id": "aac2a9fantiderivative14a-h7",
         "type": "scaffold",
         "problemType": "TextBox",
         "answerType": "arithmetic",
@@ -91,12 +95,12 @@
             "$$7.333$$"
         ],
         "dependencies": [
-            "aac2a9fantiderivative14a-h4"
+            "aac2a9fantiderivative14a-h4-h6"
         ],
         "title": "Seconds",
         "text": "What is $$\\frac{88}{12}$$? Round to the third decimal place.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

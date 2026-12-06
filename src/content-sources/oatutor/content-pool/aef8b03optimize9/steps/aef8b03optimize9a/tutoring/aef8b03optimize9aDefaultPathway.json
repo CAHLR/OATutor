@@ -23,7 +23,7 @@
         "title": "$$S=___$$?",
         "text": "What is $$S=___$$ in terms of $$x$$ and $$y$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$4x y+x^2$$",
@@ -39,7 +39,7 @@
         "title": "Volume",
         "text": "Let V equal the volume of the box. Find the equation that represents $$V=___$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -56,16 +56,16 @@
         "title": "$$V=___$$?",
         "text": "In terms of the box's dimensions, what is V in terms of $$x$$ and $$y$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
         "id": "aef8b03optimize9a-h5",
         "type": "scaffold",
         "problemType": "TextBox",
-        "answerType": "string",
+        "answerType": "arithmetic",
         "hintAnswer": [
-            "216"
+            "$$216$$"
         ],
         "dependencies": [
             "aef8b03optimize9a-h4"
@@ -73,7 +73,7 @@
         "title": "Volume",
         "text": "According to the information provided in the problem, $$V=216$$. Therefore, $$x^2 y$$ equals what numeric value?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -85,7 +85,7 @@
         "title": "S(x)",
         "text": "Rewrite the surface area equation as a function in terms of $$x$$ only.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -102,7 +102,7 @@
         "title": "Solving for $$y$$",
         "text": "Solving for the constraint equation for $$y$$, $$y=___$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\frac{216}{x^2}$$",
@@ -120,10 +120,10 @@
         "dependencies": [
             "aef8b03optimize9a-h7"
         ],
-        "title": "Subsitute $$y$$",
+        "title": "Substitute $$y$$",
         "text": "Substitute $$y$$ in $$4xy+x^2$$ with $$y=\\frac{216}{x^2}$$. Thus, we can rewrite $$S(x)=___$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -135,7 +135,7 @@
         "title": "Domain",
         "text": "Find the domain of interest.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -152,7 +152,7 @@
         "title": "Left Endpoint",
         "text": "Because we need $$x^2 y=216$$, also written as $$y=\\frac{216}{x^2}$$, we cannot have $$x=___$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -169,7 +169,7 @@
         "title": "Right Endpoint",
         "text": "Fill in the blank. X is allowed to have any $$___$$ value.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "positive",
@@ -191,7 +191,7 @@
         "title": "Domain in Mathmatical Connotation",
         "text": "Write the domain in this format. Ex: \"[3, 8)\"",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$(0,\\infty)$$",
@@ -207,7 +207,7 @@
         "title": "Find Critical Point",
         "text": "Find the x-value for when S(x) is at a minimum by finding the derivative.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -224,7 +224,7 @@
         "title": "Find S'(x)",
         "text": "What is S'(x)?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$-\\left(\\frac{864}{x^2}\\right)+2x$$",
@@ -237,7 +237,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$6\\sqrt[3]{2}$$"
+            "$$6\\times2^{\\frac{1}{3}}$$"
         ],
         "dependencies": [
             "aef8b03optimize9a-h14"
@@ -245,10 +245,10 @@
         "title": "Find $$S'(x)=0$$",
         "text": "Set $$S'(x)=0$$ to find the critical point and solve for $$x$$. $$X=___$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
-            "$$6\\sqrt[3]{2}$$",
+            "$$6\\times2^{\\frac{1}{3}}$$",
             "$$6\\sqrt{2}$$"
         ]
     },
@@ -264,14 +264,15 @@
             "aef8b03optimize9a-h15"
         ],
         "title": "Max or Min",
-        "text": "$$x=6\\sqrt[3]{2}$$ is the only critical point of S and the absolute minimum. True or False?",
+        "text": "$$x=6\\times2^{\\frac{1}{3}}$$ is the only critical point of S and the absolute minimum. True or False?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "False",
             "TRUE",
-            "True"
+            "True",
+            "true"
         ]
     }
 ]

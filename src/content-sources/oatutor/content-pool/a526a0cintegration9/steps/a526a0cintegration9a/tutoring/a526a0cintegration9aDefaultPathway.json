@@ -6,7 +6,7 @@
         "title": "Reciprocal Function",
         "text": "Using the basic integration formula $$\\int \\frac{1}{x} \\,dx=\\ln\\left(|x|\\right)+C$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -23,7 +23,7 @@
         "title": "Integration",
         "text": "What is the result of integration?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\frac{1}{2} \\ln\\left(|x|\\right)+C$$",
@@ -32,13 +32,15 @@
         ],
         "subHints": [
             {
-                "id": "a526a0cintegration9a-h2-s1",
+                "id": "a526a0cintegration9a-h2-h3",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "a526a0cintegration9a-h2"
+                ],
                 "title": "Failing to apply Power Rule",
                 "text": "As the function can be rewritten as $$\\int \\frac{1}{2} x^{\\left(-1\\right)} \\,dx$$, we realize the Power Rule for Integrals would put $$0$$ in the denominator, which is undefined. We have to use another method.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]

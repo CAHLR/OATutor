@@ -4,7 +4,7 @@
         "type": "hint",
         "dependencies": [],
         "title": "Indeterminate form",
-        "text": "As $$x$$ approaches $$\\infty$$, $$x$$ approaches infinity and $$sin\\left(\\frac{1}{x}\\right)$$ approaches $$0$$, so the limit has the indeterminate form $$0\\infty$$ and we rewrite the product as a quotient to apply L\u2019H\u00f4pital\u2019s Rule.",
+        "text": "As $$x$$ approaches $$\\infty$$, $$x$$ approaches infinity and $$sin\\left(\\frac{1}{x}\\right)$$ approaches $$0$$, so the limit has the indeterminate form $$0\\infty$$ and we rewrite the product as a quotient to apply L'Hopital's Rule.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -39,7 +39,7 @@
         "dependencies": [
             "a343428l'hopital21a-h3"
         ],
-        "title": "Apply L\u2019H\u00f4pital\u2019s Rule",
+        "title": "Apply L'Hopital's Rule",
         "text": "Differentiate the denominator and the numerator separately: $$\\lim_{x\\to\\infty} \\frac{\\frac{d}{dx} sin\\left(\\frac{1}{x}\\right)}{\\frac{d}{dx} \\frac{1}{x}}$$",
         "variabilization": {},
         "oer": "",
@@ -57,7 +57,7 @@
             "a343428l'hopital21a-h4"
         ],
         "title": "Find the derivative",
-        "text": "What is the answer of the function after L\u2019H\u00f4pital\u2019s Rule is applied?",
+        "text": "What is the answer of the function after L'Hopital's Rule is applied?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -69,14 +69,16 @@
         ],
         "subHints": [
             {
-                "id": "a343428l'hopital21a-h5-s1",
+                "id": "a343428l'hopital21a-h5-h6",
                 "type": "scaffold",
                 "problemType": "TextBox",
                 "answerType": "arithmetic",
                 "hintAnswer": [
                     "$$\\frac{-cos\\left(\\frac{1}{x}\\right)}{x^2}$$"
                 ],
-                "dependencies": [],
+                "dependencies": [
+                    "a343428l'hopital21a-h5"
+                ],
                 "title": "Chain Rule",
                 "text": "What is the derivative of $$sin\\left(\\frac{1}{x}\\right)$$?",
                 "variabilization": {},
@@ -86,10 +88,10 @@
         ]
     },
     {
-        "id": "a343428l'hopital21a-h6",
+        "id": "a343428l'hopital21a-h7",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital21a-h5"
+            "a343428l'hopital21a-h5-h6"
         ],
         "title": "Simplify",
         "text": "$$\\frac{\\left(-\\frac{1}{x^2}\\right) cos\\left(\\frac{1}{x}\\right)}{\\left(-\\frac{1}{x^2}\\right)}=cos\\left(\\frac{1}{x}\\right)$$",
@@ -98,10 +100,10 @@
         "license": ""
     },
     {
-        "id": "a343428l'hopital21a-h7",
+        "id": "a343428l'hopital21a-h8",
         "type": "hint",
         "dependencies": [
-            "a343428l'hopital21a-h6"
+            "a343428l'hopital21a-h7"
         ],
         "title": "Evaluate the limit",
         "text": "$$cos\\left(\\frac{1}{\\infty}\\right)=cos(0)=1$$",

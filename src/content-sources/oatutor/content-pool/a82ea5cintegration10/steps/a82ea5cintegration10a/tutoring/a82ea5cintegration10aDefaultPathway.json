@@ -1,0 +1,88 @@
+[
+    {
+        "id": "a82ea5cintegration10a-h1",
+        "type": "hint",
+        "dependencies": [],
+        "title": "Separating the terms",
+        "text": "We will start by separating the $$2$$ terms in this integral and apply the basic integration rules to each of them.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration10a-h2",
+        "type": "hint",
+        "dependencies": [
+            "a82ea5cintegration10a-h1"
+        ],
+        "title": "Separating the terms",
+        "text": "$$\\int \\frac{x-1}{x^2} \\,dx=\\int \\frac{x}{x^2} \\,dx-\\int \\frac{1}{x^2} \\,dx=\\int \\frac{1}{x} \\,dx-\\int \\frac{1}{x^2} \\,dx$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration10a-h3",
+        "type": "scaffold",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
+        "hintAnswer": [
+            "$$\\ln\\left(|x|\\right)$$"
+        ],
+        "dependencies": [
+            "a82ea5cintegration10a-h2"
+        ],
+        "title": "Integrating the first term",
+        "text": "What is the integration of the first term?",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration10a-h4",
+        "type": "scaffold",
+        "problemType": "MultipleChoice",
+        "answerType": "string",
+        "hintAnswer": [
+            "$$x^{\\left(-1\\right)}$$"
+        ],
+        "dependencies": [
+            "a82ea5cintegration10a-h3"
+        ],
+        "title": "Integrating the second term",
+        "text": "What is the integration of the second term?",
+        "variabilization": {},
+        "oer": "",
+        "license": "",
+        "choices": [
+            "$$-x^{\\left(-1\\right)}$$",
+            "$$x^{\\left(-1\\right)}$$"
+        ],
+        "subHints": [
+            {
+                "id": "a82ea5cintegration10a-h4-h5",
+                "type": "hint",
+                "dependencies": [
+                    "a82ea5cintegration10a-h4"
+                ],
+                "title": "Integrating the second term",
+                "text": "$$-\\int \\frac{1}{x^2} \\,dx=-\\int x^{\\left(-2\\right)} \\,dx=x^{\\left(-1\\right)}$$",
+                "variabilization": {},
+                "oer": "",
+                "license": ""
+            }
+        ]
+    },
+    {
+        "id": "a82ea5cintegration10a-h6",
+        "type": "hint",
+        "dependencies": [
+            "a82ea5cintegration10a-h4-h5"
+        ],
+        "title": "Combine two integrations",
+        "text": "$$\\ln\\left(|x|\\right)+x^{\\left(-1\\right)}+C$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    }
+]

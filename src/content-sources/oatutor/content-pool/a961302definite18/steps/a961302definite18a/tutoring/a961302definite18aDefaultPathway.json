@@ -4,19 +4,21 @@
         "type": "hint",
         "dependencies": [],
         "title": "Apply the Integral of a Sum and Difference Property",
-        "text": "For addition, $$\\int_{a}**{b}\\left(f(x)+g(x)\\right)dx=\\int_{a}**{b}f(x)\\,dx+\\int_{a}**{b}g(x)\\,dx$$ In other words, the integral of a sum is the sum of the integrals. For subtraction, $$\\int_{a}**{b}\\left(f(x)-g(x)\\right)dx=\\int_{a}**{b}f(x)\\,dx-\\int_{a}**{b}g(x)\\,dx$$ This means separating the terms into four different integrals with the appropriate sign.",
+        "text": "For addition, $$\\int_{a}^{b} f{\\left(x\\right)}+g{\\left(x\\right)} \\,dx=\\int_{a}^{b} f(x) \\,dx+\\int_{a}^{b} g(x) \\,dx$$ In other words, the integral of a sum is the sum of the integrals. For subtraction, $$\\int_{a}^{b} f(x)-g(x) \\,dx=\\int_{a}^{b} f(x) \\,dx-\\int_{a}^{b} g(x) \\,dx$$ This means separating the terms into four different integrals with the appropriate sign.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
         "id": "a961302definite18a-h2",
         "type": "hint",
-        "dependencies": [],
+        "dependencies": [
+            "a961302definite18a-h1"
+        ],
         "title": "Given Information",
         "text": "Consider the given information and substitute in the appropriate values.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,26 +29,30 @@
         "hintAnswer": [
             "$$\\frac{7}{12}$$"
         ],
-        "dependencies": [],
+        "dependencies": [
+            "a961302definite18a-h2"
+        ],
         "title": "Evaluate the Integrals",
         "text": "After substituting the values, we can evaluate the integrals.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "subHints": [
             {
-                "id": "a961302definite18a-h3-s1",
+                "id": "a961302definite18a-h3-h4",
                 "type": "scaffold",
                 "problemType": "TextBox",
                 "answerType": "arithmetic",
                 "hintAnswer": [
                     "$$\\frac{7}{12}$$"
                 ],
-                "dependencies": [],
+                "dependencies": [
+                    "a961302definite18a-h3"
+                ],
                 "title": "Evaluate the Integrals",
                 "text": "What is $$1-\\frac{1}{2}+\\frac{1}{3}-\\frac{1}{4}$$?",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]

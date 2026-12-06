@@ -4,19 +4,21 @@
         "type": "hint",
         "dependencies": [],
         "title": "Apply the Integral of a Difference Property",
-        "text": "For subtraction, $$\\int_{a}**{b}\\left(f(x)-g(x)\\right)dx=\\int_{a}**{b}f(x)\\,dx-\\int_{a}**{b}g(x)\\,dx$$ This means separating the terms into two different integrals with the appropriate sign.",
+        "text": "For subtraction, $$\\int_{a}^{b} f(x)-g(x) \\,dx=\\int_{a}^{b} f(x) \\,dx-\\int_{a}^{b} g(x) \\,dx$$ This means separating the terms into two different integrals with the appropriate sign.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
         "id": "a961302definite19a-h2",
         "type": "hint",
-        "dependencies": [],
+        "dependencies": [
+            "a961302definite19a-h1"
+        ],
         "title": "Given Information",
         "text": "Consider the given information and substitute in the appropriate values.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,26 +29,30 @@
         "hintAnswer": [
             "$$\\frac{23}{4}$$"
         ],
-        "dependencies": [],
+        "dependencies": [
+            "a961302definite19a-h2"
+        ],
         "title": "Evaluate the Integrals",
         "text": "After substituting the values, we can evaluate the integrals. What is the result of evaluating the integrals?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "subHints": [
             {
-                "id": "a961302definite19a-h3-s1",
+                "id": "a961302definite19a-h3-h4",
                 "type": "scaffold",
                 "problemType": "TextBox",
                 "answerType": "arithmetic",
                 "hintAnswer": [
                     "$$\\frac{23}{4}$$"
                 ],
-                "dependencies": [],
+                "dependencies": [
+                    "a961302definite19a-h3"
+                ],
                 "title": "Evaluate the Integrals",
                 "text": "What is $$7-\\frac{5}{4}$$?",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]

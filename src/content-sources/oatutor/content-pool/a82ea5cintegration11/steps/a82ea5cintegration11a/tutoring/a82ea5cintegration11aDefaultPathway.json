@@ -1,0 +1,70 @@
+[
+    {
+        "id": "a82ea5cintegration11a-h1",
+        "type": "hint",
+        "dependencies": [],
+        "title": "Separating the terms",
+        "text": "We will start by separating the $$2$$ terms in this integral and apply the basic integration rules to each of them.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration11a-h2",
+        "type": "hint",
+        "dependencies": [
+            "a82ea5cintegration11a-h1"
+        ],
+        "title": "Separating the terms",
+        "text": "$$\\int_{0}^{pi} sin(x)-cos(x) \\,dx=\\int_{0}^{pi} sin(x) \\,dx-\\int_{0}^{pi} cos(x) \\,dx$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration11a-h3",
+        "type": "scaffold",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
+        "hintAnswer": [
+            "$$-cos(x)$$"
+        ],
+        "dependencies": [
+            "a82ea5cintegration11a-h2"
+        ],
+        "title": "Integrating the first term",
+        "text": "What is the integration of the first term?",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration11a-h4",
+        "type": "scaffold",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
+        "hintAnswer": [
+            "sin(x)"
+        ],
+        "dependencies": [
+            "a82ea5cintegration11a-h3"
+        ],
+        "title": "Integrating the second term",
+        "text": "What is the integration of the second term?",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a82ea5cintegration11a-h5",
+        "type": "hint",
+        "dependencies": [
+            "a82ea5cintegration11a-h4"
+        ],
+        "title": "Combine two integrations",
+        "text": "$$\\left(-cos\\left(\\pi\\right)+cos\\left(0\\right)\\right)-sin\\left(\\pi\\right)-sin\\left(0\\right)=1+1-0-0=2$$",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    }
+]

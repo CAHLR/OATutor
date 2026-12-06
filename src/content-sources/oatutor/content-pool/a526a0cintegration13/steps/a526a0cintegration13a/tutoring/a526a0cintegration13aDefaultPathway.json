@@ -6,7 +6,7 @@
         "title": "Set up the integral",
         "text": "We will start by converting the word problem into a mathematical expression. The rate of change of the surface area of a sphere will be integrated from $$x=R$$ to $$x=2R$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -23,7 +23,7 @@
         "title": "Set up the integral",
         "text": "With the information given in hint $$1$$, how can we express the integral?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
             "$$\\int_{R}^{2R} 4\\pi x \\,dx$$",
@@ -33,39 +33,29 @@
         ],
         "subHints": [
             {
-                "id": "a526a0cintegration13a-h2-s1",
+                "id": "a526a0cintegration13a-h2-h3",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "a526a0cintegration13a-h2"
+                ],
                 "title": "Set up the integral",
                 "text": "The surface area of a sphere is $$4\\pi x^2$$, where $$x$$ is the radius, so its rate of change is $$8\\pi x$$. The $$8\\pi$$ can be treated as a constant.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "a526a0cintegration13a-h3",
+        "id": "a526a0cintegration13a-h4",
         "type": "hint",
         "dependencies": [
-            "a526a0cintegration13a-h2"
+            "a526a0cintegration13a-h2-h3"
         ],
         "title": "Net change theorem",
         "text": "The Net Change Theorem says that when $$x$$ changes from a to $$b$$, the change in F(x) is $$F(b)-F(a)=\\int_{a}^{b} F'(x) \\,dx$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a526a0cintegration13a-h4",
-        "type": "hint",
-        "dependencies": [
-            "a526a0cintegration13a-h3"
-        ],
-        "title": "Calculate the derivative",
-        "text": "$$F'(x)=\\frac{d}{dx}\\left(4\\pi{}x**2\\right)=8\\pi{}x$$",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -74,10 +64,10 @@
         "dependencies": [
             "a526a0cintegration13a-h4"
         ],
-        "title": "Compute the integral",
-        "text": "$$\\int_{R}^{2R} 8\\pi x \\,dx=\\frac{8\\pi x^2}{2}$$ with $$x$$ running from $$x=R$$ to $$x=2R$$",
+        "title": "Calculate the derivative",
+        "text": "F'(x)=(d)/(dx)(4pi{}x**2)=8pi{}x",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -86,10 +76,22 @@
         "dependencies": [
             "a526a0cintegration13a-h5"
         ],
-        "title": "Evaluate",
-        "text": "$$\\frac{8\\pi(2R)**2}{2}-\\frac{8\\pi{}R**2}{2}=12\\pi{}R**2$$",
+        "title": "Compute the integral",
+        "text": "$$\\int_{R}^{2R} 8\\pi x \\,dx=\\frac{8\\pi x^2}{2}$$ with $$x$$ running from $$x=R$$ to $$x=2R$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a526a0cintegration13a-h7",
+        "type": "hint",
+        "dependencies": [
+            "a526a0cintegration13a-h6"
+        ],
+        "title": "Evaluate",
+        "text": "(8pi(2R)**2)/(2)-(8pi{}R**2)/(2)=12pi{}R**2",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]
