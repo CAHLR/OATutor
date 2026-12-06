@@ -1,36 +1,12 @@
 [
     {
-        "id": "a524aa3PreciseLim13c-h1",
-        "type": "hint",
-        "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "We are trying to prove that for the limit, the function must be closer to epsilon than L for the limit $$\\lim_{x\\toa} f(x)=L)$$. The general form we are proving is $$|f{\\left(x\\right)}-L|<\\epsilon$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a524aa3PreciseLim13c-h2",
-        "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim13c-h1"
-        ],
-        "title": "Determining the Function",
-        "text": "First we need to determine the function, we can do this by simplifying the function inside the limit into $$x+3$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
         "id": "a524aa3PreciseLim13c-h3",
         "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim13c-h2"
-        ],
-        "title": "Determining L",
-        "text": "From the aforementioned general form, the L we are looking for is on the opposite side of the equal sign of the limit.",
+        "dependencies": [],
+        "title": "Use the Simplified Function",
+        "text": "The output error is $$|x+3-6|$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +15,34 @@
         "dependencies": [
             "a524aa3PreciseLim13c-h3"
         ],
-        "title": "Defining epsilon",
-        "text": "Since we set delta $$=$$ epsilon earlier, then our epsilon must be greater than $$|x-3|$$ as we found in the previous step.",
+        "title": "Simplify the Error",
+        "text": "$$|x+3-6|=|x-3|$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim13c-h5",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim13c-h4"
+        ],
+        "title": "Apply the Delta Choice",
+        "text": "Since $$|x-3|<\\delta$$ and $$delta=epsilon$$, the output error is less than epsilon.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim13c-h6",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim13c-h5"
+        ],
+        "title": "Conclude",
+        "text": "Therefore lim_x->3 $$\\frac{x^2-9}{x-3}=6$$.",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]

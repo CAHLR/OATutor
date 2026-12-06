@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction2a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "Start directly with the definition of the Derivative Function. $$f'(x)=\\lim_{h\\to0} \\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$",
+        "title": "Use the Derivative Definition",
+        "text": "Start with f'(x)=lim_h->0 $$\\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction2a-h1"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$f'(x)=\\lim_{h\\to0} \\frac{\\left(x+h\\right)^2-2\\left(x+h\\right)-x^2-2x}{h}$$",
+        "title": "Substitute",
+        "text": "Insert $$f{\\left(x+h\\right)}$$ and f(x) for $$f(x)=x^2-2x$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction2a-h2"
         ],
-        "title": "Expand",
-        "text": "Expand $$\\left(x+h\\right)^2-2\\left(x+h\\right)$$ and simplify",
+        "title": "Expand the Numerator",
+        "text": "Expand, combine like terms, and keep the quotient over $$h$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -39,20 +39,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} \\frac{2xh-2h+h^2}{h}$$"
+            "lim_h->0(2*x*h-2*h+h**2)/h"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction2a-h3"
         ],
-        "title": "Simplify",
-        "text": "What will you get?",
+        "title": "Write the Expanded Limit",
+        "text": "Which expanded limit is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} \\frac{2xh-2h+h^2}{h}$$",
-            "$$\\lim_{h\\to0} \\frac{xh-h+h^2}{h}$$",
-            "$$\\lim_{h\\to0} \\frac{xh-3h}{h}$$"
+            "lim_h->0(2*x*h-2*h+h**2)/h",
+            "lim_h->0(x*h-h+h**2)/h",
+            "lim_h->0(x*h-3*h)/h"
         ]
     },
     {
@@ -61,8 +61,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction2a-h4"
         ],
-        "title": "Simplify",
-        "text": "Factor out $$h$$ from numerator and cancel $$h$$ out",
+        "title": "Cancel $$h$$",
+        "text": "Factor $$h$$ from the numerator and cancel it for $$h \\neq 0$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -73,20 +73,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} 2x-2+h$$"
+            "lim_h->0(2*x-2+h)"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction2a-h5"
         ],
-        "title": "Simplify",
-        "text": "What will you get?",
+        "title": "Write the Simplified Limit",
+        "text": "Which simplified limit is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} x+h$$",
-            "$$\\lim_{h\\to0} (2x-h)$$",
-            "$$\\lim_{h\\to0} 2x-2+h$$"
+            "lim_h->0(x+h)",
+            "lim_h->0(2*x-h)",
+            "lim_h->0(2*x-2+h)"
         ]
     },
     {
@@ -96,7 +96,7 @@
             "acf60f3DerivativeFunction2a-h6"
         ],
         "title": "Evaluate the Limit",
-        "text": "To get a final answer, Evaluate the Limit by inserting $$h=0$$",
+        "text": "Set $$h=0$$ in the simplified expression to obtain the derivative function.",
         "variabilization": {},
         "oer": "",
         "license": ""

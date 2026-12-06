@@ -3,8 +3,8 @@
         "id": "a39b8a0def14a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Equation",
-        "text": "The derivative of the function f(x) at a is defined by $$\\lim_{x\\toa} \\frac{f{\\left(x\\right)}-f{\\left(a\\right)}}{x-a}$$.",
+        "title": "Use the Derivative Definition",
+        "text": "Use lim_x->2 $$\\frac{f{\\left(x\\right)}-f{\\left(2\\right)}}{x-2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "a39b8a0def14a-h1"
         ],
-        "title": "Plugging In",
-        "text": "Plug $$2$$ into a and expand the equation.",
+        "title": "Substitute",
+        "text": "The difference quotient is $$\\frac{\\frac{1}{x}-\\frac{1}{2}}{x-2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "a39b8a0def14a-h2"
         ],
-        "title": "Simplify",
-        "text": "Simplify the resulting equation: $$\\frac{\\frac{1}{x}-\\frac{1}{2}}{x-2}$$",
+        "title": "Simplify and Evaluate",
+        "text": "The quotient simplifies to $$\\frac{-1}{2x}$$, so $$f'(2)=\\frac{\\left(-1\\right)}{4}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

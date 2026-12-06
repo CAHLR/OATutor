@@ -3,8 +3,8 @@
         "id": "a39b8a0def9a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Tangent Line Equation",
-        "text": "The tangent line to f(x) at a is the line passing through the point (a,f(a)) having slope $$\\lim_{h\\to0} \\frac{f{\\left(a+h\\right)}-f{\\left(a\\right)}}{h}$$.",
+        "title": "Use the Derivative Definition",
+        "text": "Use lim_h->0 $$\\frac{f\\left(-2+h\\right)-f\\left(-2\\right)}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "a39b8a0def9a-h1"
         ],
-        "title": "Plugging In",
-        "text": "As $$a=-2$$ in this equation, plug $$-2$$ into f(a).",
+        "title": "Substitute",
+        "text": "The quotient is $$\\frac{2-3{\\left(-2+h\\right)}^2-2-3{\\left(-2\\right)}^2}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "a39b8a0def9a-h2"
         ],
-        "title": "Simplify",
-        "text": "Simplify the resulting equation: $$\\frac{2-3\\left(h-2\\right)^2-2-3{\\left(-2\\right)}^2}{h}$$",
+        "title": "Simplify and Evaluate",
+        "text": "It simplifies to $$12-3h$$, whose limit is $$12$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

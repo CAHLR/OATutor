@@ -50,7 +50,7 @@
             "ac1df14related5a-h3"
         ],
         "title": "Differentiate Both Sides",
-        "text": "Next step is to differentiate both sides of the equation with respect to time (t) to relate $$\\frac{dx}{dt}$$, $$\\frac{dy}{dt}$$, and $$\\frac{dz}{dt}$$",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -61,7 +61,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$2x\\left(\\frac{dx}{dt}\\right)+2y\\left(\\frac{dy}{dt}\\right)=2z\\left(\\frac{dz}{dt}\\right)$$"
+            "$$2x \\frac{dx}{dt}+2y \\frac{dy}{dt}=2z \\frac{dz}{dt}$$"
         ],
         "dependencies": [
             "ac1df14related5a-h4"
@@ -72,7 +72,7 @@
         "oer": "",
         "license": "",
         "choices": [
-            "$$2x\\left(\\frac{dx}{dt}\\right)+2y\\left(\\frac{dy}{dt}\\right)=2z$$",
+            "$$2x \\frac{dx}{dt}+2y \\frac{dy}{dt}=2z \\frac{dz}{dt}$$",
             "$$2\\left(\\frac{dx}{dt}\\right)+2\\left(\\frac{dy}{dt}\\right)=2\\left(\\frac{dy}{dt}\\right)$$",
             "$$x^2 \\frac{dx}{dt}+y^2 \\frac{dy}{dt}=z^2 \\frac{dz}{dt}$$",
             "$$2x\\left(\\frac{dx}{dt}\\right)+2y\\left(\\frac{dy}{dt}\\right)=2z\\left(\\frac{dz}{dt}\\right)$$"
@@ -114,7 +114,7 @@
             "ac1df14related5a-h7"
         ],
         "title": "Plug In $$x$$, $$y$$, $$z$$, $$\\frac{dx}{dt}$$, $$\\frac{dy}{dt}$$",
-        "text": "Final step is to plug in the values of $$x$$, $$y$$, $$z$$, $$\\frac{dx}{dt}$$, $$\\frac{dy}{dt}$$, into the differentiated equation to find $$\\frac{dz}{dt}$$",
+        "text": "Substitute the known measurements and signed rates,then solve for the requested rate.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -151,7 +151,7 @@
             "$$\\frac{-300mi}{h}$$"
         ],
         "dependencies": [
-            "ac1df14related5a-h8"
+            "ac1df14related5a-h9"
         ],
         "title": "Plug In $$\\frac{dy}{dt}$$",
         "text": "What is dy/dt?(we are given this value)",

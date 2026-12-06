@@ -3,31 +3,31 @@
         "id": "a969466InverseFunc24a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Inverse Function",
-        "text": "The inverse function determines the time according to distance traveled To find the inverse, solve the equation $$y=f(x)$$ for $$x$$ and then interchange the variables $$x$$ and $$y$$.",
+        "title": "Solve for $$t$$",
+        "text": "Start with $$s=-6cos\\left(\\frac{\\pi t}{2}\\right)$$, divide by $$-6$$, and apply $${cos}^{\\left(-1\\right)}$$.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
     },
     {
-        "id": "a969466InverseFunc24a-s1",
+        "id": "a969466InverseFunc24a-h2",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{2{cos}^{\\left(-1\\right)} \\left(-\\frac{s}{6}\\right)}{\\pi}$$"
+            "$$\\frac{2{cos}^{\\left(-1\\right)} \\frac{\\left(-s\\right)}{6}}{\\pi}$$"
         ],
         "dependencies": [
             "a969466InverseFunc24a-h1"
         ],
-        "title": "Inverses",
-        "text": "What is the inverse function of s(t)?",
+        "title": "Inverse Formula",
+        "text": "Which formula gives $$t$$ in terms of s?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": "",
         "choices": [
-            "$$\\frac{2{cos}^{\\left(-1\\right)} \\left(-\\frac{s}{6}\\right)}{\\pi}$$",
-            "$$2{sin}^{\\left(-1\\right)} cos6$$",
+            "$$\\frac{2{cos}^{\\left(-1\\right)} \\frac{\\left(-s\\right)}{6}}{\\pi}$$",
+            "$$\\frac{2{sin}^{\\left(-1\\right)} cos\\left(6\\right)}{\\pi}$$",
             "$$-6{cos}^{\\left(-1\\right)} s^2$$",
             "$${sin}^{\\left(-1\\right)} 3s$$"
         ]

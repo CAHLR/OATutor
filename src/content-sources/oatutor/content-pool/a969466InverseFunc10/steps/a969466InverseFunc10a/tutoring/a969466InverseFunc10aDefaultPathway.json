@@ -4,7 +4,7 @@
         "type": "hint",
         "dependencies": [],
         "title": "Composition Definition of Inverses",
-        "text": "If $$f(g(x))=x$$ for all $$x$$ in the domain g, and if $$g(f(x))=x$$ for all $$x$$ in the domain, then f and g are inverses.",
+        "text": "The functions are inverses if $$f(g(x))=x$$ and $$g(f(x))=x$$ for every allowed $$x$$.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
@@ -20,7 +20,7 @@
         "dependencies": [
             "a969466InverseFunc10a-h1"
         ],
-        "title": "Function g(x) in Function f(x)",
+        "title": "Compose f with g",
         "text": "What is f(g(x))?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
@@ -32,7 +32,7 @@
         ]
     },
     {
-        "id": "a969466InverseFunc10a-s2",
+        "id": "a969466InverseFunc10a-h3",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -40,9 +40,9 @@
             "$$x$$"
         ],
         "dependencies": [
-            "a969466InverseFunc10a-h1"
+            "a969466InverseFunc10a-h2"
         ],
-        "title": "Function f(x) in Function g(x)",
+        "title": "Compose g with f",
         "text": "What is g(f(x))?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",

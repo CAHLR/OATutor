@@ -1,24 +1,24 @@
 [
     {
-        "id": "a524aa3PreciseLim2b-h1",
+        "id": "a524aa3PreciseLim2b-h3",
         "type": "hint",
         "dependencies": [],
         "title": "Existential Quantifier",
-        "text": "Remember tha delta in a \u03b5-\u03b4 defintion must be greater than the distance between the variable(t in this case) and what the variable is going to (b in this case).",
+        "text": "For each $$\\epsilon>0$$, the definition requires some positive delta.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a524aa3PreciseLim2b-h2",
+        "id": "a524aa3PreciseLim2b-h4",
         "type": "hint",
         "dependencies": [
-            "a524aa3PreciseLim2b-h1"
+            "a524aa3PreciseLim2b-h3"
         ],
-        "title": "Distance",
-        "text": "Since delta must be greater than the distance between $$t$$ and $$b$$, then delta must be positive",
+        "title": "Why Delta Is Positive",
+        "text": "Delta represents a distance from the input point, so delta must be greater than $$0$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

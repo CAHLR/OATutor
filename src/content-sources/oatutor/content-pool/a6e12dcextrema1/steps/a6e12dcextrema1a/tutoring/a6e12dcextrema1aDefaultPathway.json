@@ -4,9 +4,9 @@
         "type": "hint",
         "dependencies": [],
         "title": "Finding the Derivative",
-        "text": "To find the critical points, we need to find the first derivative of the function. For reference, we can use the power rule to differentiate this function.",
+        "text": "The domain is $$x \\geq 0$$. Check $$x=0$$ because f is defined there although f' is not,and also solve $$f'(x)=0$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -15,7 +15,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$y'=\\frac{2}{x^{\\frac{1}{2}}}-2x$$"
+            "$$y'=\\frac{2}{\\sqrt{x}}-2x$$"
         ],
         "dependencies": [
             "a6e12dcextrema1a-h1"
@@ -23,10 +23,10 @@
         "title": "Finding the First Derivative",
         "text": "Find the first derivative of $$y=4x^{\\frac{1}{2}}-x^2$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
-            "$$y'=\\frac{2}{x^{\\frac{1}{2}}}+2x$$",
+            "$$y'=\\frac{2}{\\sqrt{x}}-2x$$",
             "$$y'=\\frac{2}{x^{\\left(-\\frac{1}{2}\\right)}}+2x$$",
             "$$y'=\\frac{2}{x^{\\frac{1}{2}}}-2x$$"
         ]
@@ -38,9 +38,9 @@
             "a6e12dcextrema1a-h2"
         ],
         "title": "Finding the Critical Point(s)",
-        "text": "The critical point(s) are the values of $$x$$ which cause the first derivative of the function to be equal to zero.",
+        "text": "Find points in the function's domain where $$f'(x)=0$$ or f'(x) does not exist.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -57,7 +57,7 @@
         "title": "Solve for X That Sets the First Derivative at Zero",
         "text": "Solve for $$x$$ in the following: $$0=\\frac{2}{x^{\\frac{1}{2}}}-2x$$",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

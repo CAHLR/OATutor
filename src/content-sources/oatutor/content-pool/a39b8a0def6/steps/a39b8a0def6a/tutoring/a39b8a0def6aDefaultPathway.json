@@ -3,8 +3,8 @@
         "id": "a39b8a0def6a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Tangent Line Equation",
-        "text": "The tangent line to f(x) at a is the line passing through the point (a,f(a)) having slope $$\\lim_{h\\to0} \\frac{f{\\left(a+h\\right)}-f{\\left(a\\right)}}{h}$$.",
+        "title": "Use the Derivative Definition",
+        "text": "Use lim_h->0 $$\\frac{f{\\left(2+h\\right)}-f{\\left(2\\right)}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "a39b8a0def6a-h1"
         ],
-        "title": "Plugging In",
-        "text": "As $$a=2$$ in this equation, plug $$2$$ into every f(a).",
+        "title": "Substitute",
+        "text": "The quotient is $$\\frac{3-4\\left(2+h\\right)-3-4\\times2}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "a39b8a0def6a-h2"
         ],
-        "title": "Simplify",
-        "text": "Simplify the resulting equation: $$\\frac{3-4\\left(2+h\\right)-\\left(-4\\times2\\right)}{h}$$",
+        "title": "Simplify and Evaluate",
+        "text": "It simplifies to $$-4$$, so the limit is $$-4$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

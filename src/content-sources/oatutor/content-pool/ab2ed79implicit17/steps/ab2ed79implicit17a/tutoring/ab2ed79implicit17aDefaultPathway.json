@@ -4,7 +4,7 @@
         "type": "hint",
         "dependencies": [],
         "title": "Implicit Differentiation",
-        "text": "Use implicit differentiation to find $$\\frac{dy}{dx}$$. Differentiate both sides of the equation, then simplify.",
+        "text": "Use implicit differentiation to find $$\\frac{dy}{dx}$$. Differentiate both sides of the equation,then simplify.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,7 +15,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$-\\sqrt{\\frac{1-y^2}{\\left(-x^2+1\\right)}}$$"
+            "$$-\\sqrt{\\frac{1-y^2}{1-x^2}}$$"
         ],
         "dependencies": [
             "ab2ed79implicit17a-h1"
@@ -26,7 +26,7 @@
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\frac{x-2y+1}{x^2}$$",
+            "$$-\\sqrt{\\frac{1-y^2}{1-x^2}}$$",
             "$$\\frac{\\left(-2x-y\\right)}{x+2y}$$",
             "$$\\frac{x+y}{3y}$$",
             "$$\\frac{3xy}{2+x}$$",

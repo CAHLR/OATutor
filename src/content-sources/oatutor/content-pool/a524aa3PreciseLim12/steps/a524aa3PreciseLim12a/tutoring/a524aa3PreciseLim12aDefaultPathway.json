@@ -3,10 +3,10 @@
         "id": "a524aa3PreciseLim12a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "First, we need to compare the given statement to the conditional statement portion of the precise defintion of a limit form (e.g. if $$|x-a|<\\delta$$, then $$|f{\\left(x\\right)}-L|<\\epsilon$$ for the limit $$\\lim_{x\\toa} f(x)=L)$$",
+        "title": "Identify the Limit",
+        "text": "The statement concerns lim_x->(pi/(12)) $$sin\\left(2x\\right)=\\frac{1}{2}$$ with $$epsilon=0.1$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -15,10 +15,10 @@
         "dependencies": [
             "a524aa3PreciseLim12a-h1"
         ],
-        "title": "Using Information from the Statement",
-        "text": "After comparing the statement to the conditional statement portion of the precise defintion of a limit, we gain the following key information: f(x) $$=$$ $$sin\\left(2x\\right)$$, epsilon $$=$$ $$0.1$$, and our limit is $$/lim{x,(pi/12)$$, $$f(x)}=\\frac{1}{2}$$.",
+        "title": "Convert the Output Band",
+        "text": "The condition is $$0.4<sin\\left(2x\\right)<0.6$$ near $$x=\\frac{\\pi}{12}$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,10 +27,10 @@
         "dependencies": [
             "a524aa3PreciseLim12a-h2"
         ],
-        "title": "Graphing the Function",
-        "text": "Graph the function $$f(x)=\\sqrt{x-4}$$ on your graphing calculator",
+        "title": "Find the Nearby Boundaries",
+        "text": "The nearby x-values are $$\\frac{\\arcsin\\left(0.4\\right)}{2}$$ and $$\\frac{\\arcsin\\left(0.6\\right)}{2}$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +39,10 @@
         "dependencies": [
             "a524aa3PreciseLim12a-h3"
         ],
-        "title": "Solving for Delta",
-        "text": "We need to find how close to $$\\frac{\\pi}{12}$$ must $$x$$ be, if $$y$$ is within epsilon $$=$$ $$0.1$$ units of $$\\frac{1}{2}$$ on the graph. We can find this by drawing boundary lines on the graph that fulfill these conditions and making delta the distance from $$x=\\frac{\\pi}{12}$$ to the closer of the $$2$$ $$x-boundary$$ lines.",
+        "title": "Choose the Smaller Distance",
+        "text": "The smaller distance from $$\\frac{\\pi}{12}$$ is approximately $$0.056$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

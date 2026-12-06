@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction8a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "Start directly with the definition of the Derivative Function. $$f'(x)=\\lim_{h\\to0} \\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$",
+        "title": "Use the Difference Quotient",
+        "text": "Use f'(x)=lim_h->0 $$\\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction8a-h1"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$f'(x)=\\lim_{h\\to0} \\frac{2\\left(x+h\\right)^2-3\\left(x+h\\right)+1-2x^2-3x+1}{h}$$",
+        "title": "Substitute",
+        "text": "Insert $$f{\\left(x+h\\right)}$$ and f(x) for $$f(x)=2x^2-3x+1$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -28,7 +28,7 @@
             "acf60f3DerivativeFunction8a-h2"
         ],
         "title": "Expand",
-        "text": "Expand $$\\frac{2\\left(x+h\\right)^2-3\\left(x+h\\right)+1-2x^2-3x+1}{h}$$ and Simplify",
+        "text": "Expand and combine like terms in the numerator.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -39,20 +39,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} \\frac{4xh+2h^2-3h}{h}$$"
+            "lim_h->0(4*x*h+2*h**2-3*h)/h"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction8a-h3"
         ],
-        "title": "Simplify",
-        "text": "What will get?",
+        "title": "Write the Expanded First-Derivative Limit",
+        "text": "Which expression is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} \\frac{4xh+2h^2-3h}{h}$$",
-            "$$\\lim_{h\\to0} \\frac{xh+h^2-h}{h}$$",
-            "$$\\lim_{h\\to0} \\frac{4xh+2h-3}{h}$$"
+            "lim_h->0(4*x*h+2*h**2-3*h)/h",
+            "lim_h->00",
+            "lim_h->0h"
         ]
     },
     {
@@ -61,8 +61,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction8a-h4"
         ],
-        "title": "Simplify",
-        "text": "Cancel the common factor $$h$$",
+        "title": "Cancel $$h$$",
+        "text": "Factor and cancel the common $$h$$ before taking the limit.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -73,20 +73,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} 4x+2h-3$$"
+            "lim_h->0(4*x+2*h-3)"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction8a-h5"
         ],
-        "title": "Simplify",
-        "text": "What will get ?",
+        "title": "Write the Simplified First-Derivative Limit",
+        "text": "Which expression is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} 4x+2-3h$$",
-            "$$\\lim_{h\\to0} 4xh+2h-3$$",
-            "$$\\lim_{h\\to0} 4x+2h-3$$"
+            "lim_h->0(4*x+2*h-3)",
+            "lim_h->00",
+            "lim_h->0h"
         ]
     },
     {
@@ -95,10 +95,10 @@
         "dependencies": [
             "acf60f3DerivativeFunction8a-h6"
         ],
-        "title": "Evaluate the Limit",
-        "text": "Evaluate the Limit by inserting $$h=0$$",
+        "title": "Evaluate the First Limit",
+        "text": "The first derivative is $$4x-3$$.",
         "variabilization": {},
-        "oer": "https://openstax.org/details/books/calculus-volume-1 <OpenStax: Calculus Volume 1>",
+        "oer": "",
         "license": ""
     }
 ]

@@ -4,10 +4,10 @@
         "type": "hint",
         "dependencies": [],
         "title": "The Chain Rule",
-        "text": "Remember, the chain rule in Leibniz's notation tells us that $$\\frac{dy}{dx}=\\frac{dy}{du} \\frac{du}{dx}$$",
+        "text": "Use $$\\frac{dy}{dx}=\\frac{dy}{du} \\frac{du}{dx}$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>"
+        "oer": "",
+        "license": ""
     },
     {
         "id": "a2d77b8chainrule4a-h2",
@@ -16,10 +16,10 @@
             "a2d77b8chainrule4a-h1"
         ],
         "title": "Find the Derivative",
-        "text": "First, try finding the derivative of $$y$$ in terms of u. Then, find the derivative of u in terms of $$x$$. Multiplying the two should yield the correct answer.",
+        "text": "Differentiate the outer function with respect to u and the inner function with respect to $$x$$, then multiply.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>"
+        "oer": "",
+        "license": ""
     },
     {
         "id": "a2d77b8chainrule4a-h3",
@@ -35,8 +35,8 @@
         "title": "Find $$\\frac{dy}{du}$$",
         "text": "What is $$\\frac{dy}{du}$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "oer": "",
+        "license": "",
         "choices": [
             "sin(u)",
             "$$-sin(u)$$",
@@ -50,7 +50,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{-1}{8}$$"
+            "$$\\frac{\\left(-1\\right)}{8}$$"
         ],
         "dependencies": [
             "a2d77b8chainrule4a-h3"
@@ -58,13 +58,13 @@
         "title": "Find $$\\frac{du}{dx}$$",
         "text": "What is $$\\frac{du}{dx}$$?",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>",
+        "oer": "",
+        "license": "",
         "choices": [
-            "$$\\frac{-1}{8}$$",
-            "$$\\frac{-x}{8}$$",
-            "$$\\frac{-x^2}{8}$$",
-            "$$\\frac{-x^3}{8}$$"
+            "$$\\frac{\\left(-1\\right)}{8}$$",
+            "$$\\frac{\\left(-x\\right)}{8}$$",
+            "$$\\frac{\\left(-x^2\\right)}{8}$$",
+            "$$\\frac{\\left(-x^3\\right)}{8}$$"
         ]
     },
     {
@@ -74,9 +74,9 @@
             "a2d77b8chainrule4a-h4"
         ],
         "title": "Plug In and Solve in Terms of $$x$$",
-        "text": "Don't forget to plug in what we have for u in terms of $$x$$ to give our final answer in terms of $$x$$.",
+        "text": "Substitute the inner expression for u and simplify the product in terms of $$x$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": "https://creativecommons.org/licenses/by/4.0/ <CC BY 4.0>"
+        "oer": "",
+        "license": ""
     }
 ]

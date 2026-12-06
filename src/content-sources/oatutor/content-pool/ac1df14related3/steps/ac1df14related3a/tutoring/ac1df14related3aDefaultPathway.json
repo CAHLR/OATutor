@@ -4,9 +4,9 @@
         "type": "hint",
         "dependencies": [],
         "title": "Differentiate with Respect to $$t$$",
-        "text": "Differentiate both sides of this equation with respect to the variable $$t$$.",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -16,9 +16,9 @@
             "ac1df14related3a-h1"
         ],
         "title": "Differentiation Rules",
-        "text": "When differentiating with respect to $$t$$, take the derivative of every term as normal, and make sure to include $$\\frac{du}{dt}$$ (with u being the variable involved) in each term with a variable.",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,7 +27,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{2z dz}{dt}=\\frac{2x dx}{dt}+\\frac{2y dy}{dt}$$"
+            "$$2z \\frac{dz}{dt}=2x \\frac{dx}{dt}+2y \\frac{dy}{dt}$$"
         ],
         "dependencies": [
             "ac1df14related3a-h2"
@@ -35,57 +35,63 @@
         "title": "Derive First Term",
         "text": "Derive $$z^2=x^2+y^2$$ in terms of $$t$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
-            "$$\\frac{2z dz}{dt}=\\frac{2x dx}{dt}+\\frac{2y dy}{dt}$$",
+            "$$2z \\frac{dz}{dt}=2x \\frac{dx}{dt}+2y \\frac{dy}{dt}$$",
             "$$\\frac{2z dz}{dt}=\\frac{2x dx}{dt}-\\frac{2y dy}{dt}$$",
             "$$\\frac{2z^2 dz}{dt}=\\frac{2x^2 dx}{dt}+\\frac{2y^2 dy}{dt}$$",
             "$$\\frac{2dz}{dt}=\\frac{2dx}{dt}+\\frac{2dy}{dt}$$"
         ],
         "subHints": [
             {
-                "id": "ac1df14related3a-h3-s1",
+                "id": "ac1df14related3a-h3-h4",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related3a-h3"
+                ],
                 "title": "Derive Second Term",
-                "text": "The derivative of $$z^2$$ with respect to $$t$$ is $$2z \\frac{dz}{dt}$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "ac1df14related3a-h3-s2",
+                "id": "ac1df14related3a-h3-h5",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related3a-h3-h4"
+                ],
                 "title": "Derive Third Term",
-                "text": "The derivative of $$x^2$$ with respect to $$t$$ is $$2x \\frac{dx}{dt}$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "ac1df14related3a-h3-s3",
+                "id": "ac1df14related3a-h3-h6",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related3a-h3-h5"
+                ],
                 "title": "Derive Fourth Term",
-                "text": "The derivative of $$y^2$$ with respect to $$t$$ is $$2y \\frac{dy}{dt}$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "ac1df14related3a-h4",
+        "id": "ac1df14related3a-h7",
         "type": "hint",
         "dependencies": [
-            "ac1df14related3a-h3"
+            "ac1df14related3a-h3-h6"
         ],
         "title": "Use $$x$$, $$y$$, $$\\frac{dx}{dt}$$ and $$\\frac{dy}{dt}$$",
         "text": "Now, find $$z$$ from $$z^2=x^2+y^2$$, then plug in $$x$$, $$y$$, $$z$$, $$\\frac{dx}{dt}$$ and $$\\frac{dy}{dt}$$ given in the problem statement to solve for $$\\frac{dz}{dt}$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

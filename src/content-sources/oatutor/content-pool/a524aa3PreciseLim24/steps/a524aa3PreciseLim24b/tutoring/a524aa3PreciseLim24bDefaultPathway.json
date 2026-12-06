@@ -1,48 +1,48 @@
 [
     {
-        "id": "a524aa3PreciseLim24b-h1",
+        "id": "a524aa3PreciseLim24b-h6",
         "type": "hint",
         "dependencies": [],
-        "title": "Epsilon",
-        "text": "Error tolerance is similar to the idea of how close $$x$$ must to a number if $$y$$ is epsilon away from another number.",
+        "title": "Identify Epsilon",
+        "text": "The allowed area error is $$epsilon=8$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a524aa3PreciseLim24b-h2",
+        "id": "a524aa3PreciseLim24b-h7",
         "type": "hint",
         "dependencies": [
-            "a524aa3PreciseLim24b-h1"
+            "a524aa3PreciseLim24b-h6"
         ],
-        "title": "Delta",
-        "text": "The corresponding accuracy is similar to how close our estimate of delta for $$x$$ if $$y$$ is epsilon units from another number.",
+        "title": "Identify Delta",
+        "text": "The side-length tolerance is $$delta=0.328$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a524aa3PreciseLim24b-h3",
+        "id": "a524aa3PreciseLim24b-h8",
         "type": "hint",
         "dependencies": [
-            "a524aa3PreciseLim24b-h2"
+            "a524aa3PreciseLim24b-h7"
         ],
-        "title": "\"a\" in this contex",
-        "text": "a is what $$x$$, the side lengths, are approaching.",
+        "title": "Identify a",
+        "text": "The input $$x$$ approaches the target side length $$a=12$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
-        "id": "a524aa3PreciseLim24b-h4",
+        "id": "a524aa3PreciseLim24b-h9",
         "type": "hint",
         "dependencies": [
-            "a524aa3PreciseLim24b-h3"
+            "a524aa3PreciseLim24b-h8"
         ],
-        "title": "\"L\" in this context",
-        "text": "L is the maximum value the limit if approaching, which is similar to the maximum area.",
+        "title": "Identify L",
+        "text": "The area $$x^2$$ approaches the target area $$L=144$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

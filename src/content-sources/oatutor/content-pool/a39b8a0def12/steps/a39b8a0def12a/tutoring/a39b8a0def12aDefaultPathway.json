@@ -3,8 +3,8 @@
         "id": "a39b8a0def12a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Equation",
-        "text": "The derivative of the function f(x) at a is defined by /lim{x,a}(f(x)-f(a))/(x-a).",
+        "title": "Use the Derivative Definition",
+        "text": "Use lim_x->2 $$\\frac{f{\\left(x\\right)}-f{\\left(2\\right)}}{x-2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "a39b8a0def12a-h1"
         ],
-        "title": "Plugging In",
-        "text": "Plug $$2$$ into a and expand the equation.",
+        "title": "Substitute",
+        "text": "The difference quotient is $$\\frac{x^2+9x-2^2+9\\times2}{x-2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "a39b8a0def12a-h2"
         ],
-        "title": "Simplify",
-        "text": "Simplify the resulting equation: $$\\frac{x^2+9x-2^2+9\\times2}{x-2}$$",
+        "title": "Simplify and Evaluate",
+        "text": "The numerator factors as $$\\left(x-2\\right) \\left(x+11\\right)$$, so the limit is $$13$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

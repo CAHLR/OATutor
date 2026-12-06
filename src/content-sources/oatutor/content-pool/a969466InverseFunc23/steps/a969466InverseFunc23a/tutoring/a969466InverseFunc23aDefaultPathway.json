@@ -3,8 +3,8 @@
         "id": "a969466InverseFunc23a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Inverse Function",
-        "text": "Set $$T(x)=21$$ and solve the equation for $$x$$.",
+        "title": "Isolate the Sine",
+        "text": "Set $$T(x)=21$$ and simplify to $$sin\\left(\\frac{\\pi}{6} \\left(x-4.6\\right)\\right)=\\frac{8}{9}$$.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
@@ -12,9 +12,11 @@
     {
         "id": "a969466InverseFunc23a-h2",
         "type": "hint",
-        "dependencies": [],
-        "title": "Inverse Function",
-        "text": "Taking the arcsine of sin(y) would result in $$y$$. Apply to this equation and solve.",
+        "dependencies": [
+            "a969466InverseFunc23a-h1"
+        ],
+        "title": "Find Both Solutions",
+        "text": "Use both sine angles in one cycle, then solve each equation for $$x$$.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""

@@ -5,7 +5,7 @@
     ],
     "problemType": "TextBox",
     "stepTitle": "Area of the region",
-    "stepBody": "First, identify which curve is on top. From $$0$$ to $$\\frac{\\pi}{4}$$, $$g(x)=cos(x)$$ is the upper curve. From $$\\frac{\\pi}{4}$$ to $$\\pi$$ $$f(x)=sin(x)$$ is the upper curve.##figure1.gif## ",
+    "stepBody": "The upper curve changes at $$x=\\frac{\\pi}{4}$$: use $$cos(x)-sin(x)$$ on $$[0,\\frac{\\pi}{4}]$$ and $$sin(x)-cos(x)$$ on $$[\\frac{\\pi}{4},pi]$$.##figure1.gif## ",
     "answerType": "arithmetic",
     "variabilization": {},
     "answerLatex": "$$2\\sqrt{2}$$"

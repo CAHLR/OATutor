@@ -4,9 +4,9 @@
         "type": "hint",
         "dependencies": [],
         "title": "Differentiate with Respect to $$t$$",
-        "text": "Differentiate both sides of this equation with respect to the variable $$t$$.",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -16,9 +16,9 @@
             "ac1df14related1a-h1"
         ],
         "title": "Differentiation Rules",
-        "text": "When differentiating with respect to $$t$$, take the derivative of every term as normal, and make sure to include $$\\frac{du}{dt}$$ (with u being the variable involved) in each term with a variable.",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,7 +27,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{dy}{dt}=\\frac{2x dx}{dt}$$"
+            "$$\\frac{dy}{dt}=2x \\frac{dx}{dt}$$"
         ],
         "dependencies": [
             "ac1df14related1a-h2"
@@ -35,57 +35,63 @@
         "title": "Derive First Term",
         "text": "Derive $$y=x^2+3$$ in terms of $$t$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": "",
         "choices": [
-            "$$\\frac{dy}{dt}=\\frac{2x dx}{dt}$$",
+            "$$\\frac{dy}{dt}=2x \\frac{dx}{dt}$$",
             "$$\\frac{dy}{dt}=\\frac{4x dx}{dt}$$",
             "$$\\frac{dy}{dt}=\\frac{\\left(-2x\\right) dx}{dt}$$",
             "$$\\frac{dy}{dt}=\\frac{x dx}{dt}$$"
         ],
         "subHints": [
             {
-                "id": "ac1df14related1a-h3-s1",
+                "id": "ac1df14related1a-h3-h4",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related1a-h3"
+                ],
                 "title": "Derive Second Term",
-                "text": "The derivative of $$y$$ with respect to $$t$$ is $$\\frac{dy}{dt}$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "ac1df14related1a-h3-s2",
+                "id": "ac1df14related1a-h3-h5",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related1a-h3-h4"
+                ],
                 "title": "Derive Third Term",
-                "text": "The derivative of $$x^2$$ with respect to $$t$$ is $$2x \\frac{dx}{dt}$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             },
             {
-                "id": "ac1df14related1a-h3-s3",
+                "id": "ac1df14related1a-h3-h6",
                 "type": "hint",
-                "dependencies": [],
+                "dependencies": [
+                    "ac1df14related1a-h3-h5"
+                ],
                 "title": "Derive Fourth Term",
-                "text": "The derivative of the constant $$3$$ with respect to $$t$$ is $$0$$.",
+                "text": "Differentiate the relationship with respect to time and include each changing rate.",
                 "variabilization": {},
-                "oer": "https://OATutor.io <OATutor>",
+                "oer": "",
                 "license": ""
             }
         ]
     },
     {
-        "id": "ac1df14related1a-h4",
+        "id": "ac1df14related1a-h7",
         "type": "hint",
         "dependencies": [
-            "ac1df14related1a-h3"
+            "ac1df14related1a-h3-h6"
         ],
         "title": "Use $$\\frac{dx}{dt}$$ and $$x$$",
         "text": "Now, the $$\\frac{dx}{dt}$$ and $$x$$ that were given in the problem statement can be plugged in to solve for the solution.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

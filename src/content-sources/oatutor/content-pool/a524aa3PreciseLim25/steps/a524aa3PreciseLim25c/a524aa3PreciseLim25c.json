@@ -1,16 +1,15 @@
 {
     "id": "a524aa3PreciseLim25c",
     "stepAnswer": [
-        "The statement does not hold"
+        "No"
     ],
     "problemType": "MultipleChoice",
-    "stepTitle": "Then(abs(x-1))/x-1)-L=abs(x-1)<\u03b5? What is wrong with this?",
-    "stepBody": "",
+    "stepTitle": "Compare the One-Sided Limits",
+    "stepBody": "Does lim_x->1 $$\\frac{|x-1|}{x-1}$$ exist?",
     "answerType": "string",
     "variabilization": {},
     "choices": [
-        "The statement does not hold",
-        "epsilon is undefined",
-        "L is undefined"
+        "Yes",
+        "No"
     ]
 }

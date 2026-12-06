@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction10a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "Start directly with the definition of the Derivative Function. $$f'(x)=\\lim_{h\\to0} \\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$",
+        "title": "Use the Difference Quotient",
+        "text": "Use f'(x)=lim_h->0 $$\\frac{2-3\\left(x+h\\right)-2-3x}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction10a-h1"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$f'(x)=\\lim_{h\\to0} \\frac{2-3\\left(x+h\\right)-2-3x}{h}$$",
+        "title": "Expand",
+        "text": "The numerator simplifies to $$-3h$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction10a-h2"
         ],
-        "title": "Expand",
-        "text": "Expand $$\\frac{2-3\\left(x+h\\right)-2-3x}{h}$$ and Simplify",
+        "title": "Cancel $$h$$",
+        "text": "For $$h \\neq 0$$, $$\\frac{\\left(-3h\\right)}{h}=-3$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -36,24 +36,19 @@
     {
         "id": "acf60f3DerivativeFunction10a-h4",
         "type": "scaffold",
-        "problemType": "MultipleChoice",
-        "answerType": "string",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} -3$$"
+            "$$-3$$"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction10a-h3"
         ],
-        "title": "Simplify",
-        "text": "What will get?",
+        "title": "Evaluate the First Limit",
+        "text": "What is lim_h->0(-3)?",
         "variabilization": {},
         "oer": "",
-        "license": "",
-        "choices": [
-            "$$\\lim_{h\\to0} -3x$$",
-            "$$\\lim_{h\\to0} -3$$",
-            "$$\\lim_{h\\to0} -3h$$"
-        ]
+        "license": ""
     },
     {
         "id": "acf60f3DerivativeFunction10a-h5",
@@ -61,8 +56,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction10a-h4"
         ],
-        "title": "Evaluate the Limit",
-        "text": "Evaluate the Limit by inserting $$h=0$$",
+        "title": "State the First Derivative",
+        "text": "Therefore $$f'(x)=-3$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

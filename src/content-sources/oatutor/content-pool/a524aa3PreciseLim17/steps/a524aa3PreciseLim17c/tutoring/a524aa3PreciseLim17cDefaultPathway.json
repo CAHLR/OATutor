@@ -1,36 +1,12 @@
 [
     {
-        "id": "a524aa3PreciseLim17c-h1",
-        "type": "hint",
-        "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "We are trying to prove that for the limit, the function must be closer to epsilon than L for the limit $$\\lim_{x\\toa} f(x)=L)$$. The general form we are proving is $$|f{\\left(x\\right)}-L|<\\epsilon$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a524aa3PreciseLim17c-h2",
-        "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim17c-h1"
-        ],
-        "title": "Determining the Function",
-        "text": "First we need to determine the function, we can do this by looking for the function inside the limit, which is $$x^2+2x$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
         "id": "a524aa3PreciseLim17c-h3",
         "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim17c-h2"
-        ],
-        "title": "Determining L",
-        "text": "From the aforementioned general form, the L we are looking for is on the opposite side of the equal sign of the limit.",
+        "dependencies": [],
+        "title": "Apply the Product Bound",
+        "text": "The output error is less than $$7|x-2|$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +15,34 @@
         "dependencies": [
             "a524aa3PreciseLim17c-h3"
         ],
-        "title": "Defining epsilon",
-        "text": "Since we set delta $$=$$ $$\\frac{{\\epsilon}^1}{2}$$ earlier, then our epsilon must be greater than $$2\\left(x-2\\right)$$",
+        "title": "Use the Epsilon Bound",
+        "text": "Since $$delta \\leq \\frac{\\epsilon}{7}$$, we have $$7|x-2|<\\epsilon$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim17c-h5",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim17c-h4"
+        ],
+        "title": "Why the Minimum Is Needed",
+        "text": "The bound $$delta \\leq 1$$ controls $$|x+4|$$, while $$delta \\leq \\frac{\\epsilon}{7}$$ controls the final error.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim17c-h6",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim17c-h5"
+        ],
+        "title": "Conclude",
+        "text": "Therefore lim_x->2 $$x^2+2x=8$$.",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]

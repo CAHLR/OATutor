@@ -3,8 +3,8 @@
         "id": "ad1b49dc1a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Problem-Solving Strategy: Determining Continuity at a Point",
-        "text": "Step 1: check to see if f(a) is defined. If f(a) is undefined, we need go no further. The function is not continuous at a. If f(a) is defined, continue to step $$2$$. Step 2: Compute $$\\lim_{x\\toa} f(x)$$. In some cases, we may need to do this by first computing $$\\lim_{x\\toa-} f(x)$$ and /lim{x,a+,f(x)}. If $$\\lim_{x\\toa} f(x)$$ does not exist (that is, it is not a real number), then the function is not continuous at a and the problem is solved. If $$\\lim_{x\\toa} f(x)$$ exists, then continue to step $$3$$. Step 3: Compare f(a) and $$\\lim_{x\\toa} f(x)$$. If $$\\lim_{x\\toa} f(x)$$ does not equal to f(a), then the function is not continuous at a. If $$\\lim_{x\\toa} f(x)=f(a)$$, then the function is continuous at a.",
+        "title": "Use the Definition of Continuity",
+        "text": "A function is continuous at $$x=a$$ when f(a) is defined, lim_x->a f(x) exists, and lim_x->a $$f(x)=f(a)$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "ad1b49dc1a-h1"
         ],
-        "title": "Determine f(2)",
-        "text": "Following the definitions, let\u2019s begin by trying to calculate f(2). We can see that $$f(2)=\\frac{0}{0}$$.",
+        "title": "Evaluate f(2)",
+        "text": "Direct substitution gives $$\\frac{2^2-4}{2-2}=\\frac{0}{0}$$, so f(2) is undefined.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -32,8 +32,8 @@
         "dependencies": [
             "ad1b49dc1a-h2"
         ],
-        "title": "Determine f(2)",
-        "text": "Is it defined?",
+        "title": "Check Whether f(2) Is Defined",
+        "text": "Is f(2) defined?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -54,7 +54,7 @@
             "ad1b49dc1a-h3"
         ],
         "title": "Determine Continuity",
-        "text": "Is the function continuous at $$x=2$$?",
+        "text": "Can a function be continuous at $$x=2$$ when f(2) is undefined?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -64,11 +64,13 @@
         ],
         "subHints": [
             {
-                "id": "ad1b49dc1a-h4-s1",
+                "id": "ad1b49dc1a-h4-h5",
                 "type": "hint",
-                "dependencies": [],
-                "title": "Determine Continuity",
-                "text": "The function is discontinuous at $$2$$ because f(2) is undefined.",
+                "dependencies": [
+                    "ad1b49dc1a-h4"
+                ],
+                "title": "State the Conclusion",
+                "text": "The function is not continuous at $$x=2$$ because f(2) is undefined.",
                 "variabilization": {},
                 "oer": "",
                 "license": ""

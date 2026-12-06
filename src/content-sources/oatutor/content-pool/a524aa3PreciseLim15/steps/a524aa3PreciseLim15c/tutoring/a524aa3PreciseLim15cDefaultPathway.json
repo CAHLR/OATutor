@@ -1,36 +1,12 @@
 [
     {
-        "id": "a524aa3PreciseLim15c-h1",
-        "type": "hint",
-        "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "We are trying to prove that for the limit, the function must be closer to epsilon than L for the limit $$\\lim_{x\\toa} f(x)=L)$$. The general form we are proving is $$|f{\\left(x\\right)}-L|<\\epsilon$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a524aa3PreciseLim15c-h2",
-        "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim15c-h1"
-        ],
-        "title": "Determining the Function",
-        "text": "First we need to determine the function, we can do this by simplifying the function inside the limit into $$2x+1$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
         "id": "a524aa3PreciseLim15c-h3",
         "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim15c-h2"
-        ],
-        "title": "Determining L",
-        "text": "From the aforementioned general form, the L we are looking for is on the opposite side of the equal sign of the limit.",
+        "dependencies": [],
+        "title": "Identify the Output Error",
+        "text": "The output error is $$|2x+1-5|$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +15,34 @@
         "dependencies": [
             "a524aa3PreciseLim15c-h3"
         ],
-        "title": "Defining epsilon",
-        "text": "Since we set $$delta=\\frac{\\epsilon}{2}$$ earlier, then our epsilon must be greater than $$|2x-4|$$ *2",
+        "title": "Factor the Error",
+        "text": "$$|2x-4|=2|x-2|$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim15c-h5",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim15c-h4"
+        ],
+        "title": "Apply the Delta Choice",
+        "text": "If $$|x-2|<\\frac{\\epsilon}{2}$$, then $$2|x-2|<\\epsilon$$.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim15c-h6",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim15c-h5"
+        ],
+        "title": "Conclude",
+        "text": "Therefore lim_x->2 $$\\frac{2x^2-3x-2}{x-2}=5$$.",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]

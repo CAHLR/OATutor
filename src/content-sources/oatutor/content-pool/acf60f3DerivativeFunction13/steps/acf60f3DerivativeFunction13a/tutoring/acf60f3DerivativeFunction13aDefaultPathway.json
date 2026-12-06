@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction13a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "Since $$v(t)=s\u2032(t)$$ and $$a(t)=v\u2032(t)=s''(t)$$, we begin by finding the derivative of s(t): $$s'(t)=\\lim_{h\\to0} \\frac{s\\left(t+h\\right)-s\\left(t\\right)}{h}$$",
+        "title": "Relate Position, Velocity, and Acceleration",
+        "text": "Velocity is s'(t), and acceleration is s''(t).",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h1"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$s'(t)=\\lim_{h\\to0} \\frac{\\left(t+h\\right)^3-t^3}{h}$$",
+        "title": "Find the First Difference Quotient",
+        "text": "Use s'(t)=lim_h->0 $$\\frac{\\left(t+h\\right)^3-t^3}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h2"
         ],
-        "title": "Expand",
-        "text": "Expand $$\\frac{\\left(t+h\\right)^3-t^3}{h}$$ and Simplify",
+        "title": "Expand the Cube",
+        "text": "$$\\left(t+h\\right)^3=t^3+3t^2 h+3t h^2+h^3$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -39,20 +39,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} 3t^2+3th+h^2$$"
+            "lim_h->0(3*t**2+3*t*h+h**2)"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction13a-h3"
         ],
-        "title": "Simplify",
-        "text": "What will get?",
+        "title": "Write the Simplified Velocity Limit",
+        "text": "Which expression is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} 3t^2+3th+h^2$$",
-            "$$\\lim_{h\\to0} 3t^2+3th+h$$",
-            "$$\\lim_{h\\to0} 3t^3+3th+3h^2$$"
+            "lim_h->0(3*t**2+3*t*h+h**2)",
+            "lim_h->0(3*t**2+3*t*h+h)",
+            "lim_h->0(3*t**3+3*t*h+3*h**2)"
         ]
     },
     {
@@ -61,8 +61,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h4"
         ],
-        "title": "Evaluate the Limit",
-        "text": "Evaluate the Limit by inserting $$h=0$$",
+        "title": "Evaluate the First Limit",
+        "text": "The velocity is $$v(t)=3t^2$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -78,7 +78,7 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h5"
         ],
-        "title": "Derivative of s(t)",
+        "title": "State the Velocity",
         "text": "What is s'(t)?",
         "variabilization": {},
         "oer": "",
@@ -90,8 +90,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h6"
         ],
-        "title": "Second Derivative",
-        "text": "Next, need to find s''(t) from $$s'(t)=3t^2$$",
+        "title": "Differentiate Velocity",
+        "text": "Acceleration is the derivative of $$3t^2$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -102,8 +102,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h7"
         ],
-        "title": "Second Derivative",
-        "text": "Use $$s''(t)=\\lim_{h\\to0} \\frac{\\operatorname{s'}\\left(t+h\\right)-\\operatorname{s'}\\left(t\\right)}{h}$$ to find Second Derivative",
+        "title": "Use the Second Difference Quotient",
+        "text": "Use lim_h->0 $$\\frac{3\\left(t+h\\right)^2-3t^2}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -114,8 +114,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h8"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$s''(t)=\\lim_{h\\to0} \\frac{3\\left(t+h\\right)^2-3t^2}{h}$$",
+        "title": "Expand",
+        "text": "The numerator is $$6t h+3h^2$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -126,8 +126,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h9"
         ],
-        "title": "Expand",
-        "text": "Expand $$\\frac{3\\left(t+h\\right)^2-3t^2}{h}$$ and Simplify",
+        "title": "Cancel $$h$$",
+        "text": "The quotient simplifies to $$6t+3h$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -138,20 +138,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} 6t+3h$$"
+            "lim_h->0(6*t+3*h)"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction13a-h10"
         ],
-        "title": "Simplify",
-        "text": "What will get?",
+        "title": "Write the Simplified Acceleration Limit",
+        "text": "Which expression is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} 6+3h$$",
-            "$$\\lim_{h\\to0} 6th+3$$",
-            "$$\\lim_{h\\to0} 6t+3h$$"
+            "lim_h->0(6+3*h)",
+            "lim_h->0(6*t*h+3)",
+            "lim_h->0(6*t+3*h)"
         ]
     },
     {
@@ -160,8 +160,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction13a-h11"
         ],
-        "title": "Evaluate the Limit",
-        "text": "To get a final answer, Evaluate the Limit by inserting $$h=0$$",
+        "title": "State the Result",
+        "text": "Setting $$h=0$$ gives $$a(t)=6t$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

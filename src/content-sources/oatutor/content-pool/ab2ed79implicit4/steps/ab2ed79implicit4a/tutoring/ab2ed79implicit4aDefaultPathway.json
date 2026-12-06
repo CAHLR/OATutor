@@ -4,7 +4,7 @@
         "type": "hint",
         "dependencies": [],
         "title": "Implicit Differentiation",
-        "text": "Differentiate both sides of the equation. On the left, use the sum rule.",
+        "text": "Differentiate both sides of the equation. On the left,use the sum rule.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -16,7 +16,7 @@
             "ab2ed79implicit4a-h1"
         ],
         "title": "Derivative Rules",
-        "text": "Use the product rule and the chain rule. The product rule is: $$\\frac{d\\left(uv\\right)}{dx}=u\\left(\\frac{dv}{dx}\\right)+v\\left(\\frac{du}{dx}\\right)$$. The chain rule is: $$[f(g(x))]'=\\operatorname{f'}\\left(g{\\left(x\\right)}\\right) \\operatorname{g'}\\left(x\\right)$$.",
+        "text": "Differentiate both sides with respect to x,using the product and chain rules where needed.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -28,7 +28,7 @@
             "ab2ed79implicit4a-h2"
         ],
         "title": "Differentiating a Term",
-        "text": "To differentiate cos(xy), use the Chain Rule and then the product rule.",
+        "text": "To differentiate cos(xy),use the Chain Rule and then the product rule.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -39,7 +39,7 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$-sin\\left(xy\\right) \\left(y+x\\left(\\frac{dy}{dx}\\right)\\right)$$"
+            "$$-sin\\left(x y\\right) \\left(y+x \\frac{dy}{dx}\\right)$$"
         ],
         "dependencies": [
             "ab2ed79implicit4a-h3"
@@ -50,7 +50,7 @@
         "oer": "",
         "license": "",
         "choices": [
-            "$$-sin(xy)$$",
+            "$$-sin\\left(x y\\right) \\left(y+x \\frac{dy}{dx}\\right)$$",
             "$$-sin\\left(xy\\right) \\left(y+x\\left(\\frac{dy}{dx}\\right)\\right)$$",
             "$$cos\\left(y+x\\left(\\frac{dy}{dx}\\right)\\right)$$",
             "$$cos\\left(x\\right) \\left(y+x\\left(\\frac{dy}{dx}\\right)\\right)$$"

@@ -3,8 +3,8 @@
         "id": "afec02cEL8a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Domain",
-        "text": "Determine whether or not there are values of $$x$$ that make the exponential function equal to a number that is not real.",
+        "title": "Exponential Domain",
+        "text": "For every real exponent $$x+1$$, $$3^{x+1}$$ is defined and positive.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "afec02cEL8a-h1"
         ],
-        "title": "Domain",
-        "text": "If there are any, the domain doesn't include all real numbers. If there aren't any, the domain includes all real numbers",
+        "title": "Horizontal Shift",
+        "text": "Replacing $$x$$ with $$x+1$$ changes the graph's position but does not restrict the domain.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
@@ -27,13 +27,13 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "Yes"
+            "No"
         ],
         "dependencies": [
             "afec02cEL8a-h2"
         ],
-        "title": "Check the Domain",
-        "text": "Does the domain include all real numbers?",
+        "title": "Check for Restrictions",
+        "text": "Does any real input make $$f(x)=3^{x+1}$$ undefined?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": "",
@@ -49,7 +49,7 @@
             "afec02cEL8a-h3"
         ],
         "title": "Conclusion",
-        "text": "Therefore, the domain of the exponential function includes all real numbers.",
+        "text": "Therefore, the domain is all real numbers.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""

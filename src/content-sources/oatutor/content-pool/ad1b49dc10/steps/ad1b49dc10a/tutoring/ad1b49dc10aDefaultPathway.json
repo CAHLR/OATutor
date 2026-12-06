@@ -3,8 +3,8 @@
         "id": "ad1b49dc10a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "The Intermediate Value Theorem",
-        "text": "The Intermediate Value Theorem: Let f be continuous over a closed, bounded interval [a,b]. If $$z$$ is any real number between f(a) and f(b), then there is a number c in [a,b] satisfying $$f(c)=z$$.\\n##figure1.gif##",
+        "title": "Check the IVT Hypotheses",
+        "text": "The Intermediate Value Theorem requires continuity on the entire closed interval.\\n##figure1.gif##",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -20,8 +20,8 @@
         "dependencies": [
             "ad1b49dc10a-h1"
         ],
-        "title": "Determine the Continuity",
-        "text": "Is the function continuous over [-1,1]?",
+        "title": "Determine Continuity",
+        "text": "Is $$f(x)=\\frac{1}{x}$$ continuous on [-1,1]?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -31,11 +31,13 @@
         ],
         "subHints": [
             {
-                "id": "ad1b49dc10a-h2-s1",
+                "id": "ad1b49dc10a-h2-h3",
                 "type": "hint",
-                "dependencies": [],
-                "title": "Determine the Continuity",
-                "text": "f(x) is undefined at $$x=0$$.",
+                "dependencies": [
+                    "ad1b49dc10a-h2"
+                ],
+                "title": "Identify the Discontinuity",
+                "text": "The function is undefined at $$x=0$$, which lies inside [-1,1].",
                 "variabilization": {},
                 "oer": "",
                 "license": ""
@@ -43,7 +45,7 @@
         ]
     },
     {
-        "id": "ad1b49dc10a-h3",
+        "id": "ad1b49dc10a-h4",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -51,10 +53,10 @@
             "No"
         ],
         "dependencies": [
-            "ad1b49dc10a-h2"
+            "ad1b49dc10a-h2-h3"
         ],
-        "title": "The Intermediate Value Theorem",
-        "text": "Therefore, can we apply the Intermediate Value Theorem?",
+        "title": "Apply the Theorem",
+        "text": "Can the Intermediate Value Theorem be applied on [-1,1]?",
         "variabilization": {},
         "oer": "",
         "license": "",

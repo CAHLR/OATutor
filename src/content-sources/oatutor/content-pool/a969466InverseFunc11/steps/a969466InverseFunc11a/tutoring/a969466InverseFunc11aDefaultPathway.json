@@ -4,13 +4,13 @@
         "type": "hint",
         "dependencies": [],
         "title": "Composition Definition of Inverses",
-        "text": "If $$f(g(x))=x$$ for all $$x$$ in the domain g, and if $$g(f(x))=x$$ for all $$x$$ in the domain, then f and g are inverses.",
+        "text": "The functions are inverses only if both $$f(g(x))=x$$ and $$g(f(x))=x$$ for every allowed $$x$$.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
     },
     {
-        "id": "a969466InverseFunc11a-s1",
+        "id": "a969466InverseFunc11a-h2",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -20,7 +20,7 @@
         "dependencies": [
             "a969466InverseFunc11a-h1"
         ],
-        "title": "Function g(x) in Function f(x)",
+        "title": "Compose f with g",
         "text": "Is f(g(x)) equal to $$x$$?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
@@ -31,7 +31,7 @@
         ]
     },
     {
-        "id": "a969466InverseFunc11a-s2",
+        "id": "a969466InverseFunc11a-h3",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -39,10 +39,10 @@
             "No"
         ],
         "dependencies": [
-            "a969466InverseFunc11a-h1"
+            "a969466InverseFunc11a-h2"
         ],
-        "title": "Function f(x) in Function g(x)",
-        "text": "Is f(g(x)) equal to $$x$$?",
+        "title": "Compose g with f",
+        "text": "Is g(f(x)) equal to $$x$$?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": "",

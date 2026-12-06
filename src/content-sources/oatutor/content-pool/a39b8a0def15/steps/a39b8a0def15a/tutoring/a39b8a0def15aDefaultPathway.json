@@ -3,8 +3,8 @@
         "id": "a39b8a0def15a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Equation",
-        "text": "The derivative of the function f(x) at a is defined by $$\\lim_{x\\toa} \\frac{f{\\left(x\\right)}-f{\\left(a\\right)}}{x-a}$$.",
+        "title": "Use the Derivative Definition",
+        "text": "Use lim_x->1 $$\\frac{f{\\left(x\\right)}-f{\\left(1\\right)}}{x-1}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "a39b8a0def15a-h1"
         ],
-        "title": "Plugging In",
-        "text": "Plug $$1$$ into a and expand the equation.",
+        "title": "Substitute",
+        "text": "The difference quotient is $$\\frac{\\frac{1}{x^3}-1}{x-1}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "a39b8a0def15a-h2"
         ],
-        "title": "Simplify",
-        "text": "Simplify the resulting equation: $$\\frac{\\frac{1}{x^3}-\\frac{1}{1^3}}{x-1}$$",
+        "title": "Simplify and Evaluate",
+        "text": "After factoring $$x^3-1$$, the limit is $$\\frac{-\\left(x^2+x+1\\right)}{x^3}$$, which equals $$-3$$ at $$x=1$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

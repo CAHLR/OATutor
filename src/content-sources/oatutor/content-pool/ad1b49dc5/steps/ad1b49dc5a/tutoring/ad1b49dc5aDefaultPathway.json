@@ -3,8 +3,8 @@
         "id": "ad1b49dc5a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Definition",
-        "text": "If f(x) is discontinuous at a, then $$1$$. f has a removable discontinuity at a if $$\\lim_{x\\toa} f(x)$$ exists $$(=L$$, where L is a real number). $$2$$. f has a jump discontinuity at a if $$\\lim_{x\\toa-} f(x)$$ and /lim{x,a+,f(x)} both exist, but /lim{x,a-,f(x)}!=/lim{x,a+,f(x)}. (Note: when we say 'exist', we mean that both limits are real-valued and that neither take on the values ~inf.) $$3$$. f has an infinite discontinuity at a if $$\\lim_{x\\toa-} f(x)=\\pm \\infty$$ and/or /lim{x,a+,f(x)}=~inf.",
+        "title": "Review the Discontinuity Types",
+        "text": "A removable discontinuity has a finite two-sided limit. A jump has unequal finite one-sided limits. An infinite discontinuity has unbounded one-sided behavior.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -20,7 +20,7 @@
         "dependencies": [
             "ad1b49dc5a-h1"
         ],
-        "title": "Determine $$f(-1)$$",
+        "title": "Check Whether $$f(-1)$$ Is Defined",
         "text": "Is $$f(-1)$$ defined?",
         "variabilization": {},
         "oer": "",
@@ -31,11 +31,13 @@
         ],
         "subHints": [
             {
-                "id": "ad1b49dc5a-h2-s1",
+                "id": "ad1b49dc5a-h2-h3",
                 "type": "hint",
-                "dependencies": [],
-                "title": "Determine $$f(-1)$$",
-                "text": "$$f(-1)$$ is not defined because denominator cannot be zero.",
+                "dependencies": [
+                    "ad1b49dc5a-h2"
+                ],
+                "title": "Identify the Zero Denominator",
+                "text": "At $$x=-1$$, the denominator $$x+1$$ equals $$0$$, so $$f(-1)$$ is undefined.",
                 "variabilization": {},
                 "oer": "",
                 "license": ""
@@ -43,7 +45,7 @@
         ]
     },
     {
-        "id": "ad1b49dc5a-h3",
+        "id": "ad1b49dc5a-h4",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
@@ -51,10 +53,10 @@
             "No"
         ],
         "dependencies": [
-            "ad1b49dc5a-h2"
+            "ad1b49dc5a-h2-h3"
         ],
         "title": "Determine Continuity",
-        "text": "Therefore, is the function continuous at $$x=-1$$?",
+        "text": "Is f continuous at $$x=-1$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -64,38 +66,16 @@
         ]
     },
     {
-        "id": "ad1b49dc5a-h4",
-        "type": "hint",
-        "dependencies": [
-            "ad1b49dc5a-h3"
-        ],
-        "title": "Determine the Limit",
-        "text": "To determine the type of discontinuity, we must Determine the Limit at $$-1$$.",
-        "variabilization": {},
-        "oer": "",
-        "license": ""
-    },
-    {
         "id": "ad1b49dc5a-h5",
-        "type": "scaffold",
-        "problemType": "MultipleChoice",
-        "answerType": "string",
-        "hintAnswer": [
-            "$$-\\infty$$"
-        ],
+        "type": "hint",
         "dependencies": [
             "ad1b49dc5a-h4"
         ],
-        "title": "Determine the Limit",
-        "text": "What is the value of $$\\lim_{x\\to-1-} \\frac{x+2}{x+1}$$?",
+        "title": "Inspect the One-Sided Behavior",
+        "text": "Evaluate the function as $$x$$ approaches $$-1$$ from each side.",
         "variabilization": {},
         "oer": "",
-        "license": "",
-        "choices": [
-            "$$-\\infty$$",
-            "$$\\infty$$",
-            "$$0$$"
-        ]
+        "license": ""
     },
     {
         "id": "ad1b49dc5a-h6",
@@ -103,19 +83,19 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\infty$$"
+            "$$-\\infty$$"
         ],
         "dependencies": [
             "ad1b49dc5a-h5"
         ],
-        "title": "Determine the Limit",
-        "text": "What is the value of /lim{x,-1+,(x+2)/(x+1)}?",
+        "title": "Find the Left-Hand Behavior",
+        "text": "What is lim_x->-1- $$\\frac{x+2}{x+1}$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
             "$$-\\infty$$",
-            "$$\\infty$$",
+            "$$+\\infty$$",
             "$$0$$"
         ]
     },
@@ -125,13 +105,35 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "Infinite"
+            "$$+\\infty$$"
         ],
         "dependencies": [
             "ad1b49dc5a-h6"
         ],
-        "title": "Determine the Type of Discontinuity",
-        "text": "What is the type of discontinuity at $$x=-1$$?",
+        "title": "Find the Right-Hand Behavior",
+        "text": "What is lim_x->-1+ $$\\frac{x+2}{x+1}$$?",
+        "variabilization": {},
+        "oer": "",
+        "license": "",
+        "choices": [
+            "$$-\\infty$$",
+            "$$+\\infty$$",
+            "$$0$$"
+        ]
+    },
+    {
+        "id": "ad1b49dc5a-h8",
+        "type": "scaffold",
+        "problemType": "MultipleChoice",
+        "answerType": "string",
+        "hintAnswer": [
+            "Infinite"
+        ],
+        "dependencies": [
+            "ad1b49dc5a-h7"
+        ],
+        "title": "Classify the Discontinuity",
+        "text": "The function is unbounded near $$x=-1$$. What type of discontinuity is this?",
         "variabilization": {},
         "oer": "",
         "license": "",

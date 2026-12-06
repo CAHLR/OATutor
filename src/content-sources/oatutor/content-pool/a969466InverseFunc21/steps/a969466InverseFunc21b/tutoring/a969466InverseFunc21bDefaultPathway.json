@@ -3,34 +3,33 @@
         "id": "a969466InverseFunc21b-h2",
         "type": "hint",
         "dependencies": [],
-        "title": "Inverse Function",
-        "text": "The inverse function determines the mach number for angle \u03bc. To find the inverse, solve the equation $$y=f(x)$$ for $$x$$ and then interchange the variables $$x$$ and $$y$$.",
+        "title": "Solve for M",
+        "text": "Divide by $$2$$, take sine, and isolate M.",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": ""
     },
     {
-        "id": "a969466InverseFunc21b-s1",
+        "id": "a969466InverseFunc21b-h3",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{1}sin^$\\left(\\frac{\u03bc}{2}\\righ$$"
+            "$$\\frac{1}sin^$\\left(\\frac{\\mu}{2}\\righ$$"
         ],
         "dependencies": [
             "a969466InverseFunc21b-h2"
         ],
-        "title": "Inverses",
-        "text": "What is the inverse function for $$\u03bc=2{sin}^{\\left(-1\\right)} \\frac{1}{M}$$?",
+        "title": "Inverse Formula",
+        "text": "Which formula gives M as a function of mu?",
         "variabilization": {},
         "oer": "https://OATutor.io <OATutor>",
         "license": "",
         "choices": [
-            "$$\\frac{1}{\\sin\\left(\\frac{\\mu}{2}\\right)}$$",
-            "$$\\frac{\\sin\\left(\\frac{\\mu}{2}\\right)}{2}$$",
-            "$$\\frac{1}sin^$\\left(\\frac{\u03bc}{2}\\righ$$",
-            "$${cos}^{\\left(-1\\right)} \\left(\u03bc+1\\right)$$",
-            "$${cos}^{\\left(-1\\right)} \\frac{\u03bc}{2}$$"
+            "$$\\frac{1}sin^$\\left(\\frac{\\mu}{2}\\righ$$",
+            "$$\\fracsin^2\\left(\\frac{\\mu}{2}\\right)}$$",
+            "$${cos}^{\\left(-1\\right)} \\left(\\mu+1\\right)$$",
+            "$${cos}^{\\left(-1\\right)} \\frac{\\mu}{2}$$"
         ]
     }
 ]

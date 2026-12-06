@@ -3,8 +3,8 @@
         "id": "ad1b49dc9a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "The Intermediate Value Theorem",
-        "text": "The Intermediate Value Theorem: Let f be continuous over a closed, bounded interval [a,b]. If $$z$$ is any real number between f(a) and f(b), then there is a number c in [a,b] satisfying $$f(c)=z$$.\\n##figure1.gif##",
+        "title": "Recall the Intermediate Value Theorem",
+        "text": "If f is continuous on [a,b] and $$0$$ lies between f(a) and f(b), then some c in (a,b) satisfies $$f(c)=0$$.\\n##figure1.gif##",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "ad1b49dc9a-h1"
         ],
-        "title": "The Intermediate Value Theorem Part $$2$$",
-        "text": "Since $$f(x)=x-cos(x)$$ is continuous over $$(-\\infty,\\infty)$$, it is continuous over any closed interval of the form [a,b].",
+        "title": "Check Continuity",
+        "text": "The functions $$x$$ and cos(x) are continuous for all real $$x$$, so $$x-cos(x)$$ is continuous on every closed interval.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,8 +27,8 @@
         "dependencies": [
             "ad1b49dc9a-h2"
         ],
-        "title": "The Intermediate Value Theorem Part $$3$$",
-        "text": "If you can find an interval [a,b] such that f(a) and f(b) have opposite signs, you can use the Intermediate Value Theorem to conclude there must be a real number c in (a,b) that satisfies $$f(c)=0$$.",
+        "title": "Find a Sign Change",
+        "text": "Evaluate f at two endpoints and check whether the values have opposite signs.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -44,8 +44,8 @@
         "dependencies": [
             "ad1b49dc9a-h3"
         ],
-        "title": "Find the Value of f(0)",
-        "text": "What is the value of f(0)?",
+        "title": "Evaluate f(0)",
+        "text": "What is $$0-cos(0)$$?",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -61,8 +61,8 @@
         "dependencies": [
             "ad1b49dc9a-h4"
         ],
-        "title": "Find the Value of $$f{\\left(\\frac{\\pi}{2}\\right)}$$",
-        "text": "What is the value of $$f{\\left(\\frac{\\pi}{2}\\right)}$$?",
+        "title": "Evaluate $$f{\\left(\\frac{\\pi}{2}\\right)}$$",
+        "text": "What is $$\\frac{\\pi}{2}-cos\\left(\\frac{\\pi}{2}\\right)$$?",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -73,8 +73,8 @@
         "dependencies": [
             "ad1b49dc9a-h5"
         ],
-        "title": "The Intermediate Value Theorem Part $$4$$",
-        "text": "Since we find an interval [a,b] such that f(a) and f(b) have opposite signs, we can apply the Intermediate Value Theorem. we can see that there must be a real number c in $$[0,\\frac{\u03c0}{2}]$$ that satisfies $$\ud835\udc53(\ud835\udc50)=0$$. Therefore, $$\ud835\udc53(x)=x-cosx$$ has at least one zero.",
+        "title": "Verify the Hypotheses",
+        "text": "The function is continuous on $$[0,\\frac{\\pi}{2}]$$, with $$f(0)=-1$$ and $$f{\\left(\\frac{\\pi}{2}\\right)}=\\frac{\\pi}{2}>0$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -85,8 +85,8 @@
         "dependencies": [
             "ad1b49dc9a-h6"
         ],
-        "title": "The Intermediate Value Theorem Part $$5$$",
-        "text": "We can see that there must be a real number c in $$[0,\\frac{\\pi}{2}]$$ that satisfies $$f(c)=0$$. Therefore, $$f(x)=x-cos(x)$$ has at least one zero.",
+        "title": "State the Conclusion",
+        "text": "By the Intermediate Value Theorem, some c in $$(0,\\frac{\\pi}{2})$$ satisfies $$f(c)=0$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

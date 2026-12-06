@@ -3,8 +3,8 @@
         "id": "a39b8a0def23a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Graphing a Function",
-        "text": "Use a graphing calculator to graph f(x). Then use the ZOOM function to approximate values of a.",
+        "title": "Look for a Horizontal Tangent",
+        "text": "A horizontal tangent has slope $$0$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -12,9 +12,11 @@
     {
         "id": "a39b8a0def23a-h2",
         "type": "hint",
-        "dependencies": [],
-        "title": "Zero Derivative",
-        "text": "When a tangent line at some $$x$$ on the f(x) is horizontal, $$f'(x)=0$$.",
+        "dependencies": [
+            "a39b8a0def23a-h1"
+        ],
+        "title": "Verify the Approximation",
+        "text": "The critical points solve $$3x^2-4x-11=0;$$ the positive root is approximately $$2.694$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

@@ -1,68 +1,68 @@
 [
     {
-        "id": "acf60f3DerivativeFunction11b-h1",
+        "id": "acf60f3DerivativeFunction11b-h6",
         "type": "hint",
         "dependencies": [],
-        "title": "Second Derivative",
-        "text": "Use $$f''(x)=\\lim_{h\\to0} \\frac{\\operatorname{f'}\\left(x+h\\right)-\\operatorname{f'}\\left(x\\right)}{h}$$ to find Second Derivative",
+        "title": "Use the Difference Quotient Again",
+        "text": "Use lim_h->0 $$\\frac{1-\\frac{1}{\\left(x+h\\right)^2}-1-\\frac{1}{x^2}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
     },
     {
-        "id": "acf60f3DerivativeFunction11b-h2",
+        "id": "acf60f3DerivativeFunction11b-h7",
         "type": "hint",
         "dependencies": [
-            "acf60f3DerivativeFunction11b-h1"
+            "acf60f3DerivativeFunction11b-h6"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$f''(x)=\\lim_{h\\to0} \\frac{1-\\frac{1}{\\left(x+h\\right)^2}-1-\\frac{1}{x^2}}{h}$$",
+        "title": "Combine the Fractions",
+        "text": "The numerator factors so $$h$$ cancels.",
         "variabilization": {},
         "oer": "",
         "license": ""
     },
     {
-        "id": "acf60f3DerivativeFunction11b-h3",
+        "id": "acf60f3DerivativeFunction11b-h8",
         "type": "hint",
         "dependencies": [
-            "acf60f3DerivativeFunction11b-h2"
+            "acf60f3DerivativeFunction11b-h7"
         ],
-        "title": "Expand",
-        "text": "Expand $$\\frac{1-\\frac{1}{\\left(x+h\\right)^2}-1-\\frac{1}{x^2}}{h}$$ and Simplify",
+        "title": "Simplify",
+        "text": "The quotient becomes $$\\frac{2x+h}{x^2 \\left(x+h\\right)^2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
     },
     {
-        "id": "acf60f3DerivativeFunction11b-h4",
+        "id": "acf60f3DerivativeFunction11b-h9",
         "type": "scaffold",
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} \\frac{2x+h}{x^4+2x^3 h+x^2 h^2}$$"
+            "lim_h->0(2*x+h)/(x**4+2*x**3*h+x**2*h**2)"
         ],
         "dependencies": [
-            "acf60f3DerivativeFunction11b-h3"
+            "acf60f3DerivativeFunction11b-h8"
         ],
-        "title": "Simplify",
-        "text": "What will get?",
+        "title": "Write the Simplified Second Limit",
+        "text": "Which expression is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} \\frac{2x-h}{x^4+2x^3 h+x^2 h^2}$$",
-            "$$\\lim_{h\\to0} \\frac{2x+h}{x^2+2xh+h^2}$$",
-            "$$\\lim_{h\\to0} \\frac{2x+h}{x^4+2x^3 h+x^2 h^2}$$"
+            "lim_h->0(2*x-h)/(x**4+2*x**3*h+x**2*h**2)",
+            "lim_h->0(2*x+h)/(x**2+2*x*h+h**2)",
+            "lim_h->0(2*x+h)/(x**4+2*x**3*h+x**2*h**2)"
         ]
     },
     {
-        "id": "acf60f3DerivativeFunction11b-h5",
+        "id": "acf60f3DerivativeFunction11b-h10",
         "type": "hint",
         "dependencies": [
-            "acf60f3DerivativeFunction11b-h4"
+            "acf60f3DerivativeFunction11b-h9"
         ],
-        "title": "Evaluate the Limit",
-        "text": "To get a final answer, Evaluate the Limit by inserting $$h=0$$",
+        "title": "Evaluate the Second Limit",
+        "text": "Setting $$h=0$$ gives $$\\frac{2x}{x^4}=\\frac{2}{x^3}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

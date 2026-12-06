@@ -3,10 +3,10 @@
         "id": "a524aa3PreciseLim11a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "First, we need to compare the given statement to the conditional statement portion of the precise defintion of a limit form (e.g. if $$|x-a|<\\delta$$, then $$|f{\\left(x\\right)}-L|<\\epsilon$$ for the limit $$\\lim_{x\\toa} f(x)=L)$$",
+        "title": "Identify the Limit",
+        "text": "The statement concerns lim_x->8 $$\\sqrt{x-4}=2$$ with $$epsilon=0.1$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -15,10 +15,10 @@
         "dependencies": [
             "a524aa3PreciseLim11a-h1"
         ],
-        "title": "Using Information from the Statement",
-        "text": "After comparing the statement to the conditional statement portion of the precise defintion of a limit, we gain the following key information: f(x) $$=$$ $$\\sqrt{x-4}$$, epsilon $$=$$ $$0.1$$, and our limit is $$\\lim_{x\\to8} f(x)=2$$.",
+        "title": "Convert the Output Band",
+        "text": "The condition is $$1.9<\\sqrt{x-4}<2.1$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -27,10 +27,10 @@
         "dependencies": [
             "a524aa3PreciseLim11a-h2"
         ],
-        "title": "Graphing the Function",
-        "text": "Graph the function $$f(x)=\\sqrt{x-4}$$ on your graphing calculator",
+        "title": "Solve for the Input Band",
+        "text": "Squaring and adding $$4$$ gives $$7.61<x<8.41$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +39,10 @@
         "dependencies": [
             "a524aa3PreciseLim11a-h3"
         ],
-        "title": "Solving for Delta",
-        "text": "We need to find how close to $$8$$ must $$x$$ be, if $$y$$ is within $$epsilon=0.1$$ units of $$2$$ on the graph. We can find this by drawing boundary lines on the graph that fulfill these conditions and making delta the distance from $$x=8$$ to the closer of the $$2$$ $$x-boundary$$ lines.",
+        "title": "Choose the Smaller Distance",
+        "text": "The distances from $$8$$ are $$0.39$$ and $$0.41$$, so $$delta=0.39$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     }
 ]

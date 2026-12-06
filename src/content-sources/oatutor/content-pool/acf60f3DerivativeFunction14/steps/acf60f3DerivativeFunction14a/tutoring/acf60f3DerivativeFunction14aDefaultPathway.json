@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction14a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "According to Derivative Function, the given limit represents $$f'(a)=\\lim_{h\\to0} \\frac{f{\\left(a+h\\right)}-f{\\left(a\\right)}}{h}$$",
+        "title": "Match the Derivative Definition",
+        "text": "Compare the expression with f'(a)=lim_h->0 $$\\frac{f{\\left(a+h\\right)}-f{\\left(a\\right)}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -20,8 +20,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction14a-h1"
         ],
-        "title": "Find f(a)",
-        "text": "Reflecting Derivative Function, what is f(a)?",
+        "title": "Identify f(a)",
+        "text": "Which term is f(a)?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -41,14 +41,14 @@
         "dependencies": [
             "acf60f3DerivativeFunction14a-h2"
         ],
-        "title": "Find $$f{\\left(a+h\\right)}$$",
-        "text": "Reflecting Derivative Function, what is $$f{\\left(a+h\\right)}$$?",
+        "title": "Identify $$f{\\left(a+h\\right)}$$",
+        "text": "Which term is $$f{\\left(a+h\\right)}$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$14$$",
-            "$$3\\left(2+h\\right)^2+2$$"
+            "$$3\\left(2+h\\right)^2+2$$",
+            "$$14$$"
         ]
     },
     {
@@ -58,7 +58,7 @@
             "acf60f3DerivativeFunction14a-h3"
         ],
         "title": "Find a and f(x)",
-        "text": "From $$f{\\left(a+h\\right)}=3\\left(2+h\\right)^2+2$$, compare $$a+h$$ with $$2+h$$ to find a, then replace $$2+h$$ with $$x$$ to find f(x).",
+        "text": "Match $$a+h$$ inside $$f{\\left(a+h\\right)}$$, then replace $$a+h$$ by $$x$$ to recover f(x).",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -66,8 +66,8 @@
     {
         "id": "acf60f3DerivativeFunction14a-h5",
         "type": "scaffold",
-        "problemType": "MultipleChoice",
-        "answerType": "string",
+        "problemType": "TextBox",
+        "answerType": "arithmetic",
         "hintAnswer": [
             "$$2$$"
         ],
@@ -75,15 +75,10 @@
             "acf60f3DerivativeFunction14a-h4"
         ],
         "title": "Find a",
-        "text": "what is a?",
+        "text": "What is a?",
         "variabilization": {},
         "oer": "",
-        "license": "",
-        "choices": [
-            "$$2$$",
-            "$$3$$",
-            "$$6$$"
-        ]
+        "license": ""
     },
     {
         "id": "acf60f3DerivativeFunction14a-h6",
@@ -97,7 +92,7 @@
             "acf60f3DerivativeFunction14a-h5"
         ],
         "title": "Find f(x)",
-        "text": "what is f(x)?",
+        "text": "What is f(x)?",
         "variabilization": {},
         "oer": "",
         "license": "",

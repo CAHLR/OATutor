@@ -4,7 +4,7 @@
         "type": "hint",
         "dependencies": [],
         "title": "Implicit Differentiation",
-        "text": "First, use implicit differentiation to find $$\\frac{dy}{dx}$$. Differentiate both sides of the equation, then simplify.",
+        "text": "First,use implicit differentiation to find $$\\frac{dy}{dx}$$. Differentiate both sides of the equation,then simplify.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -17,7 +17,9 @@
         "hintAnswer": [
             "$$\\frac{\\left(-4y-20y^2\\right)}{\\left(-4x+3y^2\\right)}$$"
         ],
-        "dependencies": [],
+        "dependencies": [
+            "ab2ed79implicit12a-h1"
+        ],
         "title": "Finding $$\\frac{dy}{dx}$$",
         "text": "What is $$\\frac{dy}{dx}$$?",
         "variabilization": {},
@@ -34,10 +36,10 @@
         "id": "ab2ed79implicit12a-h3",
         "type": "hint",
         "dependencies": [
-            "ab2ed79implicit12a-h1"
+            "ab2ed79implicit12a-h2"
         ],
         "title": "Finding the Slope",
-        "text": "To find the slope, plug $$(1,2)$$ into $$\\frac{dy}{dx}$$.",
+        "text": "To find the slope,plug $$(1,2)$$ into $$\\frac{dy}{dx}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -46,7 +48,7 @@
         "id": "ab2ed79implicit12a-h4",
         "type": "hint",
         "dependencies": [
-            "ab2ed79implicit12a-h2"
+            "ab2ed79implicit12a-h3"
         ],
         "title": "Point-Slope Form",
         "text": "Substitute into the point-slope equation of the line to obtain the equation.",

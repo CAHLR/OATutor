@@ -1,36 +1,12 @@
 [
     {
-        "id": "a524aa3PreciseLim18c-h1",
-        "type": "hint",
-        "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "We are trying to prove that for the limit, the function must be closer to epsilon than L for the limit $$\\lim_{x\\toa} f(x)=L)$$. The general form we are proving is $$|f{\\left(x\\right)}-L|<\\epsilon$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a524aa3PreciseLim18c-h2",
-        "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim18c-h1"
-        ],
-        "title": "Determining the function",
-        "text": "First we need to determine the function, we can do this by looking for the function inside the limit, which is $$\\sqrt{5-x}$$",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
         "id": "a524aa3PreciseLim18c-h3",
         "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim18c-h2"
-        ],
-        "title": "Determining L",
-        "text": "From the aforementioned general form, the L we are looking for is on the opposite side of the equal sign of the limit.",
+        "dependencies": [],
+        "title": "Use the Delta Choice",
+        "text": "From $$5-{\\epsilon}^2<x$$, we get $$5-x<{\\epsilon}^2$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +15,34 @@
         "dependencies": [
             "a524aa3PreciseLim18c-h3"
         ],
-        "title": "Defining epsilon",
-        "text": "Since we set delta $$=$$ $${\\epsilon}^2$$ earlier, then we must solve our statement from the previous step such that epsilon has a power and coefficient of positive $$1$$ only. This will make it such that epsilon is greater than $$\\sqrt{5-x}$$.",
+        "title": "Take Square Roots",
+        "text": "Both sides are nonnegative, so $$\\sqrt{5-x}<\\epsilon$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim18c-h5",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim18c-h4"
+        ],
+        "title": "Verify the Direction",
+        "text": "Only values $$x<5$$ are used, matching the left-hand limit.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim18c-h6",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim18c-h5"
+        ],
+        "title": "Conclude",
+        "text": "Therefore lim_x->5- $$\\sqrt{5-x}=0$$.",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]

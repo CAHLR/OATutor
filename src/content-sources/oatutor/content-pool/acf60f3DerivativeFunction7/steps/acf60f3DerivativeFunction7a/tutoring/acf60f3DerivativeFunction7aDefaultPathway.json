@@ -3,8 +3,8 @@
         "id": "acf60f3DerivativeFunction7a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Derivative Function",
-        "text": "Start directly with the definition of the Derivative Function. $$f'(x)=\\lim_{h\\to0} \\frac{f{\\left(x+h\\right)}-f{\\left(x\\right)}}{h}$$",
+        "title": "Use the Derivative Definition",
+        "text": "Start with f'(x)=lim_h->0 $$\\frac{\\frac{9}{x+h}-\\frac{9}{x}}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction7a-h1"
         ],
-        "title": "Derivative Function",
-        "text": "We will get $$f'(x)=\\lim_{h\\to0} \\frac{\\frac{9}{x+h}-\\frac{9}{x}}{h}$$",
+        "title": "Combine the Numerator",
+        "text": "Use the common denominator $$x \\left(x+h\\right)$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -27,19 +27,19 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\frac{-9h}{x^2+xh}$$"
+            "$$\\frac{-9h}{x^2+x h}$$"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction7a-h2"
         ],
-        "title": "Simplify Numerator",
-        "text": "What is the simplified numerator $$\\frac{9}{x+h}-\\frac{9}{x}$$?",
+        "title": "Simplify the Numerator",
+        "text": "What is $$\\frac{9}{x+h}-\\frac{9}{x}$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\frac{-9h}{x^2+xh}$$",
-            "$$\\frac{9h}{x^2+xh}$$"
+            "$$\\frac{-9h}{x^2+x h}$$",
+            "$$\\frac{9h}{x^2+x h}$$"
         ]
     },
     {
@@ -48,8 +48,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction7a-h3"
         ],
-        "title": "Simplify",
-        "text": "$$\\frac{\\left(-\\frac{9h}{x^2+xh}\\right)}{h}$$ equals to $$\\frac{1}{h} \\left(-\\frac{9h}{x^2+xh}\\right)$$",
+        "title": "Divide by $$h$$",
+        "text": "Dividing by $$h$$ multiplies the expression by $$\\frac{1}{h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -60,8 +60,8 @@
         "dependencies": [
             "acf60f3DerivativeFunction7a-h4"
         ],
-        "title": "Simplify",
-        "text": "Cancel the common factor $$h$$",
+        "title": "Cancel the Common Factor",
+        "text": "Cancel $$h$$ to obtain $$\\frac{-9}{x^2+x h}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -72,20 +72,20 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$\\lim_{h\\to0} \\frac{-9}{x^2+xh}$$"
+            "lim_h->0-9/(x**2+x*h)"
         ],
         "dependencies": [
             "acf60f3DerivativeFunction7a-h5"
         ],
-        "title": "Simplify",
-        "text": "What will get ?",
+        "title": "Write the Simplified Limit",
+        "text": "Which limit is correct?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$\\lim_{h\\to0} \\frac{-9h}{x^2+xh}$$",
-            "$$\\lim_{h\\to0} \\frac{-9}{x^2+xh}$$",
-            "$$\\lim_{h\\to0} \\frac{-9}{h{\\left(x^2+xh\\right)}}$$"
+            "lim_h->0-9*h/(x**2+x*h)",
+            "lim_h->0-9/(x**2+x*h)",
+            "lim_h->0-9/(h*(x**2+x*h))"
         ]
     },
     {
@@ -95,7 +95,7 @@
             "acf60f3DerivativeFunction7a-h6"
         ],
         "title": "Evaluate the Limit",
-        "text": "To get a final answer, Evaluate the Limit by inserting $$h=0$$",
+        "text": "Setting $$h=0$$ gives $$\\frac{-9}{x^2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""

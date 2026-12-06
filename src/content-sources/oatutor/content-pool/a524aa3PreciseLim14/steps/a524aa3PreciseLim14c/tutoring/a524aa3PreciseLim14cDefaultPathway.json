@@ -1,36 +1,12 @@
 [
     {
-        "id": "a524aa3PreciseLim14c-h1",
-        "type": "hint",
-        "dependencies": [],
-        "title": "Using the Precise Definition of a Limit",
-        "text": "We are trying to prove that for the limit, the function must be closer to epsilon than L for the limit $$\\lim_{x\\toa} f(x)=L)$$. The general form we are proving is $$|f{\\left(x\\right)}-L|<\\epsilon$$.",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
-        "id": "a524aa3PreciseLim14c-h2",
-        "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim14c-h1"
-        ],
-        "title": "Determining the Function",
-        "text": "First we need to determine the function, we can do this by looking at the function inside the limit, which is $$5x+18$$",
-        "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
-        "license": ""
-    },
-    {
         "id": "a524aa3PreciseLim14c-h3",
         "type": "hint",
-        "dependencies": [
-            "a524aa3PreciseLim14c-h2"
-        ],
-        "title": "Determining L",
-        "text": "From the aforementioned general form, the L we are looking for is on the opposite side of the equal sign of the limit.",
+        "dependencies": [],
+        "title": "Identify the Function",
+        "text": "The function is $$5x+8$$, not $$5x+18$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
         "license": ""
     },
     {
@@ -39,10 +15,34 @@
         "dependencies": [
             "a524aa3PreciseLim14c-h3"
         ],
-        "title": "Defining epsilon",
-        "text": "Since we set delta $$=$$ $$\\frac{\\epsilon}{5}$$ earlier, then our epsilon must be greater than $$5|x-2|$$.",
+        "title": "Identify the Limit",
+        "text": "The proposed limit value is $$18$$.",
         "variabilization": {},
-        "oer": "https://OATutor.io <OATutor>",
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim14c-h5",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim14c-h4"
+        ],
+        "title": "Apply the Delta Choice",
+        "text": "If $$|x-2|<\\frac{\\epsilon}{5}$$, then $$5|x-2|<\\epsilon$$.",
+        "variabilization": {},
+        "oer": "",
+        "license": ""
+    },
+    {
+        "id": "a524aa3PreciseLim14c-h6",
+        "type": "hint",
+        "dependencies": [
+            "a524aa3PreciseLim14c-h5"
+        ],
+        "title": "Conclude",
+        "text": "Therefore lim_x->2 $$5x+8=18$$.",
+        "variabilization": {},
+        "oer": "",
         "license": ""
     }
 ]

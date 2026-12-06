@@ -1,17 +1,18 @@
 {
     "id": "ae173b9deriv8a",
     "stepAnswer": [
-        "[0,2) U (4,+\u221e)"
+        "$$[0,2) \\cup (4,\\infty)$$"
     ],
     "problemType": "MultipleChoice",
     "stepTitle": "On what time intervals is the particle moving from left to right?",
-    "stepBody": "",
+    "stepBody": "The position of a particle moving along a coordinate axis is given by s(t) $$=$$ $$t^3$$ - $$9t^2$$ + $$24t$$ + $$4$$, $$t$$ $$ \\geq $$ $$0$$.",
     "answerType": "string",
     "variabilization": {},
+    "answerLatex": "$$[0,2) \\cup (4,\\infty)$$",
     "choices": [
-        "$$(0,2)$$ U (4,+\u221e)",
-        "[0,2) U (4,+\u221e)",
-        "$$[-\u221e$$, 0) U (2,+\u221e)",
-        "[0,1) U (4,+\u221e)"
+        "$$(0,2) \\cup (4,\\infty)$$",
+        "$$[0,2) \\cup (4,\\infty)$$",
+        "$$(-\\infty,0) \\cup (2,\\infty)$$",
+        "$$[0,1) \\cup (4,\\infty)$$"
     ]
 }

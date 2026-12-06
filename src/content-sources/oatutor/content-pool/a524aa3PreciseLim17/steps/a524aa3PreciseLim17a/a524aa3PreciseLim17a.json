@@ -1,12 +1,18 @@
 {
     "id": "a524aa3PreciseLim17a",
     "stepAnswer": [
-        "$$j^{\\frac{1}{2}}$$"
+        "$$min(1,\\frac{j}{7})$$"
     ],
-    "problemType": "TextBox",
-    "stepTitle": "What must we let delta equal in terms of epsilon?",
-    "stepBody": "To input your answer, let j represent epsilon (e.g. 5j $$=$$ 5\u03b5)",
-    "answerType": "arithmetic",
+    "problemType": "MultipleChoice",
+    "stepTitle": "Choose Delta",
+    "stepBody": "Which choice works for every $$\\epsilon>0$$?",
+    "answerType": "string",
     "variabilization": {},
-    "answerLatex": "$$j^{\\frac{1}{2}}$$"
+    "answerLatex": "$$min(1,\\frac{j}{7})$$",
+    "choices": [
+        "$$min(1,\\frac{j}{7})$$",
+        "$$j^{\\frac{1}{2}}$$",
+        "$$\\frac{j}{7}$$",
+        "$$min(1,\\frac{j}{4})$$"
+    ]
 }

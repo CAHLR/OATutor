@@ -3,8 +3,8 @@
         "id": "ad1b49dc8a-h1",
         "type": "hint",
         "dependencies": [],
-        "title": "Composite Function",
-        "text": "The given function is a composite of cos(x) and $$x-\\frac{\\pi}{2}$$.",
+        "title": "Identify the Composition",
+        "text": "The outer function is cos(u), and the inner function is $$u=x-\\frac{\\pi}{2}$$.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -15,8 +15,8 @@
         "dependencies": [
             "ad1b49dc8a-h1"
         ],
-        "title": "Composite Function Theorem",
-        "text": "If f(x) is continuous at L and $$\\lim_{x\\toa} g(x)=L, then$$ $$\\lim_{x\\toa} f(g(x))=f(\\lim_{x\\toa} g(x))=f(L)$$.",
+        "title": "Use the Composite Function Theorem",
+        "text": "Because cosine is continuous, move the limit inside cosine after evaluating the inner limit.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -32,8 +32,8 @@
         "dependencies": [
             "ad1b49dc8a-h2"
         ],
-        "title": "Determine the Limit",
-        "text": "What is the value of $$\\lim_{x\\to\\frac{\\pi}{2}} x-\\frac{\\pi}{2}$$?",
+        "title": "Evaluate the Inner Limit",
+        "text": "What is lim_x->(pi/(2)) $$x-\\frac{\\pi}{2}$$?",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -49,8 +49,8 @@
         "dependencies": [
             "ad1b49dc8a-h3"
         ],
-        "title": "Determine the Continuity",
-        "text": "Is cos(x) continuous at $$x=0$$?",
+        "title": "Check Continuity of Cosine",
+        "text": "Is cos(u) continuous at $$u=0$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
@@ -65,8 +65,8 @@
         "dependencies": [
             "ad1b49dc8a-h4"
         ],
-        "title": "Composite Function Theorem",
-        "text": "Since $$\\lim_{x\\to\\frac{\\pi}{2}} x-\\frac{\\pi}{2}=0$$ (a real number) and cos(x)is continuous at $$x=0$$, we may apply the composite function theorem.",
+        "title": "Apply Continuity",
+        "text": "The inner limit is $$0$$ and cosine is continuous at $$0$$, so evaluate cos(0).",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -82,18 +82,20 @@
         "dependencies": [
             "ad1b49dc8a-h5"
         ],
-        "title": "Determine the Limit",
-        "text": "What is the value of $$\\lim_{x\\to\\frac{\\pi}{2}} cos\\left(x-\\frac{\\pi}{2}\\right)$$?",
+        "title": "Evaluate the Composite Limit",
+        "text": "What is lim_x->(pi/(2)) $$cos\\left(x-\\frac{\\pi}{2}\\right)$$?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "subHints": [
             {
-                "id": "ad1b49dc8a-h6-s1",
+                "id": "ad1b49dc8a-h6-h7",
                 "type": "hint",
-                "dependencies": [],
-                "title": "Determine the Limit",
-                "text": "$$\\lim_{x\\to\\frac{\\pi}{2}} cos\\left(x-\\frac{\\pi}{2}\\right)=cos(\\lim_{x\\to\\frac{\\pi}{2}} x-\\frac{\\pi}{2})=cos(0)=1$$",
+                "dependencies": [
+                    "ad1b49dc8a-h6"
+                ],
+                "title": "State the Result",
+                "text": "lim_x->(pi/(2)) $$cos\\left(x-\\frac{\\pi}{2}\\right)=cos(0)=1$$.",
                 "variabilization": {},
                 "oer": "",
                 "license": ""

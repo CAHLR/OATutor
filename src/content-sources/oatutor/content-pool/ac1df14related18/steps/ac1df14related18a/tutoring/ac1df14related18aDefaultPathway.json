@@ -15,21 +15,21 @@
         "problemType": "MultipleChoice",
         "answerType": "string",
         "hintAnswer": [
-            "$$tan(\\theta)=\\frac{y}{x}$$"
+            "$$tan(theta)=\\frac{y}{x}$$"
         ],
         "dependencies": [
             "ac1df14related18a-h1"
         ],
         "title": "Use Trigonometry",
-        "text": "Let's set your distance south of the intersection as $$x$$, the distance of the bus west of the intersection as $$y$$, and the angle between you and bus as \u03b8, what equation can you use from trigonometry?",
+        "text": "Let's set your distance south of the intersection as $$x$$, the distance of the bus west of the intersection as $$y$$, and the angle between you and bus as theta, what equation can you use from trigonometry?",
         "variabilization": {},
         "oer": "",
         "license": "",
         "choices": [
-            "$$tan(\\theta)=\\frac{x}{y}$$",
-            "$$cos(\\theta)=\\frac{y}{x}$$",
-            "$$sin(\\theta)=\\frac{x}{y}$$",
-            "$$tan(\\theta)=\\frac{y}{x}$$"
+            "$$tan(theta)=\\frac{y}{x}$$",
+            "$$cos(theta)=\\frac{y}{x}$$",
+            "$$sin(theta)=\\frac{x}{y}$$",
+            "$$tan(theta)=\\frac{y}{x}$$"
         ]
     },
     {
@@ -39,7 +39,7 @@
             "ac1df14related18a-h2"
         ],
         "title": "Differentiate Both Sides",
-        "text": "Next step is to differentiate both sides of the equation with respect to time (t)",
+        "text": "Differentiate the relationship with respect to time and include each changing rate.",
         "variabilization": {},
         "oer": "",
         "license": ""
@@ -61,7 +61,7 @@
         "oer": "",
         "license": "",
         "choices": [
-            "$${\\operatorname{sec}\\left(\\theta\\right)}^2 \\frac{dtheta}{dt}=\\frac{1}{x} \\frac{dy}{dt}$$",
+            "$${\\operatorname{sec}\\left(\\theta\\right)}^2 \\frac{dtheta}{dt}=\\frac{1}{x} \\frac{dy}{dt}-\\frac{y}{x^2} \\frac{dx}{dt}$$",
             "$${\\operatorname{sec}\\left(\\theta\\right)}^2 \\frac{dtheta}{dt}=\\frac{1}{x} \\frac{dy}{dt}-\\frac{y}{x^2} \\frac{dx}{dt}$$",
             "$${\\operatorname{sec}\\left(\\theta\\right)}^2 \\frac{dtheta}{dt}=\\frac{y}{x^2} \\frac{dx}{dt}$$"
         ]
@@ -85,7 +85,7 @@
             "ac1df14related18a-h5"
         ],
         "title": "Plug In $$x$$, $$y$$, $$\\frac{dy}{dt}$$. $$\\frac{dx}{dt}$$",
-        "text": "Final step is to plug in the values of $$x$$, $$y$$, $$\\frac{dy}{dt}$$. $$\\frac{dx}{dt}$$ , into the differentiated equation to find $$\\frac{dtheta}{dt}$$",
+        "text": "Substitute the known measurements and signed rates,then solve for the requested rate.",
         "variabilization": {},
         "oer": "",
         "license": ""
