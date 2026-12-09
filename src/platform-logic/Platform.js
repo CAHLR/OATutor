@@ -3,6 +3,7 @@ import { AppBar, Toolbar } from "@material-ui/core";
 import LinearProgress from "@material-ui/core/LinearProgress";
 import Grid from "@material-ui/core/Grid";
 import ProblemWrapper from "@components/problem-layout/ProblemWrapper.js";
+import PageProblemWrapper from "@components/problem-layout/PageProblemWrapper.js";
 import StandaloneChatView from "@components/problem-layout/StandaloneChatView.js";
 import LessonSelectionWrapper from "@components/problem-layout/LessonSelectionWrapper.js";
 import { withRouter } from "react-router-dom";
@@ -179,6 +180,16 @@ class Platform extends React.Component {
     this._isMounted = true;
     if (this.props.lessonID != null) {
       const lesson = findLessonById(this.props.lessonID) || findMetaLessonById(this.props.lessonID);
+      // Add dummy kc entry for page
+      if (lesson.lesson_type === 'page') {
+        this.context.bktParams[`page-generated-${lesson.id}`] = {
+          'probMastery': 0.1,
+          'probTransit': 0.1,
+          'probSlip': 0.1,
+          'probGuess': 0.1
+        };
+      }
+
       this.selectLesson(lesson).then((_) => {});
       this.props.enterCourse?.(lesson?.courseName, this._resolveLessonLanguage(lesson));
     } else if (this.props.courseNum != null) {
@@ -657,6 +668,8 @@ class Platform extends React.Component {
     const problems = this.problemIndex.problems.filter(({ courseName, lessonId }) => {
       if (courseName.toString().startsWith("!!")) return false;
       if (lessonId && lessonId !== this.lesson.id) return false;
+      // Only get pages by their linked lesson id
+      if (this.lesson.lesson_type === 'page' && (!lessonId || lessonId !== this.lesson.id)) return false;
       return true;
     });
     let chosenProblem;
@@ -685,7 +698,9 @@ class Platform extends React.Component {
       }
     }
 
-    chosenProblem = context.heuristic(problems, this.completedProbs, getLessonThreshold(this.lesson));
+    chosenProblem = this.lesson.lesson_type === 'page'
+      ? problems[0] // Page lessons only have one problem
+      : context.heuristic(problems, this.completedProbs, getLessonThreshold(this.lesson));
 
     const objectives = Object.keys(this.lesson.learningObjectives);
     let score = objectives.reduce((x, y) => {
@@ -1713,21 +1728,26 @@ class Platform extends React.Component {
                   </div>
                 ) : (
                 <div style={CONTAINER_STYLE}>
-                  <ProblemWrapper
-                    problem={this.state.currProblem}
-                    problemComplete={this.problemComplete}
-                    lesson={this.lesson}
-                    seed={this.state.seed}
-                    lessonID={this.props.lessonID}
-                    displayMastery={this.displayMastery}
-                    getMetaLessonAdjustedScore={this.getMetaLessonAdjustedScore}
-                    drawerOpen={showToc && this.state.drawerOpen}
-                    showFeedback={this.state.showFeedback}
-                    feedback={this.state.feedback}
-                    feedbackSubmitted={this.state.feedbackSubmitted}
-                    onFeedbackChange={(feedback) => this.setState({ feedback })}
-                    submitFeedback={this.submitFeedback}
-                  />
+                  {this.state.currProblem.problem_type === 'page'
+                    ? <PageProblemWrapper problem={this.state.currProblem}
+                        lesson={this.lesson}
+                        problemComplete={this.problemComplete}
+                    /> : <ProblemWrapper
+                      problem={this.state.currProblem}
+                      problemComplete={this.problemComplete}
+                      lesson={this.lesson}
+                      seed={this.state.seed}
+                      lessonID={this.props.lessonID}
+                      displayMastery={this.displayMastery}
+                      getMetaLessonAdjustedScore={this.getMetaLessonAdjustedScore}
+                      drawerOpen={showToc && this.state.drawerOpen}
+                      showFeedback={this.state.showFeedback}
+                      feedback={this.state.feedback}
+                      feedbackSubmitted={this.state.feedbackSubmitted}
+                      onFeedbackChange={(feedback) => this.setState({ feedback })}
+                      submitFeedback={this.submitFeedback}
+                    />
+                  }
                 </div>
                 )}
               </ErrorBoundary>

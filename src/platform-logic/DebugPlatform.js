@@ -5,6 +5,7 @@ import Grid from '@material-ui/core/Grid';
 import IconButton from '@material-ui/core/IconButton';
 import HelpOutlineOutlinedIcon from '@material-ui/icons/HelpOutlineOutlined';
 import ProblemWrapper from "@components/problem-layout/ProblemWrapper.js";
+import PageProblemWrapper from "@components/problem-layout/PageProblemWrapper.js";
 
 import { ThemeContext } from '../config/config.js';
 import Box from "@material-ui/core/Box";
@@ -343,12 +344,16 @@ export class DebugPlatform extends React.Component {
                             boxSizing: "border-box",
                         }}
                     >
-                        <ProblemWrapper key={this.state.currProblem.id}
-                                   problem={this.state.currProblem} problemComplete={this.problemComplete}
-                                   lesson={this.lesson}
-                                   seed={this.state.seed}
-                                   showDebugNavigation={false}
-                                   debugCenteredLayout/>
+                        {this.state.currProblem.problem_type === 'page'
+                            ? <PageProblemWrapper problem={this.state.currProblem}
+                                lesson={this.lesson}/>
+                            : <ProblemWrapper key={this.state.currProblem.id}
+                                    problem={this.state.currProblem} problemComplete={this.problemComplete}
+                                    lesson={this.lesson}
+                                    seed={this.state.seed}
+                                    showDebugNavigation={false}
+                                    debugCenteredLayout/>
+                        }
                     </div>
                     : <Box width={'100%'} textAlign={'center'} pt={8} pb={4}>
                         <Typography variant={'h3'}>Problem id <code>{this.props.problemID}</code> is not

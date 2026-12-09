@@ -139,10 +139,15 @@ for (let i = 0; i < coursePlans.length; i++) {
     for (let j = 0; j < course.lessons.length; j++) {
         const lesson = course.lessons[j];
         const lessonLanguage = course.language ?? null;
+        if (!lesson.hasOwnProperty('lesson_type')) {
+            lesson.lesson_type = 'default'
+        }
 
-        lesson.learningObjectives = cleanObjectKeys(
-            lesson.learningObjectives
-        );
+        lesson.learningObjectives = lesson.lesson_type === 'page'
+            ? {
+                // For page, generate a fake learning objective to update
+                [`page-generated-${lesson.id}`]: 1
+            } : cleanObjectKeys(lesson.learningObjectives);
         lesson.language = lessonLanguage;
 
         lessonPlans.push({

@@ -4,6 +4,7 @@ const util = require('util');
 const { CONTENT_SOURCE } = require('../../common/global-config')
 
 const copyFile = util.promisify(fs.copyFile)
+const readFile = util.promisify(fs.readFile)
 const readdir = util.promisify(fs.readdir)
 const lstat = util.promisify(fs.lstat)
 const writeFile = util.promisify(fs.writeFile)
@@ -87,10 +88,19 @@ const staticFiguresPath = path.join(__dirname, '..', '..', 'public', 'static', '
                     const problemPath = path.join(problemPoolPath, problemName)
 
                     const problem = require(path.join(problemPath, `${problemName}.json`))
+                    if (!problem.hasOwnProperty('problem_type')) {
+                        problem.problem_type = 'default'
+                    }
+                    const isPage = problem.problem_type === 'page'
 
-                    const stepDirs = await readdir(path.join(problemPath, 'steps'))
-                    if (!stepDirs || stepDirs.length === 0) {
+                    const stepDirs = isPage ? undefined : await readdir(path.join(problemPath, 'steps'))
+                    if (!isPage && (!stepDirs || stepDirs.length === 0)) {
                         throw Error(`${problemName.toString()} has no steps.`)
+                    }
+                    
+                    // Read page contents into the problem JSON
+                    if (isPage) {
+                        problem.page = await readFile(path.join(problemPath, `${problemName}.md`), { encoding: 'utf-8' })
                     }
 
                     const figurePaths = await readdir(path.join(problemPath, 'figures')).catch(err => {
@@ -110,7 +120,7 @@ const staticFiguresPath = path.join(__dirname, '..', '..', 'public', 'static', '
                         }))
                     }
 
-                    problem.steps = await Promise.all(
+                    problem.steps = isPage ? [] : await Promise.all(
                         stepDirs.map(
                             async stepDir => {
                                 const stepName = stepDir.toString()

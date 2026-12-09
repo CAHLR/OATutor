@@ -225,7 +225,7 @@ class App extends React.Component {
             Object.entries(this.bktParams || {}).filter(([key, val]) => {
                 // console.debug(this.originalBktParams[key]?.probMastery, 'vs.', val.probMastery)
                 return (
-                    this.originalBktParams[key]?.probMastery !== val.probMastery
+                    !key.startsWith('page-generated-') && this.originalBktParams[key]?.probMastery !== val.probMastery
                 );
             })
         );
