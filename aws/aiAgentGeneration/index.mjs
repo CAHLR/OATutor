@@ -6,6 +6,7 @@ import {
     buildSuggestedQuestionsPrompt,
     buildAnswerRevealJudgePrompt,
     generateAgentResponse,
+    runReadingTurn,
     generateSuggestedQuestions,
     judgeAnswerReveal,
     trimConversationHistory,
@@ -22,7 +23,7 @@ import {
 import crypto from "crypto";
 import { createConversationStore, summarizeConversation, validateUserMessage } from './conversation-memory.mjs';
 
-import { classifyReadingTurn, makeReadingQuizEvidence, readingTaskInstruction, readingResponseMetrics } from './reading-feedback.mjs';
+import { createReadingModelClient, sanitizeReadingQuiz } from './reading-feedback.mjs';
 
 dotenv.config();
 
@@ -46,7 +47,7 @@ function nowMs() {
 
 function resolveRequestedChatModel(requestBody) {
     const requested = String(requestBody?.chatModel || "").trim();
-    const defaultModel = process.env.OPENAI_MODEL || "gpt-4o";
+    const defaultModel = process.env.OPENAI_MODEL || "gpt-5.4-mini";
     return {
         defaultModel,
         chatModel: requested || defaultModel,
@@ -322,27 +323,34 @@ export const handler = awslambda.streamifyResponse(
             const customFullChatPrompt =
                 chatDisplayMode === "Full" && resolvedChatPrompt !== OFFICE_HOURS_CHAT_PROMPT;
 
-            const readingTurn = chatDisplayMode === "Full" && resolvedChatPrompt === 'PROMPT-anthro-reading-review.txt'
-                ? classifyReadingTurn(safeUserMessage, lessonId, memory.readingQuiz) : null;
+            const isReadingReview = chatDisplayMode === "Full" && resolvedChatPrompt === 'PROMPT-anthro-reading-review.txt';
+            const turnId = requestBody.turnId ?? undefined;
+            const readingOpenai = isReadingReview ? createReadingModelClient(openai,
+                // Leave time to return a retryable error and release the DynamoDB lease.
+                AbortSignal.timeout(Math.max(1, (_context?.getRemainingTimeInMillis?.() ?? 30_000) - 4_000)),
+                details => logEvent({ eventType: 'reading_model_call', sessionId, lessonId, turnId, ...details }),
+            ) : null;
+            const readingQuiz = isReadingReview && memory.readingQuiz?.lessonId === lessonId
+                ? sanitizeReadingQuiz(memory.readingQuiz) : null;
+            const readingFocus = isReadingReview && memory.readingFocus?.lessonId === lessonId ? memory.readingFocus.topic : null;
             const docCtxStarted = nowMs();
-            const docCtx = await buildDocumentContext({
+            const documentRequest = {
                 lessonId,
                 userMessage: safeUserMessage,
-                // Short follow-ups ("why?") rank against the thread, not just this line.
-                recentHistory: fullConversationHistory.slice(-2),
-                retainedChunkIds: readingTurn?.quiz?.chunkIds || [],
-                pendingQuestion: readingTurn?.quiz?.question,
-                readingOverview: readingTurn?.wholeReading === true,
+                recentHistory: fullConversationHistory.slice(isReadingReview ? -6 : -2),
+                readingFocus: readingFocus || readingQuiz?.question,
+                retainedChunkIds: readingFocus ? [] : readingQuiz?.chunkIds,
                 officeHours: chatDisplayMode === "Full",
                 customFullChatPrompt,
                 problemContext: chatDisplayMode === "Full" ? { courseName: problemContext?.courseName } : problemContext,
-                openai,
+                openai: readingOpenai ?? openai,
                 clientHints: {
                     chat_documents: requestBody.chat_documents,
                     documentId: requestBody.documentId,
                     s3Key: requestBody.s3Key,
                 },
-            });
+            };
+            const docCtx = await buildDocumentContext(documentRequest);
             if (docCtx?.meta || docCtx?.error) {
                 logEvent({
                     eventType: (docCtx?.error || docCtx?.meta?.errorCode)
@@ -435,7 +443,6 @@ export const handler = awslambda.streamifyResponse(
                 chatDisplayMode,
                 customFullChatPrompt,
                 documentContextSection: docCtx?.privatePromptSection || null,
-                readingTaskInstruction: readingTurn ? readingTaskInstruction(readingTurn) : null,
                 conversationMemory: memory.summary,
             });
 
@@ -448,7 +455,6 @@ export const handler = awslambda.streamifyResponse(
             const promptHash = sha256Hex(promptText);
             const imagesCount = Array.isArray(extracted?.images) ? extracted.images.length : 0;
 
-            const turnId = requestBody.turnId ?? undefined;
             const userIdHash = requestBody.userIdHash ?? undefined;
             const startedAt = nowMs();
 
@@ -529,21 +535,22 @@ export const handler = awslambda.streamifyResponse(
             });
 
             let response;
-            let generatedReadingEvidence = null;
-            const readingGeneration = readingTurn?.type === 'quiz' || readingTurn?.wholeReading
-                ? { kind: readingTurn.type === 'quiz' ? 'quiz' : 'overview', source: docCtx?.privatePromptSection } : null;
-            const onReadingGeneration = result => {
-                generatedReadingEvidence = result;
-                logEvent({ eventType: 'reading_generation_verified', sessionId, lessonId, turnId, ...result, response: undefined });
+            let readingResult;
+            const respond = async model => {
+                if (!isReadingReview) return generateAgentResponse(openai, agentPrompt, httpResponseStream, { model, emitComplete: false });
+                readingResult = await runReadingTurn(readingOpenai, agentPrompt, {
+                    lessonId, quiz: readingQuiz, focus: readingFocus, model,
+                    loadSource: ({ pending, query, selection, scope, excludeChunkIds }) => buildDocumentContext({
+                        ...documentRequest, readingFocus: null, userMessage: query || safeUserMessage,
+                        retainedChunkIds: pending?.chunkIds || [], pendingQuestion: pending?.question,
+                        readingScope: scope, readingSelection: selection, excludeChunkIds,
+                    }),
+                });
+                httpResponseStream.write(JSON.stringify({ type: 'content', content: readingResult.response }) + '\n');
+                return readingResult.response;
             };
             try {
-                response = await generateAgentResponse(openai, agentPrompt, httpResponseStream, {
-                    model: chatModel,
-                    readingGeneration, onReadingGeneration,
-                    readingFeedback: readingTurn?.type === 'feedback' ? { source: docCtx?.privatePromptSection, question: readingTurn?.quiz?.question } : null,
-                    onReadingAssessment: assessment => logEvent({ eventType: 'reading_feedback_assessed', sessionId, lessonId, turnId, ...assessment, response: undefined }),
-                    emitComplete: false,
-                });
+                response = await respond(chatModel);
             } catch (err) {
                 if (chatModel !== defaultModel && isInvalidModelError(err)) {
                     logEvent({
@@ -554,28 +561,26 @@ export const handler = awslambda.streamifyResponse(
                         fallbackModel: defaultModel,
                         error: err?.message || String(err),
                     });
-                    response = await generateAgentResponse(openai, agentPrompt, httpResponseStream, {
-                        model: defaultModel,
-                        readingGeneration, onReadingGeneration,
-                        readingFeedback: readingTurn?.type === 'feedback' ? { source: docCtx?.privatePromptSection, question: readingTurn?.quiz?.question } : null,
-                        onReadingAssessment: assessment => logEvent({ eventType: 'reading_feedback_assessed', sessionId, lessonId, turnId, ...assessment, response: undefined }),
-                        emitComplete: false,
-                    });
+                    response = await respond(defaultModel);
                 } else {
                     throw err;
                 }
             }
 
             if (!response) throw new Error('The tutor returned an empty reply. Please try again.');
-            if (readingTurn) logEvent({ eventType: 'reading_turn_quality', sessionId, lessonId, turnId,
-                ...readingResponseMetrics(readingTurn, response) });
+            if (readingResult) logEvent({ eventType: 'reading_turn_quality', sessionId, lessonId, turnId,
+                taskType: readingResult.action, verdict: readingResult.assessment?.verdict || null,
+                validationFailureReason: readingResult.assessment?.validationFailureReason || readingResult.generation?.validationFailureReason,
+                initialValidationFailureReason: readingResult.generation?.initialValidationFailureReason,
+                pendingQuestionRetained: !!readingQuiz && readingResult.quiz?.question === readingQuiz.question });
             const sequence = await conversationStore.commit(memoryHandle, safeUserMessage, response, {
                 lessonId: lessonId || null,
                 problemId: problemContext?.problemID || null,
                 stepId: problemContext?.currentStep?.id || null,
                 problemTitle: problemContext?.problemTitle || null,
                 stepTitle: problemContext?.currentStep?.title || null,
-                readingQuiz: readingTurn ? makeReadingQuizEvidence(readingTurn, lessonId, response, generatedReadingEvidence ? generatedReadingEvidence.chunkIds : docCtx?.meta?.includedChunkIds || []) : null,
+                readingQuiz: readingResult?.quiz,
+                readingFocus: readingResult?.focus,
             });
             httpResponseStream.write(JSON.stringify({ type: 'complete', sequence, requestId, memoryVersion: 1 }) + '\n');
 
@@ -651,6 +656,7 @@ export const handler = awslambda.streamifyResponse(
                 message: error?.message,
                 stack: process.env.LOG_ERROR_STACK === "true" ? String(error?.stack || "") : undefined,
                 sessionId: requestBody?.sessionId,
+                turnId: requestBody?.turnId,
                 chatPrompt: requestBody?.chatPrompt,
                 chatDisplayMode: requestBody?.chatDisplayMode,
                 chatPenaltyMode: requestBody?.chatPenaltyMode,

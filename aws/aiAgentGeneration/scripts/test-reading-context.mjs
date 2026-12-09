@@ -1,5 +1,5 @@
 import test from 'node:test';
-import { buildAgentPrompt } from '../agent-logic.mjs';
+import { buildAgentPrompt, runReadingTurn } from '../agent-logic.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
@@ -8,6 +8,7 @@ import {
     createDocumentContextRuntime, READING_CHUNK_CHARS,
 } from '../document-context.mjs';
 import { makeOfficeHoursLessonId } from '../document-id-utils.mjs';
+import { readingPassages } from '../reading-feedback.mjs';
 
 const entry = { document_type: 'textbook', title: 'What Is Property?', compiled: 'compiled/reading.json' };
 const compiled = {
@@ -308,7 +309,7 @@ if (process.env.READING_REGRESSION_ARTIFACT) {
 
 
 if (process.env.READING_REGRESSION_ARTIFACT) {
-    test('whole-reading retrieval explicitly includes the real concluding liberty passage within budget', async () => {
+    test('whole-reading retrieval samples the real reading in source order within budget', async () => {
         const actual = JSON.parse(readFileSync(process.env.READING_REGRESSION_ARTIFACT, 'utf8'));
         const values = { 'coursePlans.json': [{ courseName: 'Reading course', lessons: [
             { id: 'reading-lesson', chat_documents: [actual.document_id] },
@@ -317,12 +318,149 @@ if (process.env.READING_REGRESSION_ARTIFACT) {
             return values[key.replace(/^documents\//, '')] || null;
         } } });
         for (const userMessage of ['How does the book’s argument progress from beginning to end?', 'Summarize the reading']) {
-            const result = await runtime.buildDocumentContext({ lessonId: 'reading-lesson', userMessage, readingOverview: true });
-            assert(result.meta.includedChunkIds[0].includes('third-form-of-society-conclusion::chunk-0-'));
-            assert(result.privatePromptSection.includes('we will call *liberty'));
+            const result = await runtime.buildDocumentContext({
+                lessonId: 'reading-lesson', userMessage, readingSelection: 'overview',
+                officeHours: true, customFullChatPrompt: true,
+            });
+            assert.deepEqual(result.meta.includedChunkIds, result.meta.selectedObjectIds);
+            const conclusion = readingPassages(result.privatePromptSection).at(-1);
+            assert.match(conclusion.id, /third-form-of-society-conclusion/);
+            assert.match(conclusion.text, /we will call \*liberty/);
+            const descriptor = buildMaterialDescriptor(actual.document_id, {}, actual);
+            const ordered = flattenLearningObjects(actual.document_id, actual, descriptor).map(unit => unit.unit_id);
+            assert.equal(result.meta.includedChunkIds[0], ordered[0]);
+            const positions = result.meta.includedChunkIds.map(id => ordered.indexOf(id));
+            assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
             assert(result.meta.referenceChars <= 12000);
         }
-        const denied = await runtime.buildDocumentContext({ lessonId: 'unrelated', userMessage: 'Summarize the reading', readingOverview: true });
+        const denied = await runtime.buildDocumentContext({ lessonId: 'unrelated', userMessage: 'Summarize the reading', readingSelection: 'overview' });
         assert.equal(denied.privatePromptSection, null);
     });
 }
+
+function unfamiliarReadingRuntime() {
+    const make = (id, chapters) => ({
+        document_id: id,
+        sections: chapters.map(([name, text], i) => ({ section_id: id + '-' + i, title: name, body: text })),
+    });
+    const readings = [
+        ['water', 'Water in Towns', make('water', [
+            ['Chapter I. Water on pavement', 'Water flows rapidly off sealed surfaces instead of soaking into soil.'],
+            ['Chapter II. Infiltration', 'An infiltration basin holds stormwater briefly. Gravity moves the stored water into the soil.'],
+            ['Chapter III. Maintenance', 'Leaves can block storm drains. Maintenance restores their ability to carry runoff.'],
+        ])],
+        ['plants', 'Plants in Towns', make('plants', [
+            ['Chapter 2. Trees and shade', 'A tree canopy shades sidewalks and reduces their exposure to direct sunlight.'],
+        ])],
+        ['essay', 'The Wetland Essay', make('essay', [
+            ['', 'The author opens with a flooded street to introduce the case for preserving the wetland upstream.'],
+        ])],
+    ];
+    const values = {
+        'coursePlans.json': [{ courseName: 'Urban Ecology', lessons: [
+            { id: 'water-lesson', chat_documents: ['water'] },
+            { id: 'two-readings', chat_documents: ['water', 'plants'] },
+            { id: 'essay-lesson', chat_documents: ['essay'] },
+            { id: 'no-reading', chat_documents: [] },
+        ] }],
+        'manifest.json': Object.fromEntries(readings.map(([id, title]) => [id, { title, document_type: 'textbook' }])),
+        ...Object.fromEntries(readings.map(([id, , doc]) => [`compiled/${id}.json`, doc])),
+    };
+    return createDocumentContextRuntime({ loader: { async getJson(key) {
+        if (values[key]) return values[key];
+        throw Object.assign(new Error('not found'), { code: 'NoSuchKey' });
+    } } });
+}
+
+test('named chapters are scoped before retrieval, and duplicate chapter labels need a reading title', async () => {
+    const runtime = unfamiliarReadingRuntime();
+    const args = { lessonId: 'two-readings', readingSelection: 'quiz', userMessage: 'Quiz me on Chapter 2',
+        readingScope: { kind: 'heading', label: 'Chapter 2' } };
+    const ambiguous = await runtime.buildDocumentContext(args);
+    assert.equal(ambiguous.meta.readingScopeError, 'ambiguous');
+    assert.equal(ambiguous.privatePromptSection, null);
+    const scoped = await runtime.buildDocumentContext({ ...args, userMessage: 'Quiz me on Chapter 2 of Water in Towns',
+        readingScope: { kind: 'heading', label: 'Chapter 2 of Water in Towns' }, retainedChunkIds: ['plants-0::content'] });
+    assert.deepEqual(scoped.meta.includedChunkIds, ['water-1::content']);
+    assert.equal(scoped.meta.readingScope.sectionId, 'water-1');
+    assert.doesNotMatch(scoped.privatePromptSection, /tree canopy|Leaves can block/);
+    for (const readingScope of [{ kind: 'heading', label: 'Chapter 9' }, scoped.meta.readingScope]) {
+        const missing = await runtime.buildDocumentContext({ ...args, lessonId: 'essay-lesson', readingScope });
+        assert.equal(missing.meta.readingScopeError, 'missing');
+        assert.equal(missing.privatePromptSection, null);
+    }
+});
+
+test('broad retrieval samples unrelated reading material in order, and a short essay still has a usable passage', async () => {
+    const runtime = unfamiliarReadingRuntime();
+    const overview = await runtime.buildDocumentContext({ lessonId: 'water-lesson', readingSelection: 'overview',
+        userMessage: 'summarize the whole reading' });
+    assert.deepEqual(overview.meta.includedChunkIds, ['water-0::content', 'water-1::content', 'water-2::content']);
+    const essay = await runtime.buildDocumentContext({ lessonId: 'essay-lesson', readingSelection: 'quiz',
+        userMessage: 'Quiz me', excludeChunkIds: ['essay-0::content'] });
+    assert.deepEqual(essay.meta.includedChunkIds, ['essay-0::content']);
+});
+
+test('a generated chapter quiz retains its scope through feedback and explicit next', async () => {
+    const runtime = unfamiliarReadingRuntime();
+    const plan = (action, student_quote, extra = {}) => ({
+        action, student_quote, mode: 'current', reply: '', focus: '', mode_quote: '',
+        scope_kind: 'current', scope_quote: '', ...extra,
+    });
+    let savedQuiz;
+    const cases = [
+        {
+            message: 'Quiz me on Chapter 2',
+            outputs: [plan('quiz', 'Quiz me on Chapter 2', { scope_kind: 'heading', scope_quote: 'Chapter 2' }),
+                { question: 'How does the basin get stormwater into the soil?', evidence_ids: ['p1'] }],
+            mode: 'arguments', action: 'quiz',
+        },
+        {
+            message: 'Gravity moves it from the basin into the soil.',
+            outputs: [plan('assess_quiz', 'Gravity moves it from the basin into the soil.'), {
+                claims: [{ claim: 'Gravity moves the water into the soil', status: 'supported',
+                    evidence_id: 'e0', student_quote: 'Gravity moves it from the basin into the soil.' }],
+                explanation: 'The chapter identifies gravity as the reason the stored water moves into the soil.',
+            }],
+            mode: 'arguments', action: 'assess_quiz',
+        },
+        {
+            message: 'next',
+            outputs: [plan('quiz', 'next'), { term: 'infiltration basin', evidence_ids: ['p1'] }],
+            mode: 'terms', action: 'quiz',
+        },
+    ];
+    for (const { message, outputs, mode, action } of cases) {
+        let calls = 0;
+        const openai = { chat: { completions: { async create(params) {
+            const value = outputs[calls++];
+            assert(value, 'unexpected model call');
+            if (params.response_format.json_schema.name.startsWith('grounded_reading_')) {
+                const data = JSON.parse(params.messages.at(-1).content);
+                assert.equal(data.request, message);
+                assert.match(data.scope, /Chapter II/);
+                assert.equal(data.passages.length, 1);
+                assert.match(data.passages[0].text, /Gravity moves/);
+            }
+            return { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(value) } }] };
+        } } } };
+        const lessonId = 'water-lesson';
+        const result = await runReadingTurn(openai, [{ role: 'user', content: message }], {
+            lessonId, quiz: savedQuiz, loadSource: args => runtime.buildDocumentContext({
+                lessonId, userMessage: args.query, readingSelection: args.selection,
+                readingScope: args.scope, retainedChunkIds: args.pending?.chunkIds,
+                pendingQuestion: args.pending?.question, excludeChunkIds: args.excludeChunkIds,
+            }),
+        });
+        assert.equal(calls, outputs.length);
+        assert.equal(result.action, action);
+        assert.equal(result.quiz.mode, mode);
+        assert.equal(result.quiz.mixed, true);
+        assert.equal(result.quiz.scope.sectionId, 'water-1');
+        if (action === 'assess_quiz') {
+            assert.deepEqual(result.quiz, savedQuiz);
+            assert.match(result.response, /^Correct/);
+        }
+        savedQuiz = result.quiz;
+    }
+});

@@ -217,7 +217,7 @@ async function invoke(body) {
 // Quiz evidence uses the same durable transaction and survives a fresh store instance.
 const quizDb = fakeDynamo();
 const quizStore = createConversationStore({ client: quizDb.client, tableName: 'quiz', summarize: async () => emptySummary() });
-const quizState = { lessonId: 'reading', question: 'What does Proudhon call the third form?', chunkIds: ['book::conclusion'] };
+const quizState = { lessonId: 'reading', question: 'What does Proudhon call the third form?', chunkIds: ['book::conclusion'], mode: 'terms', mixed: true };
 const quizHandle = await quizStore.begin('session_quiz', 'quiz_1');
 await quizStore.prepare(quizHandle);
 await quizStore.commit(quizHandle, 'Quiz me', quizState.question, { lessonId: 'reading', readingQuiz: quizState });
@@ -255,4 +255,55 @@ assert.equal(lambdaDb.items.get('session_lambda').lastSequence, 1, 'failed trans
 lambdaDb.setFailCommit(false);
 const invalid = await invoke({ ...request, sessionId: 'invalid' });
 assert.equal(invalid.records.at(-1).type, 'error');
+
+// Exercise Anthropology's actual Lambda -> generation -> DynamoDB wiring over
+// enough interruptions to compact history. No AWS or model network calls occur.
+const anthroQuiz = { ...quizState, lessonId: 'office-hours--anthropology-reading-review',
+    scope: { kind: 'heading', documentId: 'book', unitId: 'book::conclusion', label: 'Conclusion' },
+};
+const anthroStore = createConversationStore({ client: lambdaDb.client, tableName: 'test', summarize: async () => emptySummary() });
+const anthroSeed = await anthroStore.begin('session_anthro', 'seed');
+await anthroStore.commit(anthroSeed, 'Quiz me', anthroQuiz.question, { readingQuiz: anthroQuiz });
+await anthroStore.release(anthroSeed);
+let summaryCalls = 0;
+OpenAI.Chat.Completions.prototype.create = async params => {
+    if (params.response_format?.type === 'json_object') {
+        summaryCalls++;
+        return { choices: [{ message: { content: JSON.stringify(emptySummary()) } }] };
+    }
+    assert.equal(params.response_format?.json_schema?.name, 'reading_action', 'support must never call the grader');
+    assert(params.messages[0].content.includes('What is Property'));
+    const message = params.messages.at(-1).content;
+    const topic = 'What does natural law mean here?';
+    const task = params.messages.at(-2).content;
+    const action = message === 'not sure' && !task.includes(topic) ? 'hint' : 'reply';
+    const reply = (message === topic || task.includes(topic)) && message !== 'ok'
+        ? 'Natural law means principles that apply independently of enacted laws.' : 'Let’s work through that point.';
+    return { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({
+        action, mode: 'current', reply, student_quote: '', mode_quote: '', scope_kind: 'current', scope_quote: '', focus: message === topic ? topic : '',
+    }) } }] };
+};
+const interruptions = ['not sure', 'ok', 'so should i go back', 'can we review the last one', 'What does that mean?', "I don't know"];
+for (let index = 0; index < 18; index++) {
+    const reply = await invoke({ ...request, sessionId: 'session_anthro', requestId: `support_${index}`,
+        lessonId: anthroQuiz.lessonId, chatDisplayMode: 'Full', chatPrompt: 'PROMPT-anthro-reading-review.txt',
+        userMessage: interruptions[index % interruptions.length] });
+    assert.deepEqual(reply.records.map(record => record.type), ['content', 'complete']);
+    assert(!reply.records[0].content.startsWith('Correct.'));
+    assert.deepEqual(lambdaDb.items.get('session_anthro').recentTurns.at(-1).context.readingQuiz, { ...anthroQuiz, hintGiven: true });
+}
+assert(summaryCalls > 0, 'rolling compaction was exercised');
+assert(lambdaDb.items.get('session_anthro').summarizedThrough > 0);
+const anthroHistory = await invoke({ requestType: 'chatHistory', sessionId: 'session_anthro' });
+assert(anthroHistory.records[0].turns.length > 0, 'history reload still works after support and compaction');
+for (const [index, userMessage] of ['What does natural law mean here?', 'ok', 'not sure', 'Explain it again.'].entries()) {
+    const reply = await invoke({ ...request, sessionId: 'session_anthro', requestId: `focus_${index}`,
+        lessonId: anthroQuiz.lessonId, chatDisplayMode: 'Full', chatPrompt: 'PROMPT-anthro-reading-review.txt', userMessage });
+    assert.deepEqual(reply.records.map(record => record.type), ['content', 'complete']);
+    assert(!reply.records[0].content.includes(anthroQuiz.question));
+    if (index >= 2) assert.match(reply.records[0].content, /^Natural law means/);
+    const context = lambdaDb.items.get('session_anthro').recentTurns.at(-1).context;
+    assert.equal(context.readingFocus, 'What does natural law mean here?');
+    assert.deepEqual(context.readingQuiz, { ...anthroQuiz, hintGiven: true });
+}
 console.log('PASS conversation memory: 200 turns, bounded state, summaries, failure recovery, migration, pagination, replay and concurrency');
