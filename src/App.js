@@ -2,6 +2,7 @@ import React from "react";
 import "./App.css";
 import Platform from "./platform-logic/Platform.js";
 import DebugPlatform from "./platform-logic/DebugPlatform.js";
+import DebugIndex from "./platform-logic/DebugIndex.js";
 import Firebase from "@components/Firebase.js";
 import { LocalizationProvider } from "./util/LocalizationContext";
 import {
@@ -224,7 +225,7 @@ class App extends React.Component {
             Object.entries(this.bktParams || {}).filter(([key, val]) => {
                 // console.debug(this.originalBktParams[key]?.probMastery, 'vs.', val.probMastery)
                 return (
-                    this.originalBktParams[key]?.probMastery !== val.probMastery
+                    !key.startsWith('page-generated-') && this.originalBktParams[key]?.probMastery !== val.probMastery
                 );
             })
         );
@@ -369,10 +370,14 @@ class App extends React.Component {
                                         )}
                                     />
                                     <Route
+                                        exact
+                                        path="/debug"
+                                        component={DebugIndex}
+                                    />
+                                    <Route
                                         path="/debug/:problemID"
                                         render={(props) => (
                                             <DebugPlatform
-                                                key={Date.now()}
                                                 saveProgress={() =>
                                                     this.saveProgress()
                                                 }
