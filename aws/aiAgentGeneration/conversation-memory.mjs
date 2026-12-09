@@ -199,9 +199,11 @@ export function createConversationStore({ client, tableName, summarize, log = ()
             }
         }
         state.recentTurns = boundRecentTurns(recent.filter((turn) => turn.sequence > (state.summarizedThrough || 0)));
-        const readingQuiz = sanitizeReadingQuiz(state.recentTurns.at(-1)?.context?.readingQuiz);
+        const context = state.recentTurns.at(-1)?.context;
+        const readingQuiz = sanitizeReadingQuiz(context?.readingQuiz);
         return { history: state.recentTurns.flatMap((turn) => turn.messages), summary: formatConversationMemory(state.summary),
-            ...(readingQuiz ? { readingQuiz } : {}) };
+            ...(readingQuiz ? { readingQuiz } : {}),
+            ...(context?.readingFocus ? { readingFocus: { lessonId: context.lessonId, topic: context.readingFocus } } : {}) };
     }
 
     async function commit(handle, userMessage, assistantMessage, context = {}) {
@@ -212,6 +214,7 @@ export function createConversationStore({ client, tableName, summarize, log = ()
             [key, typeof context[key] === 'string' ? context[key].slice(0, 300) : null]));
         const readingQuiz = sanitizeReadingQuiz(context.readingQuiz);
         if (readingQuiz) safeContext.readingQuiz = readingQuiz;
+        if (typeof context.readingFocus === 'string' && context.readingFocus.trim()) safeContext.readingFocus = context.readingFocus.slice(0, 800);
         const turn = { sequence, timestamp: Date.now(), messages: [{ role: 'user', content: userMessage }, { role: 'assistant', content: assistantMessage }], context: safeContext };
         const state = {
             sessionId: handle.sessionId,

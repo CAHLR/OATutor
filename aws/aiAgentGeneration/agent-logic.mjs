@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'fs';
 import { generateGroundedReading } from './reading-generation.mjs';
 import { generateReadingAssessment } from './reading-assessment.mjs';
+import { firstReadingHint, nextReadingMode, proposeReadingAction, sanitizeReadingQuiz } from './reading-feedback.mjs';
 import { fileURLToPath } from 'url';
 import { basename, dirname, extname, join } from 'path';
 import { createChatCompletion, defaultChatMaxTokens } from './openaiChatParams.mjs';
@@ -172,7 +173,6 @@ export function buildAgentPrompt({
     extracted = {},
     chatPrompt,
     documentContextSection = null,
-    readingTaskInstruction = null,
     chatDisplayMode = 'Off',
     customFullChatPrompt = false,
     conversationMemory = null,
@@ -209,7 +209,6 @@ export function buildAgentPrompt({
         if (trimmedHistory.length > 0) {
             messages.push(...trimmedHistory);
         }
-        if (readingTaskInstruction) messages.push({ role: 'system', content: readingTaskInstruction });
         // Static text, placed late for recency (not stored in UI history).
         // Homework-specific; a course-specific Office Hours prompt defines its own rules.
         if (!customFullChatPrompt) {
@@ -554,22 +553,110 @@ export async function judgeAnswerReveal(openai, prompt, config = {}) {
     };
 }
 
+export async function runReadingTurn(openai, prompt, {
+    lessonId, quiz, focus, loadSource, model = 'gpt-4o',
+}) {
+    const fallback = 'Could you clarify what you’d like to work through?';
+    const stay = { quiz, focus, response: fallback, action: 'clarify' };
+    const message = prompt.at(-1).content;
+    let proposal = await proposeReadingAction(openai, prompt, stay, model);
+    // A model can interpret arbitrary wording, but it needs explicit authority
+    // to change the exercise. Otherwise allow only a conversational reply.
+    if (proposal) {
+        const quizRequested = /\b(?:quiz me|test me|ask me (?:another|a|the next)|next (?:one|question)|another (?:one|question)|skip(?: this| it)?|move on|a quiz|mix it up)\b|\b(?:switch to|try|do) (?:the )?(?:key terms|key arguments|text structure)\b|^(?:please )?(?:quiz|next|key terms|key arguments|text structure)(?:\s+on\b.*|[.!?\s]*)$/i;
+        const overviewRequested = /\b(?:summari[sz]e|summary|overview|outline|recap|big picture|beginning to end|main points|whole (?:book|reading|essay|chapter))\b/i;
+        const explanationNeedsReply = (proposal.action === 'quiz' && !quizRequested.test(proposal.studentQuote)) ||
+            (proposal.action === 'overview' && !overviewRequested.test(proposal.studentQuote));
+        const unclearHintTarget = focus && proposal.action === 'hint' &&
+            (!message.includes(proposal.studentQuote) || !/\b(?:quiz|hint|question)\b/i.test(proposal.studentQuote));
+        if (explanationNeedsReply || unclearHintTarget || proposal.unanchoredFocus) {
+            proposal = await proposeReadingAction(openai, prompt, stay, model, true);
+        }
+    }
+    if (!proposal) return stay;
+    if (proposal.unanchoredFocus) return { ...stay, response: 'Which part of what we were just discussing would you like me to clarify?' };
+    const { action } = proposal;
+    const reply = { ...stay, action, focus: proposal.focus || focus, response: proposal.reply || fallback };
+
+    if (action === 'reply') {
+        const plain = reply.response.replace(/[*_#`]/g, '').trim();
+        return /^(?:correct|partly correct|incorrect)\s*[.!:,]/i.test(plain) ? stay : reply;
+    }
+    if (action === 'resume') return quiz ? { ...reply, focus: null, response: quiz.question } : stay;
+    if (action === 'hint') {
+        if (!quiz) return stay;
+        const response = quiz.hintGiven && !focus ? proposal.reply || fallback : firstReadingHint(quiz);
+        return { ...reply, focus: null, quiz: { ...quiz, hintGiven: true }, response };
+    }
+    if (action === 'assess_quiz' || action === 'assess_interpretation') {
+        const pending = action === 'assess_quiz' ? quiz : null;
+        const context = await loadSource({ pending, query: message, scope: pending?.scope, selection: 'assessment' });
+        if (pending && !pending.chunkIds.every(id => context?.meta?.includedChunkIds?.includes(id))) {
+            return { ...stay, action, response: 'I can’t retrieve the passages for this question right now. You can ask for a new question or keep discussing the reading.' };
+        }
+        const assessment = await generateReadingAssessment(openai, [{ role: 'user', content: message }], context?.privatePromptSection, model,
+            pending?.question);
+        if (assessment.noAnswer) return { ...stay, assessment, response: assessment.response };
+        return { ...reply, assessment, response: assessment.response };
+    }
+
+    const scope = proposal.scope === undefined ? quiz?.scope : proposal.scope;
+    const query = scope?.label ? `${scope.label} ${message}` : message;
+    const kind = action === 'overview' ? 'overview' : 'quiz';
+    // A fresh, general request defaults to mixed review starting with arguments.
+    const mixed = proposal.mode === 'mixed' || (proposal.mode === 'current' && (!quiz?.mode || quiz.mixed === true));
+    const mode = proposal.mode === 'mixed' ? 'arguments' : proposal.mode === 'current' ? nextReadingMode(quiz) : proposal.mode;
+    const load = excludeChunkIds => loadSource({ selection: kind, query, scope, excludeChunkIds });
+    const scopeFailure = context => {
+        if (context?.meta?.readingScopeError === 'ambiguous') {
+            return 'More than one assigned source matches that name. Which reading or chapter title did you mean?';
+        }
+        if (context?.meta?.readingScopeError === 'missing') {
+            return 'I couldn’t find that chapter or section in the assigned material. Could you give me its title or choose another section?';
+        }
+        return null;
+    };
+    let context = await load(kind === 'quiz' ? quiz?.chunkIds : undefined);
+    const unavailable = scopeFailure(context);
+    if (unavailable) return { ...stay, action, response: unavailable };
+    if (!context?.meta?.allowedDocumentIds?.length && !context?.privatePromptSection) {
+        return { ...stay, action, response: 'I don’t have readable assigned material for this review yet.' };
+    }
+    const generate = (input, retryReason) => generateGroundedReading(openai, message, {
+        kind, mode, source: input?.privatePromptSection, scope: input?.meta?.readingScope || scope,
+        previousQuestion: quiz?.question, retryReason,
+    }, model);
+    let generation = await generate(context);
+    if (kind === 'overview') {
+        const reason = generation.validationFailureReason;
+        if (reason && !['no_source_passages', 'incomplete_or_refused'].includes(reason)) {
+            generation = { ...await generate(context, reason), initialValidationFailureReason: reason };
+        }
+        return { ...reply, response: generation.response, generation };
+    }
+
+    const normalizeQuestion = question => question?.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const repeated = () => !generation.validationFailed && normalizeQuestion(generation.response) === normalizeQuestion(quiz?.question);
+    if (context?.meta?.includedChunkIds?.length && (generation.validationFailed || repeated())) {
+        const reason = generation.validationFailureReason;
+        context = await load([...new Set([...(quiz?.chunkIds || []), ...context.meta.includedChunkIds])]);
+        const retryUnavailable = scopeFailure(context);
+        if (retryUnavailable) return { ...stay, action, response: retryUnavailable };
+        generation = { ...await generate(context, reason), initialValidationFailureReason: reason };
+    }
+    if (generation.validationFailed || repeated()) {
+        return { ...stay, action, generation, response: generation.validationFailed ? generation.response :
+            'I couldn’t find a different question in that part of the reading. You can choose another topic or category.' };
+    }
+    const next = sanitizeReadingQuiz({
+        lessonId, question: generation.response, chunkIds: generation.chunkIds, mode, mixed, scope: context.meta?.readingScope || scope,
+    });
+    if (!next) return stay;
+    return { ...stay, action, generation, quiz: next, focus: null, response: next.question };
+}
+
 export async function generateAgentResponse(openai, prompt, responseStream = null, config = {}) {
     const model = config.model || "gpt-4o";
-    if (config.readingGeneration) {
-        const result = await generateGroundedReading(openai, prompt.at(-1)?.content || '', config.readingGeneration, model);
-        config.onReadingGeneration?.(result);
-        if (responseStream) responseStream.write(JSON.stringify({ type: 'content', content: result.response, timestamp: Date.now() }) + '\n');
-        if (responseStream && config.emitComplete !== false) responseStream.write(JSON.stringify({ type: 'complete', fullResponse: result.response, timestamp: Date.now() }) + '\n');
-        return result.response;
-    }
-    if (config.readingFeedback) {
-        const assessment = await generateReadingAssessment(openai, prompt, config.readingFeedback.source, model, config.readingFeedback.question);
-        config.onReadingAssessment?.(assessment);
-        if (responseStream) responseStream.write(JSON.stringify({ type: 'content', content: assessment.response, timestamp: Date.now() }) + '\n');
-        if (responseStream && config.emitComplete !== false) responseStream.write(JSON.stringify({ type: 'complete', fullResponse: assessment.response, timestamp: Date.now() }) + '\n');
-        return assessment.response;
-    }
     // 0.5: tighter rule adherence for a hard-guardrailed tutor, still warm.
     const temperature = config.temperature ?? 0.5;
     const max_tokens = config.max_tokens ?? defaultChatMaxTokens(model);
@@ -599,7 +686,7 @@ export async function generateAgentResponse(openai, prompt, responseStream = nul
                     content: content,
                     timestamp: Date.now()
                 }) + '\n');
-            } else {
+            } else if (!config.silent) {
                 process.stdout.write(content);
             }
         }

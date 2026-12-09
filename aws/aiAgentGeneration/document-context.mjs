@@ -345,12 +345,13 @@ export function deriveUnitConcepts(problem = {}) {
  * from the last assistant turn's math content — not tutoring meta or the
  * on-screen problem (token stopwords alone would leave "why" empty).
  */
-export function buildQueryText({ userMessage, problemContext, recentHistory, pendingQuestion }) {
+export function buildQueryText({ userMessage, problemContext, recentHistory, pendingQuestion, readingFocus }) {
     const message = String(userMessage || '').trim();
     // Grade against the server-owned quiz topic, not just the student's possibly false claim.
     if (typeof pendingQuestion === 'string' && pendingQuestion.trim()) {
         return [pendingQuestion.slice(0, 2000), message].filter(Boolean).join(' ');
     }
+    if (readingFocus && tokenize(message).length <= 3) return `${String(readingFocus).slice(0, 800)} ${message}`;
     const conceptual = GENERAL_RULE_RE.test(message);
     const rawWords = message
         .toLowerCase()
@@ -508,6 +509,8 @@ export function flattenLearningObjects(documentId, compiled, materialMeta = {}) 
                 material_type,
                 material_title,
                 section_id: section.section_id,
+                indexed_section_title: sectionTitle,
+                indexed_heading: problem.title || '',
                 section_title: chunkHeading,
                 problem_id: problem.problem_id,
                 number: problem.number,
@@ -544,6 +547,7 @@ export function flattenLearningObjects(documentId, compiled, materialMeta = {}) 
                 material_type,
                 material_title,
                 section_id: section.section_id,
+                indexed_section_title: sectionTitle,
                 section_title: sectionTitle,
                 problem_id: null,
                 prompt: '',
@@ -836,6 +840,7 @@ export function assemblePrivateCourseReference(units, options = {}) {
     const selected = Array.isArray(units) ? units : [];
     const officeHours = options.officeHours === true;
     const customFullChatPrompt = options.customFullChatPrompt === true;
+    const orderedOverview = options.orderedOverview === true && selected.length > 1;
     const report = { text: null, includedChunkIds: [], omittedChunkIds: [],
         truncatedChunkIds: [], referenceChars: 0 };
     if (!materials.length && !selected.length) return report;
@@ -941,10 +946,14 @@ export function assemblePrivateCourseReference(units, options = {}) {
         for (const [index, unit] of selected.entries()) {
             let chunk = formatCourseContextBlock(unit);
             const remaining = CHAR_BUDGET - used - 2;
-            // Reserve room for later matches instead of letting the first one crowd them out.
-            const allowance = Math.min(remaining, index === 0
+            // Ordered summaries need evidence from the ending as well as the opening.
+            // Give each boundary three shares and each intermediate excerpt one.
+            const chunksLeft = selected.length - index;
+            const overviewShares = chunksLeft + (index === 0 ? 4 : 2);
+            const overviewWeight = index === 0 || chunksLeft === 1 ? 3 : 1;
+            const allowance = orderedOverview ? Math.floor(remaining * overviewWeight / overviewShares) : Math.min(remaining, index === 0
                 ? Math.max(1200, remaining - 800 * (selected.length - 1))
-                : Math.max(1200, Math.floor(remaining / (selected.length - index))));
+                : Math.max(1200, Math.floor(remaining / chunksLeft)));
             if (allowance < 400) {
                 report.omittedChunkIds.push(unit.unit_id);
                 continue;
@@ -975,6 +984,84 @@ export function formatPrivateCourseReference(units, options = {}) {
 /**
  * Create a reusable runtime with caches + loader.
  */
+function readingHeadingKey(value) {
+    return String(value || '').normalize('NFKC').toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+        .replace(/^(?:the |(?:chapter|section) (?:on|called|titled) )+/g, '')
+        .replace(/^ch (?=\d|[ivxlcdm]+\b)/, 'chapter ');
+}
+
+function numberedReadingHeading(key) {
+    const match = key.match(/^(chapter|section) (\d+|[ivxlcdm]+)(?:\s|$)/);
+    if (!match) return null;
+    const [, kind, number] = match;
+    if (/^\d+$/.test(number)) return `${kind} ${Number(number)}`;
+    const roman = { i: 1, v: 5, x: 10, l: 50, c: 100, d: 500, m: 1000 };
+    const digits = [...number].map(letter => roman[letter]);
+    return `${kind} ${digits.reduce((sum, digit, i) => sum + (digits[i + 1] > digit ? -digit : digit), 0)}`;
+}
+
+function resolveReadingHeading(units, requested) {
+    const contains = (unit, target) => unit.document_id === target.documentId &&
+        (!target.sectionId || unit.section_id === target.sectionId) &&
+        (!target.unitId || (unit.parent_unit_id || unit.unit_id) === target.unitId);
+    if (requested.documentId) {
+        const matching = units.filter(unit => contains(unit, requested));
+        return matching.length ? { scope: requested, units: matching } : { error: 'missing' };
+    }
+
+    const wanted = readingHeadingKey(requested.label);
+    if (!wanted) return { error: 'missing' };
+    const documents = new Map(units.map(unit => [unit.document_id, unit.material_title]));
+    const [, heading, qualifier] = wanted.match(/^(.+?) (?:of|in|from) (.+)$/) || [];
+    const exactDocument = [...documents.values()].some(title => readingHeadingKey(title) === wanted);
+    const targetTitle = readingHeadingKey(qualifier);
+    const qualified = qualifier && !exactDocument
+        ? [...documents].filter(([, title]) => readingHeadingKey(title) === targetTitle) : [];
+    const genericReference = !exactDocument && /^(?:book|reading|text|essay|document)$/.test(targetTitle);
+    const key = qualified.length || genericReference ? heading : wanted;
+    const number = /^(?:chapter|section) (?:\d+|[ivxlcdm]+)$/.test(key) ? numberedReadingHeading(key) : null;
+    const matchesHeading = title => {
+        const candidate = readingHeadingKey(title);
+        return candidate === key || (number && number === numberedReadingHeading(candidate)) ||
+            (['introduction', 'conclusion'].includes(key) && (candidate.startsWith(key + ' ') || candidate.endsWith(' ' + key)));
+    };
+    const candidates = new Map();
+    for (const unit of units) {
+        const documentId = unit.document_id;
+        if (qualified.length && !qualified.some(([id]) => id === documentId)) continue;
+        if (readingHeadingKey(unit.material_title) === key) {
+            candidates.set(documentId, { documentId, label: unit.material_title });
+        } else if (unit.section_id && matchesHeading(unit.indexed_section_title)) {
+            candidates.set(JSON.stringify([documentId, unit.section_id]), {
+                documentId, sectionId: unit.section_id, label: unit.indexed_section_title,
+            });
+        } else if (unit.indexed_heading && matchesHeading(unit.indexed_heading)) {
+            const unitId = unit.parent_unit_id || unit.unit_id;
+            candidates.set(JSON.stringify([documentId, null, unitId]), { documentId, unitId, label: unit.indexed_heading });
+        }
+    }
+    if (candidates.size !== 1) return { error: candidates.size ? 'ambiguous' : 'missing' };
+    const scope = { kind: 'heading', ...candidates.values().next().value };
+    return { scope, units: units.filter(unit => contains(unit, scope)) };
+}
+
+function sampleReadingUnits(units, limit = 5) {
+    const seen = new Set();
+    const sections = units.filter(unit => {
+        const id = unit.parent_unit_id || unit.unit_id;
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+    });
+    const choices = sections.length > 1 ? sections : units;
+    const count = Math.min(limit, choices.length);
+    return Array.from({ length: count }, (_, index) => {
+        const position = count === 1 ? 0 : Math.round(index * (choices.length - 1) / (count - 1));
+        return { unit: choices[position], score: null };
+    });
+}
+
 export function createDocumentContextRuntime(options = {}) {
     const ttlMs =
         options.ttlMs ??
@@ -1210,12 +1297,34 @@ export function createDocumentContextRuntime(options = {}) {
                 return emptyResult(courseTopics, courseName);
             }
 
+            let sourceUnits = allUnits;
+            if (args.readingScope?.kind === 'heading') {
+                const resolved = resolveReadingHeading(allUnits, args.readingScope);
+                if (resolved.error) {
+                    meta.readingScopeError = resolved.error;
+                    meta.durationMs = nowFn() - started;
+                    return emptyResult(courseTopics, courseName);
+                }
+                meta.readingScope = resolved.scope;
+                sourceUnits = resolved.units;
+            } else if (args.readingScope?.kind === 'topic') {
+                meta.readingScope = args.readingScope;
+            }
+            const excluded = new Set(args.readingSelection === 'quiz' ? args.excludeChunkIds || [] : []);
+            if (excluded.size && args.readingScope?.kind !== 'topic') {
+                const remaining = sourceUnits.filter(unit => !excluded.has(unit.unit_id));
+                // A short assigned text can support more than one question.
+                if (remaining.length) sourceUnits = remaining;
+            }
+
             const queryText = buildQueryText(args);
+            const sampleInOrder = args.readingSelection === 'overview' && args.readingScope?.kind !== 'topic';
+            const sampleForQuiz = args.readingSelection === 'quiz' && !args.readingScope;
             let queryEmbedding = null;
-            const unitsHaveEmbeddings = allUnits.some((u) =>
+            const unitsHaveEmbeddings = sourceUnits.some((u) =>
                 Array.isArray(u.embedding)
             );
-            if (unitsHaveEmbeddings && args.openai) {
+            if (unitsHaveEmbeddings && args.openai && !sampleInOrder && !sampleForQuiz) {
                 queryEmbedding = await embedQueryText(args.openai, queryText);
                 if (!queryEmbedding) {
                     embeddingsFallback = 'embed_query_failed';
@@ -1230,20 +1339,22 @@ export function createDocumentContextRuntime(options = {}) {
             }
 
             // Global rank across all allowed documents; keep 0–5 score>0 matches.
-            let ranked = selectRelevantUnits(allUnits, queryText, {
-                queryEmbedding,
-            });
-            // This flag is server-owned and only used for the Anthropology overview.
-            // Select from the current allowlist; never fetch an extra document.
-            if (args.readingOverview === true) {
-                const conclusion = selectRelevantUnits(allUnits, 'Third Form of Society Conclusion liberty', { maxObjects: 2 });
-                const labor = selectRelevantUnits(allUnits, 'Labor Destroys Property', { maxObjects: 1 });
-                const consent = selectRelevantUnits(allUnits, 'Universal Consent No Justification of Property', { maxObjects: 1 });
-                const anchors = [conclusion[0], ranked[0], labor[0], consent[0], conclusion[1]].filter(Boolean);
-                ranked = [...new Map([...anchors, ...ranked].map(row => [row.unit.unit_id, row])).values()].slice(0, 7);
+            let ranked = sampleInOrder || sampleForQuiz
+                ? sampleReadingUnits(sourceUnits)
+                : selectRelevantUnits(sourceUnits, queryText, { queryEmbedding });
+            if (!ranked.length && args.readingSelection === 'quiz' && args.readingScope?.kind === 'heading') {
+                ranked = sampleReadingUnits(sourceUnits);
+            }
+            if (excluded.size && args.readingScope?.kind === 'topic') {
+                const fresh = ranked.filter(row => !excluded.has(row.unit.unit_id));
+                if (fresh.length) ranked = fresh;
+            }
+            if (args.readingSelection === 'overview' && !sampleInOrder) {
+                const order = new Map(sourceUnits.map((unit, i) => [unit.unit_id, i]));
+                ranked.sort((a, b) => order.get(a.unit.unit_id) - order.get(b.unit.unit_id));
             }
             const requestedRetained = [...new Set(Array.isArray(args.retainedChunkIds) ? args.retainedChunkIds : [])].slice(0, 7);
-            const allowedUnits = new Map(allUnits.map(unit => [unit.unit_id, unit]));
+            const allowedUnits = new Map(sourceUnits.map(unit => [unit.unit_id, unit]));
             const retained = requestedRetained.filter(id => allowedUnits.has(id));
             meta.retainedChunkIds = retained;
             meta.missingRetainedChunkIds = requestedRetained.filter(id => !allowedUnits.has(id));
@@ -1253,7 +1364,7 @@ export function createDocumentContextRuntime(options = {}) {
                     score: null, lexicalScore: null, embedScore: null });
                 // Fresh topic matches must reach the budget before stale retained passages.
                 const fresh = ranked.slice(0, 2);
-                const merged = [...fresh, ...pinned, ...ranked];
+                const merged = args.readingSelection === 'assessment' ? [...pinned, ...ranked] : [...fresh, ...pinned, ...ranked];
                 ranked = [...new Map(merged.map(row => [row.unit.unit_id, row])).values()].slice(0, 7);
             }
             const selected = ranked.map((r) => r.unit);
@@ -1272,7 +1383,7 @@ export function createDocumentContextRuntime(options = {}) {
 
             const formattedReference = assemblePrivateCourseReference(
                 selected,
-                { materials, officeHours, customFullChatPrompt }
+                { materials, officeHours, customFullChatPrompt, orderedOverview: sampleInOrder }
             );
 
             const privatePromptSection = formattedReference.text;
