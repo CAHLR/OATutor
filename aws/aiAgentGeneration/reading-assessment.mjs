@@ -82,7 +82,7 @@ export function validateReadingAssessment(value, source, studentAnswer = null, s
     return { verdict, claims, response: label + explanation };
 }
 
-export async function generateReadingAssessment(openai, messages, source, model = 'gpt-4o', pendingQuestion = null) {
+export async function generateReadingAssessment(openai, messages, source, model = 'gpt-5.4-mini', pendingQuestion = null) {
     const answer = messages.at(-1)?.content || '';
     const fallback = { verdict: 'insufficient_evidence', claims: [], validationFailed: true,
         response: 'Insufficient evidence. I could not verify this assessment against the supplied passages. Which passage supports your interpretation?' };

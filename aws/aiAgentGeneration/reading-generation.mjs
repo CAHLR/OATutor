@@ -72,7 +72,7 @@ export function validateReadingGeneration(value, source, kind, mode) {
     return { response: 'From the available excerpts:\n\n' + points.join('\n'), chunkIds: [...chunks] };
 }
 
-export async function generateGroundedReading(openai, request, { source, kind, mode, scope, previousQuestion, retryReason }, model = 'gpt-4o') {
+export async function generateGroundedReading(openai, request, { source, kind, mode, scope, previousQuestion, retryReason }, model = 'gpt-5.4-mini') {
     const fallback = {
         kind, chunkIds: [], validationFailed: true,
         response: kind === 'quiz'

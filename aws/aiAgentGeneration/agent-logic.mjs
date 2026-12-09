@@ -554,7 +554,7 @@ export async function judgeAnswerReveal(openai, prompt, config = {}) {
 }
 
 export async function runReadingTurn(openai, prompt, {
-    lessonId, quiz, focus, loadSource, model = 'gpt-4o',
+    lessonId, quiz, focus, loadSource, model = 'gpt-5.4-mini',
 }) {
     const fallback = 'Could you clarify what you’d like to work through?';
     const stay = { quiz, focus, response: fallback, action: 'clarify' };
@@ -656,7 +656,7 @@ export async function runReadingTurn(openai, prompt, {
 }
 
 export async function generateAgentResponse(openai, prompt, responseStream = null, config = {}) {
-    const model = config.model || "gpt-4o";
+    const model = config.model || "gpt-5.4-mini";
     // 0.5: tighter rule adherence for a hard-guardrailed tutor, still warm.
     const temperature = config.temperature ?? 0.5;
     const max_tokens = config.max_tokens ?? defaultChatMaxTokens(model);

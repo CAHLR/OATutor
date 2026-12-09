@@ -147,7 +147,7 @@ The frontend sends them as data URLs in `extracted.images`. `buildAgentPrompt()`
 ]
 ```
 
-The default chat model is `gpt-4o`, which can handle these image parts.
+The default chat model is `gpt-5.4-mini`, which can handle these image parts.
 
 ## Prompt Data
 
@@ -298,7 +298,7 @@ Lambda:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | none | Required OpenAI API key |
-| `OPENAI_MODEL` | `gpt-4o` | Streaming chat model; should support vision if images are sent |
+| `OPENAI_MODEL` | `gpt-5.4-mini` | Streaming chat model; should support vision if images are sent |
 | `SUGGESTIONS_MODEL` | `gpt-4o-mini` | Non-streaming model for suggested questions |
 | `CONVERSATION_TABLE_NAME` | `agent-conversations` | DynamoDB table for session memory |
 | `CHAT_SUMMARY_MODEL` | `gpt-4o-mini` | Rolling conversation summarizer |

@@ -47,7 +47,7 @@ function nowMs() {
 
 function resolveRequestedChatModel(requestBody) {
     const requested = String(requestBody?.chatModel || "").trim();
-    const defaultModel = process.env.OPENAI_MODEL || "gpt-4o";
+    const defaultModel = process.env.OPENAI_MODEL || "gpt-5.4-mini";
     return {
         defaultModel,
         chatModel: requested || defaultModel,
