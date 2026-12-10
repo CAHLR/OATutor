@@ -865,6 +865,17 @@ class Platform extends React.Component {
     }
   };
 
+  showMasteryBar = () => {
+    if (this.metaLesson) {
+      // For meta lesson, check if all lessons aren't pages
+      const lessons = resolveMetaLesson(this.metaLesson, findLessonById, findMetaLessonById);
+      return !lessons.every(lesson => lesson.lesson_type === 'page');
+    }
+
+    // If not a meta lesson, then just make sure lesson type isn't a page
+    return this.lesson.lesson_type !== 'page';
+  }
+
   updateCanvas = async (mastery, components) => {
     if (!this.context.jwt) return;
 
@@ -1520,6 +1531,8 @@ class Platform extends React.Component {
                       </IconButton>
                     )}
                     
+                    {
+                      this.showMasteryBar() ? 
                     <Grid item xs={12}>
                       <div style={CONTAINER_STYLE}>
                         <div
@@ -1756,7 +1769,8 @@ class Platform extends React.Component {
                           )}
                         </div>
                       </div>
-                    </Grid>
+                    </Grid> : <></>
+                    }
                   </Grid>
                 </Toolbar>
               </AppBar>

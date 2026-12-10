@@ -185,6 +185,9 @@ website for more info on this syntax.
 
 - `problemCardStyles.js`: This file contains all the styles for `ProblemCard.js`
 
+- `PageProblem.js`: The "page" component responsible for rendering a markdown file's contents. The component is treated
+as a pseudo-"problem" object to provide easy interoperability with the rest of the platform.
+
 ### ./platform-logic
 
 - `checkAnswer.js`: Function to check answers. 3 different types of answers are supported: Algebraic, String, Numeric.
@@ -449,6 +452,28 @@ content-sources/
 }
 ```
 
+### Adding a page to the content pool
+
+1. Create a folder in `./content-pool` for that page (Ex. `page1`)
+2. Create a metadata json file for that page id (Ex. `page1.json`)
+3. Create a markdown file for that page id (Ex. `page1.md`)
+
+### Example Page File
+
+```json5
+{
+    "id": "page1",
+    // The problem type must be set to "page"
+    "problem_type": "page",
+    "title": "Lorem Ipsum",
+    "oer": "https://example.com",
+    "lesson": "Lorem Ipsum: Introduction",
+    // Must match a lesson id in the `coursePlans.json`
+    "lessonId": "lorem-ipsum-intro",
+    "courseName": "Geometry"
+}
+```
+
 ### Creating Lesson Plans <a id="creating-lesson-plans"><a/>
 
 * Create a lesson plan by making a new item in `[content_source]/coursePlans.json`
@@ -466,6 +491,19 @@ content-sources/
     {
         pythagorean: 0.95
     }
+}
+```
+
+#### Example Page Lesson
+
+```json5
+{
+    // Matches the `lessonId` within a problem
+    "id": "lorem-ipsum-intro",
+    // The lesson type must be set to "page"
+    "lesson_type": "page",
+    "name": "Lorem Ipsum",
+    "topics": "Introduction",
 }
 ```
 
