@@ -413,6 +413,15 @@ class Platform extends React.Component {
       });
       return;
     }
+    if (this.lesson?.lesson_type === 'page') {
+      const ctx = this.context ? this.context : context;
+      ctx.bktParams[`page-generated-${this.lesson.id}`] = {
+        probMastery: 0.1,
+        probTransit: 0.1,
+        probSlip: 0.1,
+        probGuess: 0.1,
+      };
+    }
     const nextProblem = this._nextProblem(this.context ? this.context : context);
 
     this.setState({
