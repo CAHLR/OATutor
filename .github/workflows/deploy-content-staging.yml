@@ -59,7 +59,18 @@ jobs:
         mv "OpenStax Content" "content-pool"
         mkdir -p bkt-params
         mv bktParams.json bkt-params/defaultBKTParams.json
-        cp bkt-params/defaultBKTParams.json bkt-params/experimentalBKTParams.json
+        # Keep fitted experimental params: merge Tooling's fitted values onto the
+        # fresh default KC set. Fall back to a plain copy if the script is missing.
+        TOOLING_BKT=/home/runner/work/OATutor-Tooling/bkt
+        if [ -f "$TOOLING_BKT/merge_experimental.py" ] && [ -f "$TOOLING_BKT/output/experimentalBKTParams.json" ]; then
+          python3 "$TOOLING_BKT/merge_experimental.py" \
+            --default bkt-params/defaultBKTParams.json \
+            --fitted "$TOOLING_BKT/output/experimentalBKTParams.json" \
+            --out bkt-params/experimentalBKTParams.json
+        else
+          echo "merge_experimental.py not found in OATutor-Tooling; copying default params to experimental"
+          cp bkt-params/defaultBKTParams.json bkt-params/experimentalBKTParams.json
+        fi
 
     - name: Run Node.js preprocessing script
       run: |
