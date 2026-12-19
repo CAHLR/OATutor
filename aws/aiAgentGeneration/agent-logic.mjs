@@ -4,6 +4,7 @@ import { generateReadingAssessment } from './reading-assessment.mjs';
 import { fileURLToPath } from 'url';
 import { basename, dirname, extname, join } from 'path';
 import { createChatCompletion, defaultChatMaxTokens } from './openaiChatParams.mjs';
+import { interpretAnswerRevealContent } from './answerRevealJudgment.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -540,18 +541,8 @@ export async function judgeAnswerReveal(openai, prompt, config = {}) {
         response_format: { type: 'json_object' },
     });
 
-    const content = completion.choices?.[0]?.message?.content || '{}';
-    let parsed = {};
-    try {
-        parsed = JSON.parse(content);
-    } catch (_error) {
-        parsed = {};
-    }
-
-    return {
-        answerRevealed: Boolean(parsed.answerRevealed),
-        reason: typeof parsed.reason === 'string' ? parsed.reason : '',
-    };
+    const content = completion.choices?.[0]?.message?.content || '';
+    return interpretAnswerRevealContent(content);
 }
 
 export async function generateAgentResponse(openai, prompt, responseStream = null, config = {}) {

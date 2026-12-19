@@ -263,6 +263,7 @@ export const handler = awslambda.streamifyResponse(
                     sessionId,
                     model: judgeModel,
                     latencyMs: nowMs() - startedAt,
+                    judged: judgment.judged,
                     answerRevealed: judgment.answerRevealed,
                     reason: judgment.reason,
                     condition,
@@ -277,6 +278,7 @@ export const handler = awslambda.streamifyResponse(
 
                 httpResponseStream.write(JSON.stringify({
                     type: "judgeAnswerReveal",
+                    judged: judgment.judged,
                     answerRevealed: judgment.answerRevealed,
                     reason: judgment.reason,
                     timestamp: nowMs(),

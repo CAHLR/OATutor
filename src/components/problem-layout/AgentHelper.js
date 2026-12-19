@@ -14,6 +14,7 @@ import {
 import { DEFAULT_CHAT_MODEL, resolveChatModel } from '../../util/chatModel.js';
 import { isFullChatLesson, resolveFullChatPrompt } from '../../util/officeHours.js';
 import { boundedLegacyHistory } from '../../util/chatHistory.js';
+import { interpretJudgeStreamRecord } from '../../util/answerRevealJudgment.js';
 
 export class AgentHelper {
     constructor() {
@@ -431,17 +432,14 @@ export class AgentHelper {
         for (const line of lines) {
             const data = JSON.parse(line);
             if (data.type === 'judgeAnswerReveal') {
-                return {
-                    answerRevealed: Boolean(data.answerRevealed),
-                    reason: data.reason || '',
-                };
+                return interpretJudgeStreamRecord(data);
             }
             if (data.type === 'error') {
                 throw new Error(data.error || 'Unknown answer-reveal judge error');
             }
         }
 
-        return { answerRevealed: false, reason: 'no_judge_result' };
+        return interpretJudgeStreamRecord(null);
     }
 
     /**
