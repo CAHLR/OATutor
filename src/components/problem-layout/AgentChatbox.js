@@ -737,7 +737,14 @@ class AgentChatbox extends React.Component {
                 lessonId: this.props.lesson?.id || null,
                 condition: this.props.condition,
             });
-            if (result?.answerRevealed) {
+            if (result?.judged === false || typeof result?.answerRevealed !== 'boolean') {
+                console.warn(
+                    'Answer-reveal judge did not return a decision; skipping help penalty',
+                    result?.reason
+                );
+                return;
+            }
+            if (result.answerRevealed === true) {
                 this.props.applyHelpPenalty?.(stepIndex);
             }
         } catch (err) {
@@ -2056,4 +2063,5 @@ class AgentChatbox extends React.Component {
     }
 }
 
+export { AgentChatbox };
 export default withStyles(styles)(withResponsive(AgentChatbox));
