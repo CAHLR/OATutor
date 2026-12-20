@@ -1,0 +1,98 @@
+name: Content checks
+
+# Run by hand from the Actions tab ("Run workflow"), e.g. after new content is merged.
+# The results CSVs can be downloaded at the bottom of the run's page.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "check_answers is free. check_with_ai has an AI solve each question (needs the OPENAI_API_KEY secret)"
+        type: choice
+        options: [check_answers, check_with_ai]
+        default: check_answers
+      course:
+        description: "Only this course (part of the name is fine, e.g. SJSU 1018). Empty = every course"
+        type: string
+        default: ""
+      sample:
+        description: "check_with_ai only: check N random problems instead of all (empty = all)"
+        type: string
+        default: ""
+      ai:
+        description: "check_with_ai only: openai, or stored for a free test run"
+        type: choice
+        options: [openai, stored]
+        default: openai
+      latest_content:
+        description: "Use the newest OATutor-Content instead of the version this repo points to"
+        type: boolean
+        default: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Get the newest content
+        if: ${{ inputs.latest_content }}
+        run: git submodule update --remote src/content-sources/oatutor
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # check_with_ai runs the app's grader, which needs the node packages
+      - name: Install
+        run: |
+          pip install playwright openai
+          if [ "${{ inputs.script }}" = "check_with_ai" ]; then npm ci; fi
+
+      # saved AI answers from earlier runs, so the same question isn't paid for twice
+      - name: Load saved AI answers
+        if: ${{ inputs.script == 'check_with_ai' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: oatutor-qa/results/check_with_ai/ai-answers.json
+          key: ai-answers-${{ github.run_id }}
+          restore-keys: ai-answers-
+
+      - name: Run ${{ inputs.script }}
+        working-directory: oatutor-qa
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          COURSE: ${{ inputs.course }}
+          SAMPLE: ${{ inputs.sample }}
+        run: |
+          set -o pipefail      # fail the run if the script crashes, even with tee
+          args=()
+          if [ -n "$COURSE" ]; then args+=(--course "$COURSE"); fi
+          if [ "${{ inputs.script }}" = "check_with_ai" ]; then
+            args+=(--ai "${{ inputs.ai }}" --yes)
+            if [ -n "$SAMPLE" ]; then args+=(--sample "$SAMPLE"); fi
+          fi
+          python ${{ inputs.script }}.py "${args[@]}" | tee output.txt
+          # short summary on the run's page
+          { echo '```'; tail -n 15 output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save AI answers for next time
+        if: ${{ always() && inputs.script == 'check_with_ai' }}
+        uses: actions/cache/save@v4
+        with:
+          path: oatutor-qa/results/check_with_ai/ai-answers.json
+          key: ai-answers-${{ github.run_id }}
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.script }}-results
+          path: oatutor-qa/results/${{ inputs.script }}/*.csv
+          if-no-files-found: warn
