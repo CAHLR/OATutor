@@ -15,9 +15,10 @@ person has to decide which:
     - the grader rejects a correct answer written another way
 
 Setup (from this folder):
-    pip install playwright anthropic  (anthropic only for Claude)
+    pip install playwright openai anthropic  (openai/anthropic only for that AI)
     npm install                       (in the repo root, once: the grader needs it)
 
+    OpenAI:  export OPENAI_API_KEY=...           (default, costs money per question)
     Claude:  export ANTHROPIC_API_KEY=...        (costs money per question)
     Ollama:  ollama pull qwen2.5:7b               (free, runs on your laptop)
 
@@ -25,6 +26,7 @@ Run (from this folder):
     python check_with_ai.py --ids a17ac4finverse16 --ai stored   # free test, see below
     python check_with_ai.py --course "Solid Foundations" --sample 10
     python check_with_ai.py --course "OpenStax: Pre-Calculus" --ai ollama
+    python check_with_ai.py --course "SJSU 1018" --ai claude
     python check_with_ai.py --course "SJSU 1018" --in-browser     # double-check in the app
 
     --ai stored answers with the stored answer instead of asking an AI. It costs
@@ -64,7 +66,8 @@ from check_problems import find_problem_ids, load_problem
 
 # ---- which AI ----------------------------------------------------------------
 # Change these (or use --ai / --model) to switch AI. Everything else stays the same.
-AI = "claude"                       # "claude", "ollama" or "stored"
+AI = "openai"                       # "openai", "claude", "ollama" or "stored"
+OPENAI_MODEL = "gpt-5.4-mini"       # same as the app's chatbot
 CLAUDE_MODEL = "claude-opus-5-5"
 CLAUDE_EFFORT = "medium"            # low / medium / high: how hard it thinks (and cost)
 OLLAMA_MODEL = "qwen2.5:7b"
@@ -135,6 +138,18 @@ def read_answer(reply, choices):
 # PART 2 - ASKING THE AI
 # =============================================================================
 
+def ask_openai(prompt):
+    from openai import OpenAI          # only needed for this AI
+    client = OpenAI()                  # reads OPENAI_API_KEY
+    # gpt-5 models take max_completion_tokens instead of max_tokens, and no temperature
+    response = client.chat.completions.create(
+        model=OPENAI_MODEL,
+        max_completion_tokens=16000,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    return response.choices[0].message.content
+
+
 def ask_claude(prompt):
     import anthropic                   # only needed for this AI
     client = anthropic.Anthropic()     # reads ANTHROPIC_API_KEY
@@ -164,10 +179,15 @@ def ask_ollama(prompt):
 
 def ask_ai(prompt, cache):
     """The AI's full reply. Saved replies are reused when the same question comes back."""
-    model = CLAUDE_MODEL if AI == "claude" else OLLAMA_MODEL
+    model = {"openai": OPENAI_MODEL, "claude": CLAUDE_MODEL, "ollama": OLLAMA_MODEL}[AI]
     key = hashlib.sha1((model + "\n" + prompt).encode()).hexdigest()
     if key not in cache:
-        reply = ask_claude(prompt) if AI == "claude" else ask_ollama(prompt)
+        if AI == "openai":
+            reply = ask_openai(prompt)
+        elif AI == "claude":
+            reply = ask_claude(prompt)
+        else:
+            reply = ask_ollama(prompt)
         if not reply:
             return reply                # don't save an empty reply, ask again next time
         cache[key] = reply
@@ -304,15 +324,15 @@ def try_in_browser(page, base, row):
 # =============================================================================
 
 def main():
-    global AI, CLAUDE_MODEL, OLLAMA_MODEL, SHOW_PROMPTS
+    global AI, OPENAI_MODEL, CLAUDE_MODEL, OLLAMA_MODEL, SHOW_PROMPTS
     ap = argparse.ArgumentParser(description="OATutor AI answer checker")
     ap.add_argument("--ids", nargs="*", help="specific problem IDs to check")
     ap.add_argument("--course", help="only problems whose courseName contains this")
     ap.add_argument("--sample", type=int, default=0, help="check only N random problems")
-    ap.add_argument("--ai", choices=["claude", "ollama", "stored"], help=f"which AI (default: {AI})")
+    ap.add_argument("--ai", choices=["openai", "claude", "ollama", "stored"], help=f"which AI (default: {AI})")
     ap.add_argument("--model", help="model name for that AI")
     ap.add_argument("--show-prompts", action="store_true", help="print what's sent to the AI")
-    ap.add_argument("--yes", action="store_true", help="don't ask before a big Claude run")
+    ap.add_argument("--yes", action="store_true", help="don't ask before a big paid run")
     ap.add_argument("--in-browser", action="store_true", help="double-check rejected answers in the app")
     ap.add_argument("--base", default="http://localhost:3001", help="site for --in-browser")
     ap.add_argument("--headed", action="store_true", help="show the browser window")
@@ -320,7 +340,9 @@ def main():
     AI = args.ai or AI
     SHOW_PROMPTS = args.show_prompts
     if args.model:
-        if AI == "claude":
+        if AI == "openai":
+            OPENAI_MODEL = args.model
+        elif AI == "claude":
             CLAUDE_MODEL = args.model
         else:
             OLLAMA_MODEL = args.model
@@ -331,13 +353,15 @@ def main():
     problems = [p for p in map(load_problem, ids) if p]
     jobs = [job for p in problems for job in make_jobs(p)]
 
-    if AI == "claude" and not os.environ.get("ANTHROPIC_API_KEY"):
-        print("No Claude key: run  export ANTHROPIC_API_KEY=...  first, or use --ai ollama / --ai stored")
+    key_name = {"openai": "OPENAI_API_KEY", "claude": "ANTHROPIC_API_KEY"}.get(AI)
+    if key_name and not os.environ.get(key_name):
+        print(f"No {AI} key: run  export {key_name}=...  first, or use --ai ollama / --ai stored")
         return
 
-    # Claude costs money per question, so check before a big run
-    if AI == "claude" and len(jobs) > 20 and not args.yes:
-        if input(f"{len(jobs)} questions will be sent to {CLAUDE_MODEL}. Continue? [y/N] ").lower() != "y":
+    # OpenAI and Claude cost money per question, so check before a big run
+    if key_name and len(jobs) > 20 and not args.yes:
+        model = OPENAI_MODEL if AI == "openai" else CLAUDE_MODEL
+        if input(f"{len(jobs)} questions will be sent to {model}. Continue? [y/N] ").lower() != "y":
             return
 
     os.makedirs(OUT_DIR, exist_ok=True)
